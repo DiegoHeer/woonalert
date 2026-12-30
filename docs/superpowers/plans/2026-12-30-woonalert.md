@@ -202,6 +202,10 @@ def test_http_500_and_graphql_errors_are_site_errors(reader): ...
 > Changed in PR 1: the Haaglanden source gives real income rules per home, stored as limits in `Rule`.
 > So `homes/income.py`, `income_check` and `old_income_table` are dropped. The Haaglanden rows in Task 4
 > are tested with rules from the fixture instead of a table. New reason code: `closed`.
+>
+> Changed in PR 2: `judge` takes the moment, not the year. Reasons are `closed`, `place`, `rent`, `bedrooms`,
+> `large_family`, `people`, `children`, `income` and `age`. Warnings are `unknown_*`, `*_not_set`, `age_unsure`,
+> `special_case`, `lower_chance`, `priority_for` and `priority_unsure`. A large family is 5 people or more, as the live homes ask.
 
 ### Task 4: Does it fit?
 
@@ -362,7 +366,7 @@ def test_five_homes_are_five_messages_six_are_one_list(): ...
 def test_forty_homes_are_split_under_4096_characters(): ...      # Review Focus 5
 def test_blocked_person_is_deactivated_and_others_still_get_homes(): ...   # Review Focus 4
 def test_network_error_keeps_match_for_next_minute(): ...
-def test_paused_person_and_offline_home_are_not_sent(): ...
+def test_paused_person_and_offline_home_are_not_sent(): ...   # use Person.objects.ready() and home.online
 def test_applied_and_not_for_me_are_saved(): ...
 def test_check_times(): ...    # exactly 08 10 12 14 16 18, 19:50, 20:01 Amsterdam time
 def test_evening_check_repeats_only_when_needed(): ...   # 20:03 and 20:06 after a failure or no home published today at 20:00

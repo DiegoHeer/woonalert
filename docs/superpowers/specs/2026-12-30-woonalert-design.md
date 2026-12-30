@@ -100,8 +100,9 @@ This is the source the website itself uses. Tested 2026-12-30: 216 rows in one r
 - It gives rent, bedrooms, age limits, household size, children, and income rules per rent and
   household size (`relatieHuurInkomenRegels`). `inkomenUitzondering` is a wider income limit whose
   meaning is not documented: treat it as a warning.
-- New-build projects (`objectType: project`) are separate rows with a sign-up end date and only a
-  total-rent range, so their basic rent is unknown.
+- New-build projects (`objectType: project`) are separate rows with only a total-rent range, so their
+  basic rent is unknown. `closingDate` is the last day to react. `einddatumAanmelden` is only the end of
+  the newsletter sign-up: do not use it.
 - An older feed (`getallobjects`) misses projects and income rules. Do not use it.
 
 Neither feed is an official public API and no site terms on automatic reading were found. So:
@@ -152,7 +153,8 @@ Homes not seen for 90 days are deleted, with their matches. (Call)
   appear at 20:00; outside landlords post during the day. The 20:01 check matters most, because
   DirectKans closes at 20:15. If it fails, or finds no home published today at 20:00, repeat at
   20:03 and 20:06. (Call)
-- **Send** every minute: all matches that fit and have no "sent at". This makes a restart safe.
+- **Send** every minute: all matches that fit and have no "sent at", for homes that are
+  online and people who are ready (active, joined, and with at least one municipality). This makes a restart safe.
   Six or more waiting homes for one person go out as one list message instead of many. (Call)
 - **DirectKans reminder** at 19:55, for people who have it on and have a Rijnmond municipality.
 - **Heartbeat** every minute, used by the health check.

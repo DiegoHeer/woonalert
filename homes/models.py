@@ -54,6 +54,7 @@ class SiteCheck(models.Model):
     finished_at = models.DateTimeField(null=True)
     ok = models.BooleanField(default=False)
     home_count = models.PositiveIntegerField(default=0)
+    skipped_count = models.PositiveIntegerField(default=0)
     error = models.TextField(blank=True)
 
     def __str__(self) -> str:

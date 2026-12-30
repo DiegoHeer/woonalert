@@ -104,6 +104,7 @@ class Rijnmond(SiteReader):
     code = "rijnmond"
     name = "Woonnet Rijnmond"
     municipalities = tuple(PLACES)
+    rules_per_home = True
 
     def fetch(self, client: httpx.Client) -> Found:
         rows, cursor = [], None
