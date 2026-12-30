@@ -21,6 +21,8 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", urlsplit(env.app_url).hostname or ""]
 INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
+    "homes",
+    "people",
     "bot",
 ]
 MIDDLEWARE = ["django.middleware.security.SecurityMiddleware"]
