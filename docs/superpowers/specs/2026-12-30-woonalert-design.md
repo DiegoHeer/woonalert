@@ -153,7 +153,8 @@ Homes not seen for 90 days are deleted, with their matches. (Call)
   appear at 20:00; outside landlords post during the day. The 20:01 check matters most, because
   DirectKans closes at 20:15. If it fails, or finds no home published today at 20:00, repeat at
   20:03 and 20:06. (Call)
-- **Send** every minute: all matches that fit and have no "sent at". This makes a restart safe.
+- **Send** every minute: all matches that fit and have no "sent at", for homes that are
+  online and people who are ready (active, joined, and with at least one municipality). This makes a restart safe.
   Six or more waiting homes for one person go out as one list message instead of many. (Call)
 - **DirectKans reminder** at 19:55, for people who have it on and have a Rijnmond municipality.
 - **Heartbeat** every minute, used by the health check.

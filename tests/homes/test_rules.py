@@ -161,3 +161,9 @@ def test_no_income_or_birth_year_still_fits_with_one_warning_each():
     rule: Rule = {"and": [{"max_income": 53_305}, {"max_income": 60_000}, {"max_age": 66}]}
     verdict = judge(replace(HOME, requirements=rule), replace(PERSON, income=None, birth_year=None), NOW)
     assert (verdict.fits, codes(verdict.warnings)) == (True, ["income_not_set", "age_not_set"])
+
+
+def test_doubt_about_a_priority_is_not_doubt_about_a_condition():
+    priorities: Rule = {"and": [{"min_age": 65}]}
+    verdict = judge(replace(HOME, priorities=priorities), replace(PERSON, birth_year=None), NOW)
+    assert verdict.warnings == [Note("priority_unsure", {"what": "age_not_set"})]

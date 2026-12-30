@@ -57,4 +57,5 @@ LOGGING = {
 }
 
 logger.remove()
-logger.add(sys.stderr, level=env.log_level)
+# diagnose would print variable values, such as an income, in a traceback
+logger.add(sys.stderr, level=env.log_level, diagnose=False)

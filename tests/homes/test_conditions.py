@@ -53,6 +53,7 @@ def test_known_text_becomes_limits(text, limits):
         "Voorrang voor urgenten",
         "een huishouden van 1 persoon en inkomen vanaf € 30.251,- per jaar en een huisdier",
         "een huishouden van personen",
+        "Gezinnen met kinderen of zwangeren (een gezin heeft minimaal 1 kind jonger dan 18 jaar)",
         "",
     ],
 )

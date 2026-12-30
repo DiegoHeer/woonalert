@@ -176,10 +176,32 @@ def test_stops_asking_for_rules_when_the_site_keeps_failing(site):
     assert Home.objects.count() == 10
 
 
-def test_unexpected_crash_counts_as_a_failed_check(site, monkeypatch):
+def test_homes_that_keep_failing_do_not_block_new_homes(site):
+    site.homes = [replace(HOME, external_id=f"bad{number}") for number in range(3)]
+    site.rules_error = SiteError("no rules")
+    run_check("fake")
+    site.asked_rules.clear()
+    site.homes = [*site.homes, replace(HOME, external_id="new")]
+    run_check("fake")
+    assert site.asked_rules[0] == "new"
+
+
+def test_only_failures_in_a_row_stop_the_questions(site, monkeypatch):
+    def fail_for_even_homes(client, home):
+        if int(home.external_id) % 2 == 0:
+            raise SiteError("no rules")
+        return replace(home, requirements={"min_people": 1})
+
+    monkeypatch.setattr(site, "with_rules", fail_for_even_homes)
+    site.homes = [replace(HOME, external_id=str(number)) for number in range(10)]
+    run_check("fake")
+    assert Home.objects.filter(requirements={"min_people": 1}).count() == 5
+
+
+def test_unexpected_crash_is_stored_as_a_failed_check(site, monkeypatch):
     monkeypatch.setattr(site, "fetch", lambda _: 1 / 0)
-    with pytest.raises(ZeroDivisionError):
-        run_check("fake")
+    check = run_check("fake")
+    assert (check.ok, check.error) == (False, "ZeroDivisionError: division by zero")
     assert failures_in_a_row("fake") == 1
 
 

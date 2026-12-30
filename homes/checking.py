@@ -19,7 +19,7 @@ RULES_MISSING: Rule = {"name": "De voorwaarden konden niet worden gelezen"}
 
 
 def run_check(code: str) -> SiteCheck:
-    """Read one site, store its homes and judge them. A site failure is stored, not raised."""
+    """Read one site, store its homes and judge them. A failure is stored, not raised."""
     check = SiteCheck.objects.create(site=code)
     try:
         found = _read(READERS[code])
@@ -31,9 +31,11 @@ def run_check(code: str) -> SiteCheck:
     except SiteError as error:
         logger.warning("{}: check failed: {}", code, error)
         check.error = str(error)
-    finally:
-        check.finished_at = timezone.now()
-        check.save()
+    except Exception as error:
+        logger.exception("{}: check crashed", code)
+        check.error = f"{type(error).__name__}: {error}"
+    check.finished_at = timezone.now()
+    check.save()
     return check
 
 
@@ -64,10 +66,11 @@ def _read(reader: SiteReader) -> Found:
 
 
 def _add_rules(reader: SiteReader, client: httpx.Client, homes: list[HomeData]) -> list[HomeData]:
-    stored = Home.objects.filter(site=reader.code)
-    known = {home.external_id: home for home in stored if home.requirements != RULES_MISSING}
+    stored = {home.external_id: home for home in Home.objects.filter(site=reader.code)}
+    known = {id: home for id, home in stored.items() if home.requirements != RULES_MISSING}
+    new_first = sorted(homes, key=lambda home: home.external_id in stored)
     complete, failures = [], 0
-    for home in homes:
+    for home in new_first:
         if old := known.get(home.external_id):
             home = replace(home, requirements=old.requirements, priorities=old.priorities)
         elif failures >= MAX_FAILED_RULES:
@@ -75,6 +78,7 @@ def _add_rules(reader: SiteReader, client: httpx.Client, homes: list[HomeData]) 
         else:
             try:
                 home = reader.with_rules(client, home)
+                failures = 0
             except SiteError as error:
                 logger.warning("{}: no rules for home {}: {}", reader.code, home.external_id, error)
                 home = replace(home, requirements=RULES_MISSING)

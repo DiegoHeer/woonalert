@@ -144,7 +144,9 @@ def _priority_notes(priorities: Rule | None, facts: Facts) -> list[Note]:
     answers = [evaluate(part, facts) for part in priorities.get("and", [priorities])]
     behind = [Note("lower_chance", {"what": note.code, **note.values}) for note in _notes(answers, Outcome.FAIL)]
     unsure = [
-        Note("priority_for", note.values) if note.code == "unknown_condition" else note
+        Note("priority_for", note.values)
+        if note.code == "unknown_condition"
+        else Note("priority_unsure", {"what": note.code, **note.values})
         for note in _notes(answers, Outcome.UNKNOWN)
     ]
     return behind + unsure

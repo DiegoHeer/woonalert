@@ -7,10 +7,11 @@ AOW_AGE = 67
 RANGE = r"(?:minimaal (?P<min>\d+))?(?: en )?(?:maximaal (?P<max>\d+))?"
 RANGES = {
     "people": re.compile(rf"een huishouden van {RANGE} perso(?:on|nen)"),
-    "children": re.compile(rf"(?:Gezinnen met kinderen .* heeft )?{RANGE} kind(?:eren)? jonger dan 18 jaar\)?"),
+    "children": re.compile(rf"{RANGE} kind(?:eren)? jonger dan 18 jaar"),
     "age": re.compile(rf"een leeftijd van {RANGE} jaar"),
 }
 AGE_LIMIT = re.compile(r"een (?P<side>minimum|maximum) leeftijd van (?P<age>\d+) jaar|(?P<senior>\d+)-plussers")
+FAMILY = "Gezinnen met kinderen en eenoudergezinnen (een gezin heeft minimaal 1 kind jonger dan 18 jaar)"
 NO_CHILDREN = re.compile(r"zonder meeverhuizende kinderen(?: jonger dan 18 jaar)?")
 INCOME = re.compile(
     r"een huishouden van (?P<people>\d+) perso(?:on|nen)(?P<or_more> of meer)?"
@@ -22,6 +23,8 @@ INCOME = re.compile(
 
 def read_condition(text: str) -> Rule | None:
     """Turn a Dutch condition into limits. None when any part of the text is not understood."""
+    if text == FAMILY:
+        return {"min_children": 1}
     if NO_CHILDREN.fullmatch(text):
         return {"max_children": 0}
     return _read_income(text) or _read_age_limit(text) or _read_range(text)
