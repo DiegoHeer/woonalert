@@ -1,0 +1,3908 @@
+{
+  "_metadata": {
+    "page_count": 1
+  },
+  "data": [
+    {
+      "id": 900001,
+      "objectType": "object",
+      "isWoningruil": 1,
+      "urlKey": "900001-voorbeeldlaan-1-denhaag",
+      "street": "Voorbeeldlaan",
+      "houseNumber": "1",
+      "houseNumberAddition": "",
+      "netRent": 874.23,
+      "minimumAge": 18,
+      "maximumAge": null,
+      "minimumHouseholdSize": 2,
+      "maximumHouseholdSize": 4,
+      "inwonendeKinderenMinimum": null,
+      "inwonendeKinderenMaximum": null,
+      "publicationDate": "2025-11-20T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Den Haag"
+      },
+      "city": {
+        "name": "Den Haag"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 3
+      },
+      "dwellingType": {
+        "name": "Flat met lift"
+      },
+      "doelgroepen": [
+        {
+          "code": "regulier"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "woningruil"
+        }
+      },
+      "sorteringBeleidsregels": [],
+      "relatieHuurInkomenRegels": []
+    },
+    {
+      "id": 268301,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "urlKey": "268301-sintmartinuslaan-280-voorburg",
+      "street": "Sint Martinuslaan",
+      "houseNumber": "280",
+      "houseNumberAddition": "",
+      "netRent": 959.71,
+      "minimumAge": 18,
+      "maximumAge": null,
+      "minimumHouseholdSize": 4,
+      "maximumHouseholdSize": 5,
+      "inwonendeKinderenMinimum": null,
+      "inwonendeKinderenMaximum": null,
+      "publicationDate": "2026-12-28T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Leidschendam-Voorburg"
+      },
+      "city": {
+        "name": "Voorburg"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 3
+      },
+      "dwellingType": {
+        "name": "Flat met lift"
+      },
+      "doelgroepen": [
+        {
+          "code": "regulier"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "inschrijfduur"
+        }
+      },
+      "sorteringBeleidsregels": [
+        {
+          "code": "minimaal65"
+        },
+        {
+          "code": "doorstromingUitGroteWoningenNaarSocialeHuur"
+        },
+        {
+          "code": "doorstromingGroteHuishoudensDieTeKleinWonen"
+        },
+        {
+          "code": "doorstromingKleineHuishoudensDieTeGrootWonen"
+        }
+      ],
+      "relatieHuurInkomenRegels": [
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "30250.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        }
+      ]
+    },
+    {
+      "id": 268697,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "urlKey": "268697-laanvanleidschenveen-93-denhaag",
+      "street": "Laan van Leidschenveen",
+      "houseNumber": "93",
+      "houseNumberAddition": "",
+      "netRent": 959.71,
+      "minimumAge": 18,
+      "maximumAge": null,
+      "minimumHouseholdSize": 3,
+      "maximumHouseholdSize": 4,
+      "inwonendeKinderenMinimum": null,
+      "inwonendeKinderenMaximum": null,
+      "publicationDate": "2026-12-28T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Den Haag"
+      },
+      "city": {
+        "name": "Den Haag"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 2
+      },
+      "dwellingType": {
+        "name": "Flat met lift"
+      },
+      "doelgroepen": [
+        {
+          "code": "regulier"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "inschrijfduur"
+        }
+      },
+      "sorteringBeleidsregels": [
+        {
+          "code": "doorstromingGroteHuishoudensDieTeKleinWonen"
+        },
+        {
+          "code": "doorstromingKleineHuishoudensDieTeGrootWonen"
+        },
+        {
+          "code": "doorstroming65plussersVanEnNaarSpecifiekWoningtype"
+        }
+      ],
+      "relatieHuurInkomenRegels": [
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "30250.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        }
+      ]
+    },
+    {
+      "id": 268737,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "urlKey": "268737-managuahof-58-denhaag",
+      "street": "Managuahof",
+      "houseNumber": "58",
+      "houseNumberAddition": "",
+      "netRent": 1263.32,
+      "minimumAge": 55,
+      "maximumAge": null,
+      "minimumHouseholdSize": 1,
+      "maximumHouseholdSize": 2,
+      "inwonendeKinderenMinimum": 0,
+      "inwonendeKinderenMaximum": null,
+      "publicationDate": "2026-12-28T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Den Haag"
+      },
+      "city": {
+        "name": "Den Haag"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 2
+      },
+      "dwellingType": {
+        "name": "Seniorenwoning"
+      },
+      "doelgroepen": [
+        {
+          "code": "55_plus"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "inschrijfduur"
+        }
+      },
+      "sorteringBeleidsregels": [
+        {
+          "code": "doorstromingGroteHuishoudensDieTeKleinWonen"
+        },
+        {
+          "code": "doorstromingKleineHuishoudensDieTeGrootWonen"
+        },
+        {
+          "code": "doorstroming65plussersVanEnNaarSpecifiekWoningtype"
+        }
+      ],
+      "relatieHuurInkomenRegels": [
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "30250.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        }
+      ]
+    },
+    {
+      "id": 269590,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "urlKey": "269590-rijswijkseplein-550-denhaag",
+      "street": "Rijswijkseplein",
+      "houseNumber": "550",
+      "houseNumberAddition": "",
+      "netRent": 734.82,
+      "minimumAge": 21,
+      "maximumAge": 27,
+      "minimumHouseholdSize": 1,
+      "maximumHouseholdSize": 1,
+      "inwonendeKinderenMinimum": null,
+      "inwonendeKinderenMaximum": null,
+      "publicationDate": "2026-12-29T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Den Haag"
+      },
+      "city": {
+        "name": "Den Haag"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 0
+      },
+      "dwellingType": {
+        "name": "Studentenwoning"
+      },
+      "doelgroepen": [
+        {
+          "code": "regulier"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "inschrijfduur"
+        }
+      },
+      "sorteringBeleidsregels": [
+        {
+          "code": "doorstromingGroteHuishoudensDieTeKleinWonen"
+        },
+        {
+          "code": "doorstromingKleineHuishoudensDieTeGrootWonen"
+        },
+        {
+          "code": "doorstroming65plussersVanEnNaarSpecifiekWoningtype"
+        }
+      ],
+      "relatieHuurInkomenRegels": [
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "30250.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        }
+      ]
+    },
+    {
+      "id": 269828,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "urlKey": "269828-fuut-2-kwintsheul",
+      "street": "Fuut",
+      "houseNumber": "2",
+      "houseNumberAddition": "",
+      "netRent": 959.71,
+      "minimumAge": null,
+      "maximumAge": null,
+      "minimumHouseholdSize": 3,
+      "maximumHouseholdSize": 5,
+      "inwonendeKinderenMinimum": 1,
+      "inwonendeKinderenMaximum": 3,
+      "publicationDate": "2026-12-28T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Westland"
+      },
+      "city": {
+        "name": "Kwintsheul"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 3
+      },
+      "dwellingType": {
+        "name": "Eengezinswoning"
+      },
+      "doelgroepen": [
+        {
+          "code": "regulier"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "inschrijfduur"
+        }
+      },
+      "sorteringBeleidsregels": [
+        {
+          "code": "binnenWijk"
+        },
+        {
+          "code": "binnenGemeente"
+        },
+        {
+          "code": "doorstromingGroteHuishoudensDieTeKleinWonen"
+        },
+        {
+          "code": "doorstromingKleineHuishoudensDieTeGrootWonen"
+        }
+      ],
+      "relatieHuurInkomenRegels": [
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "30250.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        }
+      ]
+    },
+    {
+      "id": 269839,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "urlKey": "269839-bhheldtlaan-141-rijswijkzh",
+      "street": "B.H. Heldtlaan",
+      "houseNumber": "141",
+      "houseNumberAddition": "",
+      "netRent": 603.5,
+      "minimumAge": 18,
+      "maximumAge": null,
+      "minimumHouseholdSize": 2,
+      "maximumHouseholdSize": 2,
+      "inwonendeKinderenMinimum": 0,
+      "inwonendeKinderenMaximum": 0,
+      "publicationDate": "2026-12-28T19:00:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": null,
+      "municipality": {
+        "name": "Rijswijk"
+      },
+      "city": {
+        "name": "Rijswijk ZH"
+      },
+      "sleepingRoom": {
+        "amountOfRooms": 2
+      },
+      "dwellingType": {
+        "name": "Flat zonder lift"
+      },
+      "doelgroepen": [
+        {
+          "code": "regulier"
+        }
+      ],
+      "model": {
+        "modelCategorie": {
+          "code": "inschrijfduur"
+        }
+      },
+      "sorteringBeleidsregels": [
+        {
+          "code": "jongeren"
+        },
+        {
+          "code": "doorstromingGroteHuishoudensDieTeKleinWonen"
+        },
+        {
+          "code": "doorstromingKleineHuishoudensDieTeGrootWonen"
+        },
+        {
+          "code": "doorstroming65plussersVanEnNaarSpecifiekWoningtype"
+        },
+        {
+          "code": "DoorstromingHuishoudensDieGroteWoningAchterlatenInGemeente"
+        }
+      ],
+      "relatieHuurInkomenRegels": [
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "30250.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "0.00",
+            "max": "740.12"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "740.13",
+            "max": "793.18"
+          },
+          "inkomen": {
+            "min": "0.00",
+            "max": "41050.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "0.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "30250.00",
+            "max": "53305.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "793.19",
+            "max": "959.71"
+          },
+          "inkomen": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "41050.00",
+            "max": "58863.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "72787.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 1,
+            "max": 1
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "9999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 2,
+            "max": 2
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 3,
+            "max": 4
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "959.72",
+            "max": "1263.32"
+          },
+          "inkomen": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "34549.92",
+            "max": "97048.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        },
+        {
+          "corporatieId": null,
+          "plaatsId": null,
+          "huishoudGrootte": {
+            "min": 5,
+            "max": 99
+          },
+          "huurprijs": {
+            "min": "1263.33",
+            "max": "999999.00"
+          },
+          "inkomen": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "aowLeeftijdAlsLeeftijdMin": 0,
+          "aowLeeftijdAlsLeeftijdMax": 0,
+          "leeftijd": {
+            "min": 0,
+            "max": 999
+          },
+          "inkomenformVerplicht": 1,
+          "inkomenUitzondering": {
+            "min": "45479.88",
+            "max": "999999.00"
+          },
+          "inkomensGroepId": 0,
+          "relatieHuurInkomenSetId": 7
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "objectType": "project",
+      "urlKey": "7p-tuindershoffase3borchideetuin",
+      "naam": "Tuindershof Fase 3B: Orchideetuin",
+      "minimumAge": null,
+      "maximumAge": null,
+      "minimumHouseholdSize": 1,
+      "maximumHouseholdSize": 3,
+      "inwonendeKinderenMinimum": null,
+      "inwonendeKinderenMaximum": null,
+      "publicationDate": "2026-12-07T14:24:00.000Z",
+      "closingDate": "2026-12-31T19:00:00.000Z",
+      "einddatumAanmelden": "2026-12-14T00:00:00.000Z",
+      "municipalities": [
+        {
+          "name": "Pijnacker-Nootdorp"
+        }
+      ],
+      "cities": [
+        {
+          "name": "Pijnacker"
+        }
+      ],
+      "sleepingrooms": [
+        {
+          "amountOfRooms": 2
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "objectType": "object",
+      "isWoningruil": 0,
+      "minimumAge": null,
+      "maximumAge": null,
+      "minimumHouseholdSize": null,
+      "maximumHouseholdSize": null,
+      "inwonendeKinderenMinimum": null,
+      "inwonendeKinderenMaximum": null,
+      "einddatumAanmelden": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.git
+.venv
+.worktrees
+.superpowers
+data
+docs
+tests
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache

@@ -94,14 +94,15 @@ published at, closes at. A field a site does not give is `None`, never a guess.
 - Wish-and-wait ads can have rent 0. That means unknown.
 - `Noatel/Huissie` on GitHub reads the same source. It has no licence: do not copy its code.
 
-**Haaglanden.** `GET https://www.woonnet-haaglanden.nl/portal/object/frontend/getallobjects/format/json`,
-no login. Tested 2026-12-30: 215 rows, of which 187 are `isWoningruil` (home swap) and must be
-dropped. Useful fields: id, urlKey, netRent, municipality, sleepingRoom.amountOfRooms,
-doelgroepen (such as `55_plus`), model.modelCategorie.code, publicationDate, closingDate.
-- Link: `/aanbod/nu-te-huur/te-huur/details/<urlKey>`.
-- Income conditions are empty when not logged in. See the income rule below.
-- Before relying on it, compare `amountOfRooms` with a few home pages to confirm that it counts
-  bedrooms.
+**Haaglanden.** `GET https://woonnethaaglanden-aanbodapi.zig365.nl/api/v1/actueel-aanbod`, no login.
+This is the source the website itself uses. Tested 2026-12-30: 216 rows in one request, of which
+187 are `isWoningruil` (home swap) and must be dropped. The other 29 equal the website's list.
+- It gives rent, bedrooms, age limits, household size, children, and income rules per rent and
+  household size (`relatieHuurInkomenRegels`). `inkomenUitzondering` is a wider income limit whose
+  meaning is not documented: treat it as a warning.
+- New-build projects (`objectType: project`) are separate rows with a sign-up end date and only a
+  total-rent range, so their basic rent is unknown.
+- An older feed (`getallobjects`) misses projects and income rules. Do not use it.
 
 Neither feed is an official public API and no site terms on automatic reading were found. So:
 few requests, an honest User-Agent without personal data, and no retry storms.
@@ -127,17 +128,10 @@ language: English in the panel, English or Dutch in the bot.
 text gives a warning, never a hide. In an "or" group one known pass is enough; hide only when all
 branches certainly fail.
 
-*Income, Haaglanden:* use a small yearly table in code. 2027 values:
+*Income, Haaglanden:* use the income rules that come with each home. An income that only passes the
+wider limit gives a warning. There is no income table in our code.
 
-| | 1 person | 2 or more |
-|---|---|---|
-| Cheap social: rent up to €740.12 (€793.18 for 3+ people), income up to | €30,250 | €41,050 |
-| Social: rent up to €959.71, income up to | €53,305 | €58,863 |
-| Middle rent: up to €1,263.32, income up to | €72,787 | €97,048 |
-
-Above a social or middle limit: hide. Too much income for cheap social: warning only, because
-landlords may use a wider table. For middle rent, income below 36 times the monthly rent: warning
-only. The table is per year; a missing year uses the latest one and warns the admin.
+A home or project whose end date has passed is hidden.
 
 ### Data
 

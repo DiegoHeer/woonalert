@@ -1,0 +1,41 @@
+[project]
+name = "woonalert"
+version = "0.1.0"
+description = "Telegram alerts for rental homes that fit you"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.4",
+    "gunicorn>=27.0.1",
+    "honcho>=2.0.0",
+    "httpx>=0.28,<0.29",
+    "loguru>=0.8.0",
+    "pydantic-settings>=2.16.4",
+    "whitenoise>=6.12.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "DTZ"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-m 'not e2e'"
+env = ["DEBUG=true"]
+markers = ["e2e: runs against the real Docker image (make verify)"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "pytest-env>=1.11.2",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*" = ["E501"]

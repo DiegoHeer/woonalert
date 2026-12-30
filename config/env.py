@@ -1,0 +1,16 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Env(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    debug: bool = False
+    django_secret_key: str = ""
+    app_url: str = "http://localhost:8000"
+    database_path: str = "data/app.sqlite3"
+    log_level: str = "INFO"
+    rijnmond_url: str = "https://housing.mesh-router.embracecloud.nl/graphql"
+    haaglanden_url: str = "https://woonnethaaglanden-aanbodapi.zig365.nl/api/v1/actueel-aanbod"
+
+
+env = Env()

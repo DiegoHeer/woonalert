@@ -1,0 +1,280 @@
+{
+  "data": {
+    "housingPublications": {
+      "nodes": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "SG91c2luZ1B1YmxpY2F0aW9uOjY4"
+        },
+        "edges": [
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzI1MQ==",
+              "startTime": "2026-12-30T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "Inschrijfduur"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Spijkenisse-Ganzenhoek-30-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzI1MQ=="
+                },
+                "basicRent": {
+                  "exact": 937.23
+                },
+                "location": {
+                  "addressLine1": "Ganzenhoek 30",
+                  "addressLine2": "Spijkenisse",
+                  "addressLine3": "De Hoek, De Hoek-3, Spijkenisse"
+                },
+                "numberOfBedrooms": {
+                  "exact": 3
+                },
+                "availableFor": {
+                  "name": "Geen voorkeur"
+                },
+                "suitability": "NO_PREFERENCE"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzIxOQ==",
+              "startTime": "2026-12-30T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "WoningLoting"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Rotterdam-Nancy-Zeelenbergsingel-541W-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzIxOQ=="
+                },
+                "basicRent": {
+                  "exact": 740.12
+                },
+                "location": {
+                  "addressLine1": "Nancy Zeelenbergsingel 541W",
+                  "addressLine2": "Rotterdam",
+                  "addressLine3": "Prins Alexander, Prinsenland, Rotterdam"
+                },
+                "numberOfBedrooms": {
+                  "exact": 1
+                },
+                "availableFor": {
+                  "name": "55+-ers"
+                },
+                "suitability": "SENIORS55_PLUS"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzIxOA==",
+              "startTime": "2026-12-30T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "WoningLoting"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Capelle-aan-den-IJssel-Johan-de-Wittstraat-13-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzIxOA=="
+                },
+                "basicRent": {
+                  "exact": 793.18
+                },
+                "location": {
+                  "addressLine1": "Johan de Wittstraat 13",
+                  "addressLine2": "Capelle aan den IJssel",
+                  "addressLine3": "Middelwatering-West, Oude plaats, Capelle aan den IJssel"
+                },
+                "numberOfBedrooms": {
+                  "exact": 2
+                },
+                "availableFor": {
+                  "name": "Jongeren (21 t/m 27 jaar)"
+                },
+                "suitability": "YOUNG_PEOPLE21_UP_TO27"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzIwMA==",
+              "startTime": "2026-12-30T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "WoningLoting"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Ridderkerk-Rijnsingel-437-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzIwMA=="
+                },
+                "basicRent": {
+                  "exact": 793.18
+                },
+                "location": {
+                  "addressLine1": "Rijnsingel 437",
+                  "addressLine2": "Ridderkerk",
+                  "addressLine3": "Bolnes, Bolnes, Ridderkerk"
+                },
+                "numberOfBedrooms": {
+                  "exact": 3
+                },
+                "availableFor": {
+                  "name": ""
+                },
+                "suitability": "NONE"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzE4MA==",
+              "startTime": "2026-12-29T14:06:10+01:00",
+              "allocationProcess": {
+                "name": "ExternAanbod"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Hoogvliet-Viskaarweg-132-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzE4MA=="
+                },
+                "basicRent": {
+                  "exact": 1102
+                },
+                "location": {
+                  "addressLine1": "Viskaarweg 132",
+                  "addressLine2": "Hoogvliet",
+                  "addressLine3": "Hoogvliet-Zuid, Hoogvliet-Zuid, Hoogvliet"
+                },
+                "numberOfBedrooms": {
+                  "exact": 2
+                },
+                "availableFor": {
+                  "name": ""
+                },
+                "suitability": "NONE"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzEzNA==",
+              "startTime": "2026-12-28T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "Wens&Wacht"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Vlaardingen-Willem-de-Zwijgerlaan-14-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzEzNA=="
+                },
+                "basicRent": {
+                  "exact": 0
+                },
+                "location": {
+                  "addressLine1": "Willem de Zwijgerlaan 14",
+                  "addressLine2": "Vlaardingen",
+                  "addressLine3": "Holy-Zuid, Vaart Zuid, Vlaardingen"
+                },
+                "numberOfBedrooms": {
+                  "exact": 0
+                },
+                "availableFor": {
+                  "name": ""
+                },
+                "suitability": "NONE"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzAwMg==",
+              "startTime": "2026-12-30T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "Inschrijfduur"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Rotterdam-Solonpad-3-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNzAwMg=="
+                },
+                "basicRent": {
+                  "exact": 959.71
+                },
+                "location": {
+                  "addressLine1": "Solonpad 3",
+                  "addressLine2": "Rotterdam",
+                  "addressLine3": "IJsselmonde, Lombardijen, Rotterdam"
+                },
+                "numberOfBedrooms": {
+                  "exact": 4
+                },
+                "availableFor": {
+                  "name": "Groot gezin"
+                },
+                "suitability": "BIG_FAMILY"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNjk4MA==",
+              "startTime": "2026-12-28T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "WoningLoting"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Rotterdam-Mathenesserdijk-9-SG91c2luZ1B1YmxpY2F0aW9uOjEwMDEyNjk4MA=="
+                },
+                "basicRent": {
+                  "exact": 1015.22
+                },
+                "location": {
+                  "addressLine1": "Mathenesserdijk 9",
+                  "addressLine2": "Rotterdam",
+                  "addressLine3": "Delfshaven, Spangen, Rotterdam"
+                },
+                "numberOfBedrooms": {
+                  "exact": 0
+                },
+                "availableFor": {
+                  "name": "Starters"
+                },
+                "suitability": "STARTERS"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "direct-1",
+              "startTime": "2026-12-30T20:00:00+01:00",
+              "allocationProcess": {
+                "name": "DirectKans"
+              },
+              "unit": {
+                "slug": {
+                  "value": "Nergenshuizen-Voorbeeldstraat-1"
+                },
+                "basicRent": {
+                  "exact": 937.23
+                },
+                "location": {
+                  "addressLine1": "Voorbeeldstraat 1",
+                  "addressLine2": "Nergenshuizen",
+                  "addressLine3": "De Hoek, De Hoek-3, Spijkenisse"
+                },
+                "numberOfBedrooms": {
+                  "exact": 3
+                },
+                "availableFor": {
+                  "name": "Geen voorkeur"
+                },
+                "suitability": "NO_PREFERENCE"
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "broken-1"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
