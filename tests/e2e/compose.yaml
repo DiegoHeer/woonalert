@@ -1,0 +1,12 @@
+name: woonalert-e2e
+services:
+  app:
+    build: ../..
+    image: woonalert:e2e
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: e2e-only
+    volumes: ["data:/data"]
+    ports: ["127.0.0.1:18000:8000"]
+volumes:
+  data:
