@@ -1,5 +1,12 @@
 from django.db import models
 
+from homes.rules import Preferences
+
+
+class PersonQuerySet(models.QuerySet):
+    def ready(self) -> PersonQuerySet:
+        return self.filter(active=True, chat_id__isnull=False).exclude(municipalities=[])
+
 
 class Person(models.Model):
     class Language(models.TextChoices):
@@ -21,8 +28,21 @@ class Person(models.Model):
     birth_year = models.PositiveSmallIntegerField(null=True, blank=True)
     directkans_reminder = models.BooleanField("DirectKans reminder", default=True)
 
+    objects = PersonQuerySet.as_manager()
+
     class Meta:
         verbose_name_plural = "people"
 
     def __str__(self) -> str:
         return self.name
+
+    def preferences(self) -> Preferences:
+        return Preferences(
+            municipalities=frozenset(self.municipalities),
+            max_rent=self.max_rent,
+            min_bedrooms=self.min_bedrooms,
+            income=self.income,
+            people=self.people,
+            children=self.children,
+            birth_year=self.birth_year,
+        )

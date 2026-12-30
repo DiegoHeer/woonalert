@@ -1,23 +1,31 @@
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 
+from homes.checking import run_check
 from sites.base import SiteError, SiteReader, new_client
 from sites.registry import READERS
 
 
 class Command(BaseCommand):
-    help = "Read the housing sites and print what is online"
+    help = "Read the housing sites and store which homes fit whom"
 
     def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("--site", choices=READERS, help="only this site")
         parser.add_argument("--dry-run", action="store_true", help="print the homes and store nothing")
 
     def handle(self, *args: object, **options: str | bool | None) -> None:
-        if not options["dry_run"]:
-            raise CommandError("Only --dry-run works for now")
         chosen = [READERS[options["site"]]] if options["site"] else READERS.values()
-        failed = [reader.code for reader in chosen if not self._print_homes(reader)]
+        check = self._print_homes if options["dry_run"] else self._check
+        failed = [reader.code for reader in chosen if not check(reader)]
         if failed:
             raise CommandError(f"Could not read: {', '.join(failed)}")
+
+    def _check(self, reader: SiteReader) -> bool:
+        check = run_check(reader.code)
+        if check.ok:
+            self.stdout.write(f"{reader.code}: {check.home_count} homes, {check.skipped_count} unreadable")
+        else:
+            self.stderr.write(f"{reader.code}: {check.error}")
+        return check.ok
 
     def _print_homes(self, reader: SiteReader) -> bool:
         try:

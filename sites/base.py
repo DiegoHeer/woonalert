@@ -79,13 +79,14 @@ class SiteReader(ABC):
     code: str
     name: str
     municipalities: tuple[str, ...]
+    rules_per_home = False
 
     @abstractmethod
     def fetch(self, client: httpx.Client) -> Found:
         """Return every home that is online now. Raise SiteError when that is not possible."""
 
     def with_rules(self, client: httpx.Client, home: HomeData) -> HomeData:
-        """Add the conditions of one home, for sites that give them per home."""
+        """Add the conditions of one home. Only used when `rules_per_home` is set."""
         return home
 
 
