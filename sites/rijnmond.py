@@ -1,0 +1,160 @@
+from dataclasses import replace
+from datetime import datetime
+from html import unescape
+from typing import Any
+
+import httpx
+
+from config.env import env
+from sites.base import Allocation, HomeData, Rule, SiteError, SiteReader, parse_rows, rent_or_unknown, request_json
+
+HOME_URL = "https://www.woonnetrijnmond.nl/nl-NL/aanbod/advertentie/"
+PAGE_SIZE = 100
+MAX_PAGES = 20
+
+HOMES_QUERY = """
+query($first: Int, $after: String, $filter: HousingWherePublicationFilterInput) {
+  housingPublications(orderBy: STARTDATE_ASC, locale: "nl-NL", filter: $filter) {
+    nodes(first: $first, after: $after) {
+      pageInfo { hasNextPage endCursor }
+      edges { node {
+        id startTime allocationProcess { name }
+        unit {
+          slug { value } basicRent { exact } numberOfBedrooms { exact } suitability
+          location { addressLine1 addressLine2 }
+        }
+      } }
+    }
+  }
+}
+"""
+HOMES_FILTER = {"or": [{"unitUsageType": {"eq": "STANDARD"}}, {"unitUsageType": {"eq": "CLUSTER"}}]}
+
+
+def _rule_fields(depth: int) -> str:
+    if depth == 0:
+        return "name"
+    deeper = _rule_fields(depth - 1)
+    return f"name and {{ {deeper} }} or {{ {deeper} }}"
+
+
+RULES_QUERY = f"""
+query($publicationId: ID!) {{
+  housingPublicationMatchRules(input: {{publicationId: $publicationId}}, locale: "nl-NL") {{
+    publication {{
+      requirementMatchRules {{ {_rule_fields(4)} }}
+      priorityMatchRules {{ {_rule_fields(4)} }}
+    }}
+  }}
+}}
+"""
+
+ALLOCATIONS = {
+    "Inschrijfduur": Allocation.WAITING_TIME,
+    "WoningLoting": Allocation.LOTTERY,
+    "DirectKans": Allocation.DIRECT_KANS,
+    "Wens&Wacht": Allocation.WISH_AND_WAIT,
+    "ExternAanbod": Allocation.OUTSIDE_LANDLORD,
+}
+
+GROUPS: dict[str, dict[str, Any]] = {
+    "NONE": {},
+    "NO_PREFERENCE": {},
+    "SENIORS55_PLUS": {"min_age": 55},
+    "SENIORS65_PLUS": {"min_age": 65},
+    "SENIORS75_PLUS": {"min_age": 75},
+    "YOUNG_PEOPLE_UP_TO20": {"max_age": 20},
+    "YOUNG_PEOPLE21_UP_TO27": {"min_age": 21, "max_age": 27},
+    "BIG_FAMILY": {"large_family": True},
+}
+
+PLACES = {
+    "Albrandswaard": ("Poortugaal", "Rhoon"),
+    "Barendrecht": ("Barendrecht",),
+    "Capelle aan den IJssel": ("Capelle aan den IJssel",),
+    "Krimpen aan den IJssel": ("Krimpen aan den IJssel",),
+    "Lansingerland": ("Bergschenhoek", "Berkel en Rodenrijs", "Bleiswijk"),
+    "Maassluis": ("Maassluis",),
+    "Nissewaard": ("Abbenbroek", "Geervliet", "Heenvliet", "Hekelingen", "Simonshaven", "Spijkenisse", "Zuidland"),
+    "Ridderkerk": ("Ridderkerk", "Rijsoord", "Oostendam"),
+    "Rotterdam": ("Rotterdam", "Hoek van Holland", "Hoogvliet", "Hoogvliet Rotterdam", "Pernis", "Rozenburg"),
+    "Schiedam": ("Schiedam",),
+    "Vlaardingen": ("Vlaardingen",),
+    "Voorne aan Zee": (
+        *("Brielle", "Hellevoetsluis", "Nieuwenhoorn", "Oostvoorne", "Oudenhoorn"),
+        *("Rockanje", "Tinte", "Vierpolders", "Zwartewaal"),
+    ),
+}
+MUNICIPALITY_OF = {place: municipality for municipality, places in PLACES.items() for place in places}
+
+
+class Rijnmond(SiteReader):
+    code = "rijnmond"
+    name = "Woonnet Rijnmond"
+    municipalities = tuple(PLACES)
+
+    def fetch(self, client: httpx.Client) -> list[HomeData]:
+        rows, cursor = [], None
+        for _ in range(MAX_PAGES):
+            variables = {"first": PAGE_SIZE, "after": cursor, "filter": HOMES_FILTER}
+            page = self._query(client, HOMES_QUERY, variables, "housingPublications", "nodes")
+            rows += [edge["node"] for edge in page["edges"]]
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            cursor = page["pageInfo"]["endCursor"]
+        return parse_rows(self.code, rows, self._parse)
+
+    def with_rules(self, client: httpx.Client, home: HomeData) -> HomeData:
+        variables = {"publicationId": home.external_id}
+        rules = self._query(client, RULES_QUERY, variables, "housingPublicationMatchRules", "publication")
+        return replace(
+            home,
+            requirements=_clean(rules["requirementMatchRules"]),
+            priorities=_clean(rules["priorityMatchRules"]),
+        )
+
+    def _query(self, client: httpx.Client, query: str, variables: dict, *path: str) -> dict:
+        headers = {"x-ec-tenant-id": "woonnetrijnmond"}
+        answer = request_json(
+            client, "POST", env.rijnmond_url, headers=headers, json={"query": query, "variables": variables}
+        )
+        if answer.get("errors"):
+            raise SiteError(f"GraphQL: {answer['errors'][0].get('message')}")
+        try:
+            result = answer["data"]
+            for key in path:
+                result = result[key]
+        except (KeyError, TypeError) as error:
+            raise SiteError(f"Unexpected answer: {error!r}") from error
+        return result
+
+    def _parse(self, row: dict) -> HomeData:
+        unit = row["unit"]
+        place = unit["location"]["addressLine2"]
+        group = unit["suitability"]
+        return HomeData(
+            site=self.code,
+            external_id=row["id"],
+            url=HOME_URL + unit["slug"]["value"],
+            address=unit["location"]["addressLine1"],
+            place=place,
+            municipality=MUNICIPALITY_OF.get(place),
+            rent=rent_or_unknown((unit["basicRent"] or {}).get("exact")),
+            bedrooms=(unit["numberOfBedrooms"] or {}).get("exact"),
+            allocation=ALLOCATIONS.get(row["allocationProcess"]["name"], Allocation.OTHER),
+            published_at=datetime.fromisoformat(row["startTime"]),
+            **GROUPS.get(group, {"other_groups": (group.lower(),)}),
+        )
+
+
+def _clean(rule: dict | None) -> Rule | None:
+    if not rule:
+        return None
+    clean: Rule = {}
+    if rule.get("name"):
+        clean["name"] = " ".join(unescape(rule["name"]).split())
+    if rule.get("and"):
+        clean["and"] = [_clean(part) for part in rule["and"]]
+    if rule.get("or"):
+        clean["or"] = [_clean(part) for part in rule["or"]]
+    return clean or None

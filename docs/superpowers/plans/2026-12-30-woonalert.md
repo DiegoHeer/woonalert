@@ -159,7 +159,7 @@ def test_rijnmond_part_of_town(rijnmond_homes): assert rijnmond_homes["Viskaarwe
 def test_rijnmond_unknown_place_has_no_municipality(): ...   # "Nergenshuizen" → None
 def test_rijnmond_age_groups(): ...  # SENIORS55_PLUS → (55, None); YOUNG_PEOPLE21_UP_TO27 → (21, 27)
 def test_rijnmond_rules_keep_the_tree_without_nbsp(): ...
-def test_haaglanden_drops_home_swaps(haaglanden_homes): assert "Zorgvlietstraat 216" not in haaglanden_homes
+def test_haaglanden_drops_home_swaps(haaglanden_homes): assert "Voorbeeldlaan 1" not in haaglanden_homes
 def test_haaglanden_link(haaglanden_homes):
     assert haaglanden_homes["Sint Martinuslaan 280"].url.endswith(
         "/aanbod/nu-te-huur/te-huur/details/268301-sintmartinuslaan-280-voorburg")
@@ -198,6 +198,10 @@ def test_http_500_and_graphql_errors_are_site_errors(reader): ...
 ---
 
 # PR 2: rules and checks
+
+> Changed in PR 1: the Haaglanden source gives real income rules per home, stored as limits in `Rule`.
+> So `homes/income.py`, `income_check` and `old_income_table` are dropped. The Haaglanden rows in Task 4
+> are tested with rules from the fixture instead of a table. New reason code: `closed`.
 
 ### Task 4: Does it fit?
 
