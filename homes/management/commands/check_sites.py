@@ -22,12 +22,12 @@ class Command(BaseCommand):
     def _print_homes(self, reader: SiteReader) -> bool:
         try:
             with new_client() as client:
-                homes = reader.fetch(client)
+                found = reader.fetch(client)
         except SiteError as error:
             self.stderr.write(f"{reader.code}: {error}")
             return False
-        self.stdout.write(f"{reader.code}: {len(homes)} homes")
-        for home in homes:
+        self.stdout.write(f"{reader.code}: {len(found.homes)} homes, {found.skipped} unreadable")
+        for home in found.homes:
             self.stdout.write(
                 f"  {home.address}, {home.place} ({home.municipality or 'unknown'})"
                 f" | rent {home.rent} | bedrooms {home.bedrooms} | {home.allocation} | {home.url}"

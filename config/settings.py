@@ -1,7 +1,9 @@
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
+from loguru import logger
 
 from config.env import env
 
@@ -53,3 +55,6 @@ LOGGING = {
     # Telegram request URLs contain the bot token, and httpx logs every URL at INFO.
     "loggers": {"httpx": {"level": "WARNING"}, "httpcore": {"level": "WARNING"}},
 }
+
+logger.remove()
+logger.add(sys.stderr, level=env.log_level)

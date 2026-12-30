@@ -28,7 +28,7 @@ def test_dry_run_prints_homes_and_stores_nothing(site_answers, capsys):
     output = capsys.readouterr().out
     assert "Ganzenhoek 30" in output
     assert "Sint Martinuslaan 280" in output
-    assert "rijnmond: 9 homes" in output
+    assert "rijnmond: 9 homes, 1 unreadable" in output
     assert Home.objects.count() == 0
 
 

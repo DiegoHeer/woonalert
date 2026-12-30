@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
@@ -12,6 +13,9 @@ from loguru import logger
 
 class SiteError(Exception):
     """The site could not be read, so its homes are unknown."""
+
+
+UNREADABLE = (KeyError, IndexError, TypeError, ValueError, AttributeError, ArithmeticError)
 
 
 class Allocation(StrEnum):
@@ -65,13 +69,19 @@ class HomeData:
     closes_at: datetime | None = None
 
 
+@dataclass(frozen=True)
+class Found:
+    homes: list[HomeData]
+    skipped: int
+
+
 class SiteReader(ABC):
     code: str
     name: str
     municipalities: tuple[str, ...]
 
     @abstractmethod
-    def fetch(self, client: httpx.Client) -> list[HomeData]:
+    def fetch(self, client: httpx.Client) -> Found:
         """Return every home that is online now. Raise SiteError when that is not possible."""
 
     def with_rules(self, client: httpx.Client, home: HomeData) -> HomeData:
@@ -86,17 +96,25 @@ def request_json(client: httpx.Client, method: str, url: str, **options: Any) ->
         raise SiteError(f"{type(error).__name__}: {error}") from error
 
 
-def parse_rows(site: str, rows: Iterable[dict], parse: Callable[[dict], HomeData]) -> list[HomeData]:
-    homes, broken = [], 0
+@contextmanager
+def reading_answer() -> Iterator[None]:
+    try:
+        yield
+    except UNREADABLE as error:
+        raise SiteError(f"Unexpected answer: {error!r}") from error
+
+
+def parse_rows(site: str, rows: Iterable[dict], parse: Callable[[dict], HomeData]) -> Found:
+    homes, skipped = [], 0
     for row in rows:
         try:
             homes.append(parse(row))
-        except (KeyError, TypeError, ValueError, AttributeError, ArithmeticError) as error:
-            broken += 1
+        except UNREADABLE as error:
+            skipped += 1
             logger.warning("{}: skipped unreadable home: {!r}", site, error)
-    if broken > len(homes):
-        raise SiteError(f"{broken} of {broken + len(homes)} homes are unreadable")
-    return homes
+    if skipped > len(homes):
+        raise SiteError(f"{skipped} of {skipped + len(homes)} homes are unreadable")
+    return Found(homes, skipped)
 
 
 def rent_or_unknown(value: Decimal | int | None) -> Decimal | None:

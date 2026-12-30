@@ -14,7 +14,7 @@ READER = Rijnmond()
 
 @pytest.fixture
 def homes(client_for):
-    return by_address(READER.fetch(client_for(load("rijnmond.json"))))
+    return by_address(READER.fetch(client_for(load("rijnmond.json"))).homes)
 
 
 def test_maps_a_home(homes):
@@ -74,12 +74,44 @@ def test_follows_pages():
     def respond(request: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json=second if json.loads(request.content)["variables"]["after"] else first)
 
-    homes = READER.fetch(httpx.Client(transport=httpx.MockTransport(respond)))
-    assert len(homes) == len(page["edges"]) - 1
+    found = READER.fetch(httpx.Client(transport=httpx.MockTransport(respond)))
+    assert len(found.homes) == len(page["edges"]) - 1
 
 
-def test_one_bad_row_is_skipped(homes):
-    assert len(homes) == len(load("rijnmond.json")["data"]["housingPublications"]["nodes"]["edges"]) - 1
+def test_one_bad_row_is_skipped_and_counted(client_for):
+    found = READER.fetch(client_for(load("rijnmond.json")))
+    assert (len(found.homes), found.skipped) == (9, 1)
+
+
+def test_home_without_a_group_is_for_everyone(client_for):
+    payload = load("rijnmond.json")
+    row = payload["data"]["housingPublications"]["nodes"]["edges"][0]
+    row["node"]["unit"]["suitability"] = None
+    payload["data"]["housingPublications"]["nodes"]["edges"] = [row]
+    assert READER.fetch(client_for(payload)).homes[0].other_groups == ()
+
+
+def test_endless_pages_is_an_error(client_for):
+    payload = load("rijnmond.json")
+    payload["data"]["housingPublications"]["nodes"]["pageInfo"] = {"hasNextPage": True, "endCursor": "again"}
+    with pytest.raises(SiteError, match="pages"):
+        READER.fetch(client_for(payload))
+
+
+def test_condition_without_text_stays_visible(client_for, homes):
+    rules = {"name": None, "or": [{"name": "Starters"}, {"name": None}]}
+    publication = {"requirementMatchRules": rules, "priorityMatchRules": {"name": None}}
+    payload = {"data": {"housingPublicationMatchRules": {"publication": publication}}}
+    home = READER.with_rules(client_for(payload), homes["Ganzenhoek 30"])
+    assert home.requirements == {"or": [{"name": "Starters"}, {"name": "Onbekende voorwaarde"}]}
+    assert home.priorities is None
+
+
+def test_missing_rules_are_a_site_error(client_for, homes):
+    with pytest.raises(SiteError):
+        READER.with_rules(
+            client_for({"data": {"housingPublicationMatchRules": {"publication": None}}}), homes["Ganzenhoek 30"]
+        )
 
 
 def test_mostly_bad_rows_is_an_error(client_for):
@@ -89,7 +121,20 @@ def test_mostly_bad_rows_is_an_error(client_for):
         READER.fetch(client_for(payload))
 
 
-@pytest.mark.parametrize(("payload", "status"), [({}, 500), ({"errors": [{"message": "nope"}]}, 200), ({}, 200)])
+NO_HOMES = {"pageInfo": {"hasNextPage": False}, "edges": []}
+
+
+@pytest.mark.parametrize(
+    ("payload", "status"),
+    [
+        ({}, 500),
+        ({"errors": [{"message": "nope"}]}, 200),
+        ({}, 200),
+        ([], 200),
+        ({"data": {"housingPublications": {"nodes": None}}}, 200),
+        ({"data": {"housingPublications": {"nodes": NO_HOMES}}}, 200),
+    ],
+)
 def test_failures_are_site_errors(client_for, payload, status):
     with pytest.raises(SiteError):
         READER.fetch(client_for(payload, status))

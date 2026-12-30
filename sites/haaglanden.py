@@ -5,7 +5,18 @@ from typing import Any
 import httpx
 
 from config.env import env
-from sites.base import Allocation, HomeData, Rule, SiteError, SiteReader, parse_rows, rent_or_unknown, request_json
+from sites.base import (
+    Allocation,
+    Found,
+    HomeData,
+    Rule,
+    SiteError,
+    SiteReader,
+    parse_rows,
+    reading_answer,
+    rent_or_unknown,
+    request_json,
+)
 
 HOME_URL = "https://www.woonnet-haaglanden.nl/aanbod/nu-te-huur/te-huur/details/"
 PROJECT_URL = "https://www.woonnet-haaglanden.nl/aanbod/nu-te-huur/nieuwbouwprojecten/verzameladvertenties/details/"
@@ -18,7 +29,15 @@ ALLOCATIONS = {
     "loting": Allocation.LOTTERY,
     "eerste_reageerder": Allocation.FIRST_TO_RESPOND,
 }
-SENIOR_GROUPS = {"55_plus", "65_plus", "75_plus"}
+SENIOR_GROUPS = {"55_plus": 55, "65_plus": 65, "75_plus": 75}
+PRIORITIES = {
+    "starters": "Starters",
+    "jongeren": "Jongeren",
+    "minimaal65": "65-plussers",
+    "binnenGemeente": "Inwoners uit de gemeente {municipality}",
+    "binnenWijk": "Inwoners uit de wijk",
+}
+ANY_AGE = {"min": 0, "max": 999}
 
 
 class Haaglanden(SiteReader):
@@ -29,19 +48,23 @@ class Haaglanden(SiteReader):
         *("Rijswijk", "Wassenaar", "Westland", "Zoetermeer"),
     )
 
-    def fetch(self, client: httpx.Client) -> list[HomeData]:
+    def fetch(self, client: httpx.Client) -> Found:
         rows = []
         for page in range(MAX_PAGES):
             parameters = {"limit": PAGE_SIZE, "page": page, "locale": "nl_NL"}
             answer = request_json(client, "GET", env.haaglanden_url, params=parameters)
-            try:
-                rows += [row for row in answer["data"] if not row.get("isWoningruil")]
-                pages = answer.get("_metadata", {}).get("page_count", 1)
-            except (KeyError, TypeError, AttributeError) as error:
-                raise SiteError(f"Unexpected answer: {error!r}") from error
-            if page + 1 >= pages:
+            with reading_answer():
+                rows += answer["data"]
+                last_page = page + 1 >= answer["_metadata"]["page_count"]
+            if last_page:
                 break
-        return parse_rows(self.code, rows, self._parse)
+        else:
+            raise SiteError(f"More than {MAX_PAGES} pages")
+        if not rows:
+            raise SiteError("No homes in the answer")
+        with reading_answer():
+            homes = [row for row in rows if not row.get("isWoningruil")]
+        return parse_rows(self.code, homes, self._parse)
 
     def _parse(self, row: dict) -> HomeData:
         return self._parse_project(row) if row["objectType"] == "project" else self._parse_home(row)
@@ -60,7 +83,7 @@ class Haaglanden(SiteReader):
             rent=rent_or_unknown(row["netRent"]),
             bedrooms=(row["sleepingRoom"] or {}).get("amountOfRooms"),
             allocation=ALLOCATIONS.get(row["model"]["modelCategorie"]["code"], Allocation.OTHER),
-            min_age=_above_adult(row["minimumAge"]),
+            min_age=_above_adult(row["minimumAge"]) or _senior_age(groups),
             max_age=row["maximumAge"],
             other_groups=tuple(group for group in groups if group != "regulier" and group not in SENIOR_GROUPS),
             requirements=_household_rules(row, _income_rules(row)),
@@ -96,15 +119,23 @@ def _household_rules(row: dict, income: Rule | None = None) -> Rule | None:
 
 
 def _income_rules(row: dict) -> Rule | None:
+    if not row["netRent"]:
+        return None
     options: list[Rule] = []
     for rule in row["relatieHuurInkomenRegels"]:
         if not Decimal(rule["huurprijs"]["min"]) <= Decimal(row["netRent"]) <= Decimal(rule["huurprijs"]["max"]):
             continue
         people = _limits("people", rule["huishoudGrootte"]["min"], rule["huishoudGrootte"]["max"])
-        options.append(people | _income(rule["inkomen"]))
+        special = {} if _is_for_everyone(rule) else {"exception": True}
+        options.append(people | _income(rule["inkomen"]) | special)
         if rule["inkomenUitzondering"] != rule["inkomen"]:
             options.append(people | _income(rule["inkomenUitzondering"]) | {"exception": True})
     return {"or": options} if options else None
+
+
+def _is_for_everyone(rule: dict) -> bool:
+    special_fields = ("corporatieId", "plaatsId", "aowLeeftijdAlsLeeftijdMin", "aowLeeftijdAlsLeeftijdMax")
+    return rule["leeftijd"] == ANY_AGE and not any(rule[field] for field in special_fields)
 
 
 def _income(limits: dict[str, str]) -> Rule:
@@ -117,14 +148,18 @@ def _limits(what: str, minimum: int | None, maximum: int | None) -> dict[str, An
 
 
 def _priorities(row: dict) -> Rule | None:
-    names = {
-        "starters": "Starters",
-        "binnenGemeente": f"Inwoners uit de gemeente {row['municipality']['name']}",
-        "binnenWijk": "Inwoners uit de wijk",
-    }
-    active = [rule["code"] for rule in row["sorteringBeleidsregels"]]
-    rules: list[Rule] = [{"name": name} for code, name in names.items() if code in active]
-    return {"and": rules} if rules else None
+    names = [_priority_name(rule["code"], row["municipality"]["name"]) for rule in row["sorteringBeleidsregels"]]
+    return {"and": [{"name": name} for name in dict.fromkeys(names)]} if names else None
+
+
+def _priority_name(code: str, municipality: str) -> str:
+    if code.startswith("doorstroming"):
+        return "Doorstromers"
+    return PRIORITIES.get(code, code).format(municipality=municipality)
+
+
+def _senior_age(groups: list[str]) -> int | None:
+    return min((SENIOR_GROUPS[group] for group in groups if group in SENIOR_GROUPS), default=None)
 
 
 def _above_adult(age: int | None) -> int | None:

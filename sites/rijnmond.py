@@ -6,11 +6,23 @@ from typing import Any
 import httpx
 
 from config.env import env
-from sites.base import Allocation, HomeData, Rule, SiteError, SiteReader, parse_rows, rent_or_unknown, request_json
+from sites.base import (
+    Allocation,
+    Found,
+    HomeData,
+    Rule,
+    SiteError,
+    SiteReader,
+    parse_rows,
+    reading_answer,
+    rent_or_unknown,
+    request_json,
+)
 
 HOME_URL = "https://www.woonnetrijnmond.nl/nl-NL/aanbod/advertentie/"
 PAGE_SIZE = 100
 MAX_PAGES = 20
+UNKNOWN_CONDITION: Rule = {"name": "Onbekende voorwaarde"}
 
 HOMES_QUERY = """
 query($first: Int, $after: String, $filter: HousingWherePublicationFilterInput) {
@@ -93,45 +105,48 @@ class Rijnmond(SiteReader):
     name = "Woonnet Rijnmond"
     municipalities = tuple(PLACES)
 
-    def fetch(self, client: httpx.Client) -> list[HomeData]:
+    def fetch(self, client: httpx.Client) -> Found:
         rows, cursor = [], None
         for _ in range(MAX_PAGES):
             variables = {"first": PAGE_SIZE, "after": cursor, "filter": HOMES_FILTER}
-            page = self._query(client, HOMES_QUERY, variables, "housingPublications", "nodes")
-            rows += [edge["node"] for edge in page["edges"]]
-            if not page["pageInfo"]["hasNextPage"]:
+            answer = self._query(client, HOMES_QUERY, variables)
+            with reading_answer():
+                page = answer["housingPublications"]["nodes"]
+                rows += [edge["node"] for edge in page["edges"]]
+                more = page["pageInfo"]["hasNextPage"]
+                cursor = page["pageInfo"].get("endCursor")
+            if not more:
                 break
-            cursor = page["pageInfo"]["endCursor"]
+        else:
+            raise SiteError(f"More than {MAX_PAGES} pages")
+        if not rows:
+            raise SiteError("No homes in the answer")
         return parse_rows(self.code, rows, self._parse)
 
     def with_rules(self, client: httpx.Client, home: HomeData) -> HomeData:
-        variables = {"publicationId": home.external_id}
-        rules = self._query(client, RULES_QUERY, variables, "housingPublicationMatchRules", "publication")
-        return replace(
-            home,
-            requirements=_clean(rules["requirementMatchRules"]),
-            priorities=_clean(rules["priorityMatchRules"]),
-        )
+        answer = self._query(client, RULES_QUERY, {"publicationId": home.external_id})
+        with reading_answer():
+            rules = answer["housingPublicationMatchRules"]["publication"]
+            return replace(
+                home,
+                requirements=_clean(rules["requirementMatchRules"]),
+                priorities=_clean(rules["priorityMatchRules"]),
+            )
 
-    def _query(self, client: httpx.Client, query: str, variables: dict, *path: str) -> dict:
+    def _query(self, client: httpx.Client, query: str, variables: dict) -> dict:
         headers = {"x-ec-tenant-id": "woonnetrijnmond"}
         answer = request_json(
             client, "POST", env.rijnmond_url, headers=headers, json={"query": query, "variables": variables}
         )
-        if answer.get("errors"):
-            raise SiteError(f"GraphQL: {answer['errors'][0].get('message')}")
-        try:
-            result = answer["data"]
-            for key in path:
-                result = result[key]
-        except (KeyError, TypeError) as error:
-            raise SiteError(f"Unexpected answer: {error!r}") from error
-        return result
+        with reading_answer():
+            if answer.get("errors"):
+                raise SiteError(f"GraphQL: {answer['errors'][0].get('message')}")
+            return answer["data"]
 
     def _parse(self, row: dict) -> HomeData:
         unit = row["unit"]
         place = unit["location"]["addressLine2"]
-        group = unit["suitability"]
+        group = unit["suitability"] or "NONE"
         return HomeData(
             site=self.code,
             external_id=row["id"],
@@ -153,8 +168,7 @@ def _clean(rule: dict | None) -> Rule | None:
     clean: Rule = {}
     if rule.get("name"):
         clean["name"] = " ".join(unescape(rule["name"]).split())
-    if rule.get("and"):
-        clean["and"] = [_clean(part) for part in rule["and"]]
-    if rule.get("or"):
-        clean["or"] = [_clean(part) for part in rule["or"]]
+    for kind in ("and", "or"):
+        if rule.get(kind):
+            clean[kind] = [_clean(part) or UNKNOWN_CONDITION for part in rule[kind]]
     return clean or None

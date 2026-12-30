@@ -4,7 +4,7 @@ from decimal import Decimal
 import httpx
 import pytest
 
-from sites.base import Allocation, SiteError
+from sites.base import Allocation, HomeData, SiteError
 from sites.haaglanden import Haaglanden
 from tests.conftest import by_address, load
 
@@ -13,7 +13,13 @@ READER = Haaglanden()
 
 @pytest.fixture
 def homes(client_for):
-    return by_address(READER.fetch(client_for(load("haaglanden.json"))))
+    return by_address(READER.fetch(client_for(load("haaglanden.json"))).homes)
+
+
+def change_first_home(client_for, **changes) -> HomeData:
+    payload = load("haaglanden.json")
+    payload["data"] = [next(row for row in payload["data"] if row["id"] == 268301) | changes]
+    return READER.fetch(client_for(payload)).homes[0]
 
 
 def test_maps_a_home(homes):
@@ -71,7 +77,60 @@ def test_wider_income_limit_is_marked_as_an_exception(homes):
 
 def test_local_priority(homes):
     assert {"name": "Inwoners uit de gemeente Westland"} in homes["Fuut 2"].priorities["and"]
-    assert homes["Sint Martinuslaan 280"].priorities is None
+
+
+def test_every_other_priority_is_kept_once(homes):
+    assert homes["Sint Martinuslaan 280"].priorities == {"and": [{"name": "65-plussers"}, {"name": "Doorstromers"}]}
+
+
+def test_unknown_priority_is_kept_as_its_code(client_for):
+    home = change_first_home(client_for, sorteringBeleidsregels=[{"code": "newRule"}])
+    assert home.priorities == {"and": [{"name": "newRule"}]}
+
+
+def test_unknown_rent_keeps_the_home_without_income_rules(client_for):
+    home = change_first_home(client_for, netRent=None)
+    assert home.rent is None
+    assert home.requirements == {"and": [{"min_people": 4, "max_people": 5}]}
+
+
+def test_senior_group_without_an_age_still_has_its_age_limit(client_for):
+    assert change_first_home(client_for, doelgroepen=[{"code": "65_plus"}], minimumAge=18).min_age == 65
+
+
+@pytest.mark.parametrize(
+    "special",
+    [{"corporatieId": 4}, {"plaatsId": 2}, {"leeftijd": {"min": 0, "max": 27}}, {"aowLeeftijdAlsLeeftijdMin": 1}],
+)
+def test_income_rule_for_special_cases_is_an_exception(client_for, special):
+    rule = {
+        "corporatieId": None,
+        "plaatsId": None,
+        "leeftijd": {"min": 0, "max": 999},
+        "aowLeeftijdAlsLeeftijdMin": 0,
+        "aowLeeftijdAlsLeeftijdMax": 0,
+        "huishoudGrootte": {"min": 1, "max": 1},
+        "huurprijs": {"min": "0.00", "max": "999.00"},
+        "inkomen": {"min": "0.00", "max": "30000.00"},
+        "inkomenUitzondering": {"min": "0.00", "max": "30000.00"},
+    }
+    home = change_first_home(client_for, relatieHuurInkomenRegels=[rule | special])
+    assert [option.get("exception") for option in home.requirements["and"][-1]["or"]] == [True]
+
+
+def test_reads_every_page():
+    pages = [load("haaglanden.json") | {"_metadata": {"page_count": 2}} for _ in range(2)]
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=pages[int(request.url.params["page"])])
+
+    found = READER.fetch(httpx.Client(transport=httpx.MockTransport(respond)))
+    assert len(found.homes) == 14
+
+
+def test_too_many_pages_is_an_error(client_for):
+    with pytest.raises(SiteError, match="pages"):
+        READER.fetch(client_for(load("haaglanden.json") | {"_metadata": {"page_count": 99}}))
 
 
 def test_new_build_project(homes):
@@ -88,16 +147,27 @@ def test_place_has_no_province_suffix(homes):
     assert "Rijswijk" in {home.place for home in homes.values()}
 
 
-def test_one_bad_row_is_skipped(homes):
-    assert len(homes) == 7
+def test_one_bad_row_is_skipped_and_counted(client_for):
+    found = READER.fetch(client_for(load("haaglanden.json")))
+    assert (len(found.homes), found.skipped) == (7, 1)
 
 
 def test_mostly_bad_rows_is_an_error(client_for):
     with pytest.raises(SiteError):
-        READER.fetch(client_for({"data": [{"id": 1}, {"id": 2}]}))
+        READER.fetch(client_for({"_metadata": {"page_count": 1}, "data": [{"id": 1}, {"id": 2}]}))
 
 
-@pytest.mark.parametrize("response", [httpx.Response(500), httpx.Response(200, text="<html>"), httpx.Response(200)])
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(500),
+        httpx.Response(200, text="<html>"),
+        httpx.Response(200),
+        httpx.Response(200, json=[]),
+        httpx.Response(200, json={"data": [{}]}),
+        httpx.Response(200, json={"_metadata": {"page_count": 1}, "data": []}),
+    ],
+)
 def test_failures_are_site_errors(response):
     with pytest.raises(SiteError):
         READER.fetch(httpx.Client(transport=httpx.MockTransport(lambda _: response)))
