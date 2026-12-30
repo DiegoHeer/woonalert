@@ -202,6 +202,10 @@ def test_http_500_and_graphql_errors_are_site_errors(reader): ...
 > Changed in PR 1: the Haaglanden source gives real income rules per home, stored as limits in `Rule`.
 > So `homes/income.py`, `income_check` and `old_income_table` are dropped. The Haaglanden rows in Task 4
 > are tested with rules from the fixture instead of a table. New reason code: `closed`.
+>
+> Changed in PR 2: `judge` takes the moment, not the year. Reasons are `closed`, `place`, `rent`, `bedrooms`,
+> `large_family`, `people`, `children`, `income` and `age`. Warnings are `unknown_*`, `*_not_set`, `age_unsure`,
+> `special_case`, `lower_chance` and `priority_for`. A large family is 5 people or more, as the live homes ask.
 
 ### Task 4: Does it fit?
 
