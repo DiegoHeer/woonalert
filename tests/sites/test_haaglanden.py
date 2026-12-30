@@ -83,6 +83,12 @@ def test_every_other_priority_is_kept_once(homes):
     assert homes["Sint Martinuslaan 280"].priorities == {"and": [{"name": "65-plussers"}, {"name": "Doorstromers"}]}
 
 
+def test_every_kind_of_moving_on_priority_has_one_name(client_for):
+    codes = [{"code": "doorstroming"}, {"code": "DoorstromingHuishoudensDieGroteWoningAchterlatenInGemeente"}]
+    home = change_first_home(client_for, sorteringBeleidsregels=codes)
+    assert home.priorities == {"and": [{"name": "Doorstromers"}]}
+
+
 def test_unknown_priority_is_kept_as_its_code(client_for):
     home = change_first_home(client_for, sorteringBeleidsregels=[{"code": "newRule"}])
     assert home.priorities == {"and": [{"name": "newRule"}]}

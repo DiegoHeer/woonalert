@@ -153,7 +153,7 @@ def _priorities(row: dict) -> Rule | None:
 
 
 def _priority_name(code: str, municipality: str) -> str:
-    if code.startswith("doorstroming"):
+    if code.lower().startswith("doorstroming"):
         return "Doorstromers"
     return PRIORITIES.get(code, code).format(municipality=municipality)
 
