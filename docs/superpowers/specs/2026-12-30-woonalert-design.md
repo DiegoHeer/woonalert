@@ -100,8 +100,9 @@ This is the source the website itself uses. Tested 2026-12-30: 216 rows in one r
 - It gives rent, bedrooms, age limits, household size, children, and income rules per rent and
   household size (`relatieHuurInkomenRegels`). `inkomenUitzondering` is a wider income limit whose
   meaning is not documented: treat it as a warning.
-- New-build projects (`objectType: project`) are separate rows with a sign-up end date and only a
-  total-rent range, so their basic rent is unknown.
+- New-build projects (`objectType: project`) are separate rows with only a total-rent range, so their
+  basic rent is unknown. `closingDate` is the last day to react. `einddatumAanmelden` is only the end of
+  the newsletter sign-up: do not use it.
 - An older feed (`getallobjects`) misses projects and income rules. Do not use it.
 
 Neither feed is an official public API and no site terms on automatic reading were found. So:

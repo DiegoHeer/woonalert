@@ -138,7 +138,7 @@ def test_new_build_project(homes):
     assert project.allocation is Allocation.NEW_BUILD_PROJECT
     assert (project.municipality, project.place, project.bedrooms) == ("Pijnacker-Nootdorp", "Pijnacker", 2)
     assert project.rent is None
-    assert project.closes_at == datetime.fromisoformat("2026-12-14T00:00:00+00:00")
+    assert project.closes_at == datetime.fromisoformat("2026-12-31T19:00:00+00:00")
     assert project.external_id == "project-7"
     assert project.url.endswith("/nieuwbouwprojecten/verzameladvertenties/details/7p-tuindershoffase3borchideetuin")
 

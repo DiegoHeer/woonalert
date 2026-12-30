@@ -107,7 +107,7 @@ class Haaglanden(SiteReader):
             max_age=row["maximumAge"],
             requirements=_household_rules(row),
             published_at=_moment(row["publicationDate"]),
-            closes_at=_moment(row["einddatumAanmelden"] or row["closingDate"]),
+            closes_at=_moment(row["closingDate"]),
         )
 
 
