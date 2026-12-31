@@ -49,8 +49,10 @@ async def deliver(bot: Bot) -> None:
 
 async def _send_all(bot: Bot, person: Person) -> None:
     messages = deque(await sync_to_async(_waiting)(person))
-    while messages and await Person.objects.ready().filter(pk=person.pk).aexists():
+    while messages:
         message = messages.popleft()
+        if not await sync_to_async(_still_right)(person, message):
+            return  # the next round starts again with the new settings
         try:
             await bot.send_message(
                 person.chat_id,
@@ -80,6 +82,12 @@ def _waiting(person: Person) -> list[Message]:
     matches = person.matches.filter(still_open, fits=True, sent_at=None, home__online=True).select_related("home")
     with override(person.language):
         return _messages(list(matches.order_by("pk")))
+
+
+def _still_right(person: Person, message: Message) -> bool:
+    ids = [match.pk for match in message.matches]
+    waiting = person.matches.filter(pk__in=ids, fits=True, sent_at=None).count()
+    return waiting == len(ids) and Person.objects.ready().filter(pk=person.pk).exists()
 
 
 def _simpler(person: Person, message: Message) -> list[Message]:
