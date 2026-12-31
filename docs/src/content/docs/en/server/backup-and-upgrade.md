@@ -64,5 +64,5 @@ you need the backup from before the upgrade.
 
 ## An older install with a `data` folder
 
-Does your file say `./data:/data`? Keep it that way. Your backup is then a copy of that folder, made while woonalert is
+Does your file say `./data:/data`? Keep it that way, else woonalert starts with an empty database. Your backup is then a copy of that folder, made while woonalert is
 stopped. The folder must belong to user 1000.
