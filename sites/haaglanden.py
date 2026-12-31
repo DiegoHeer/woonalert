@@ -12,14 +12,16 @@ from sites.base import (
     Rule,
     SiteError,
     SiteReader,
+    if_readable,
     parse_rows,
     reading_answer,
     rent_or_unknown,
     request_json,
 )
 
-HOME_URL = "https://www.woonnet-haaglanden.nl/aanbod/nu-te-huur/te-huur/details/"
-PROJECT_URL = "https://www.woonnet-haaglanden.nl/aanbod/nu-te-huur/nieuwbouwprojecten/verzameladvertenties/details/"
+SITE_URL = "https://www.woonnet-haaglanden.nl"
+HOME_URL = f"{SITE_URL}/aanbod/nu-te-huur/te-huur/details/"
+PROJECT_URL = f"{SITE_URL}/aanbod/nu-te-huur/nieuwbouwprojecten/verzameladvertenties/details/"
 PAGE_SIZE = 300
 MAX_PAGES = 10
 ADULT_AGE = 18
@@ -91,6 +93,7 @@ class Haaglanden(SiteReader):
             priorities=_priorities(row),
             published_at=_moment(row["publicationDate"]),
             closes_at=_moment(row["closingDate"]),
+            photo_url=if_readable(lambda: SITE_URL + row["pictures"][0]["uri"]),
         )
 
     def _parse_project(self, row: dict) -> HomeData:
@@ -109,6 +112,7 @@ class Haaglanden(SiteReader):
             requirements=_household_rules(row),
             published_at=_moment(row["publicationDate"]),
             closes_at=_moment(row["closingDate"]),
+            photo_url=if_readable(lambda: SITE_URL + row["pictures"][0]["uri"]),
         )
 
 

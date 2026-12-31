@@ -13,6 +13,7 @@ from sites.base import (
     Rule,
     SiteError,
     SiteReader,
+    if_readable,
     parse_rows,
     reading_answer,
     rent_or_unknown,
@@ -33,6 +34,7 @@ query($first: Int, $after: String, $filter: HousingWherePublicationFilterInput) 
         id startTime allocationProcess { name }
         unit {
           slug { value } basicRent { exact } numberOfBedrooms { exact } suitability
+          photos(size: PRESENTATION) { edges { node { url } } }
           location { addressLine1 addressLine2 }
         }
       } }
@@ -159,6 +161,7 @@ class Rijnmond(SiteReader):
             bedrooms=(unit["numberOfBedrooms"] or {}).get("exact"),
             allocation=ALLOCATIONS.get(row["allocationProcess"]["name"], Allocation.OTHER),
             published_at=datetime.fromisoformat(row["startTime"]),
+            photo_url=if_readable(lambda: unit["photos"]["edges"][0]["node"]["url"]),
             **GROUPS.get(group, {"other_groups": (group.lower(),)}),
         )
 

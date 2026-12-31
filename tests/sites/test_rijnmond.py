@@ -138,3 +138,8 @@ NO_HOMES = {"pageInfo": {"hasNextPage": False}, "edges": []}
 def test_failures_are_site_errors(client_for, payload, status):
     with pytest.raises(SiteError):
         READER.fetch(client_for(payload, status))
+
+
+def test_first_picture(homes):
+    assert homes["Ganzenhoek 30"].photo_url == "https://filecabinet.embracecloud.nl/ganzenhoek.jpg"
+    assert homes["Rijnsingel 437"].photo_url is None

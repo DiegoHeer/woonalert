@@ -26,6 +26,7 @@ class Home(models.Model):
     priorities = models.JSONField(null=True)
     published_at = models.DateTimeField(null=True)
     closes_at = models.DateTimeField(null=True)
+    photo_url = models.URLField(max_length=500, null=True)
 
     first_seen = models.DateTimeField(default=timezone.now)
     last_seen = models.DateTimeField(default=timezone.now, db_index=True)

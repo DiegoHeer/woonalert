@@ -192,3 +192,15 @@ def test_no_maximum_income_is_no_limit(client_for):
     rules = [rule | {"inkomen": {"min": "45479", "max": "9999999"}} for rule in row["relatieHuurInkomenRegels"]]
     incomes = change_first_home(client_for, relatieHuurInkomenRegels=rules).requirements["and"][-1]["or"]
     assert {"min_people": 1, "max_people": 1, "min_income": 45479} in incomes
+
+
+def test_first_picture(homes):
+    folder = "https://www.woonnet-haaglanden.nl/portal/uploads/"
+    assert homes["Sint Martinuslaan 280"].photo_url == folder + "dwelling/pictures/first.JPG"
+    assert homes["Tuindershof Fase 3B: Orchideetuin"].photo_url == folder + "project/afbeelding/project.jpg"
+    assert homes["Fuut 2"].photo_url is None
+
+
+@pytest.mark.parametrize("pictures", [None, [{}], "broken"])
+def test_strange_pictures_do_not_lose_the_home(client_for, pictures):
+    assert change_first_home(client_for, pictures=pictures).photo_url is None

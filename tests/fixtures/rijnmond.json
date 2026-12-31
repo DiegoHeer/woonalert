@@ -32,7 +32,21 @@
                 "availableFor": {
                   "name": "Geen voorkeur"
                 },
-                "suitability": "NO_PREFERENCE"
+                "suitability": "NO_PREFERENCE",
+                "photos": {
+                  "edges": [
+                    {
+                      "node": {
+                        "url": "https://filecabinet.embracecloud.nl/ganzenhoek.jpg"
+                      }
+                    },
+                    {
+                      "node": {
+                        "url": "https://filecabinet.embracecloud.nl/second.jpg"
+                      }
+                    }
+                  ]
+                }
               }
             }
           },
@@ -61,7 +75,10 @@
                 "availableFor": {
                   "name": "55+-ers"
                 },
-                "suitability": "SENIORS55_PLUS"
+                "suitability": "SENIORS55_PLUS",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -90,7 +107,10 @@
                 "availableFor": {
                   "name": "Jongeren (21 t/m 27 jaar)"
                 },
-                "suitability": "YOUNG_PEOPLE21_UP_TO27"
+                "suitability": "YOUNG_PEOPLE21_UP_TO27",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -119,7 +139,10 @@
                 "availableFor": {
                   "name": ""
                 },
-                "suitability": "NONE"
+                "suitability": "NONE",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -148,7 +171,10 @@
                 "availableFor": {
                   "name": ""
                 },
-                "suitability": "NONE"
+                "suitability": "NONE",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -177,7 +203,10 @@
                 "availableFor": {
                   "name": ""
                 },
-                "suitability": "NONE"
+                "suitability": "NONE",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -206,7 +235,10 @@
                 "availableFor": {
                   "name": "Groot gezin"
                 },
-                "suitability": "BIG_FAMILY"
+                "suitability": "BIG_FAMILY",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -235,7 +267,10 @@
                 "availableFor": {
                   "name": "Starters"
                 },
-                "suitability": "STARTERS"
+                "suitability": "STARTERS",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },
@@ -264,7 +299,10 @@
                 "availableFor": {
                   "name": "Geen voorkeur"
                 },
-                "suitability": "NO_PREFERENCE"
+                "suitability": "NO_PREFERENCE",
+                "photos": {
+                  "edges": []
+                }
               }
             }
           },

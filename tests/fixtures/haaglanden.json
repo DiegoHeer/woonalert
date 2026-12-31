@@ -44,7 +44,8 @@
         }
       },
       "sorteringBeleidsregels": [],
-      "relatieHuurInkomenRegels": []
+      "relatieHuurInkomenRegels": [],
+      "pictures": []
     },
     {
       "id": 268301,
@@ -681,6 +682,18 @@
           "inkomensGroepId": 0,
           "relatieHuurInkomenSetId": 7
         }
+      ],
+      "pictures": [
+        {
+          "label": "",
+          "type": "JPG",
+          "uri": "/portal/uploads/dwelling/pictures/first.JPG"
+        },
+        {
+          "label": "",
+          "type": "JPG",
+          "uri": "/portal/uploads/dwelling/pictures/second.JPG"
+        }
       ]
     },
     {
@@ -1315,7 +1328,8 @@
           "inkomensGroepId": 0,
           "relatieHuurInkomenSetId": 7
         }
-      ]
+      ],
+      "pictures": []
     },
     {
       "id": 268737,
@@ -1949,7 +1963,8 @@
           "inkomensGroepId": 0,
           "relatieHuurInkomenSetId": 7
         }
-      ]
+      ],
+      "pictures": []
     },
     {
       "id": 269590,
@@ -2583,7 +2598,8 @@
           "inkomensGroepId": 0,
           "relatieHuurInkomenSetId": 7
         }
-      ]
+      ],
+      "pictures": []
     },
     {
       "id": 269828,
@@ -3220,7 +3236,8 @@
           "inkomensGroepId": 0,
           "relatieHuurInkomenSetId": 7
         }
-      ]
+      ],
+      "pictures": []
     },
     {
       "id": 269839,
@@ -3860,7 +3877,8 @@
           "inkomensGroepId": 0,
           "relatieHuurInkomenSetId": 7
         }
-      ]
+      ],
+      "pictures": []
     },
     {
       "id": 7,
@@ -3890,6 +3908,13 @@
         {
           "amountOfRooms": 2
         }
+      ],
+      "pictures": [
+        {
+          "label": "",
+          "type": "jpg",
+          "uri": "/portal/uploads/project/afbeelding/project.jpg"
+        }
       ]
     },
     {
@@ -3902,7 +3927,8 @@
       "maximumHouseholdSize": null,
       "inwonendeKinderenMinimum": null,
       "inwonendeKinderenMaximum": null,
-      "einddatumAanmelden": null
+      "einddatumAanmelden": null,
+      "pictures": []
     }
   ]
 }
