@@ -26,10 +26,12 @@ def started():
     }.items():
         assert published in command
         command = command.replace(published, ours)
-    subprocess.run(shlex.split(command), check=True)
-    yield
-    subprocess.run(["docker", "rm", "-f", NAME], check=True)
-    subprocess.run(["docker", "volume", "rm", f"{NAME}-data"], check=True)
+    try:
+        subprocess.run(shlex.split(command), check=True)
+        yield
+    finally:  # docker leaves a container behind when its port is in use
+        subprocess.run(["docker", "rm", "-f", NAME])
+        subprocess.run(["docker", "volume", "rm", "-f", f"{NAME}-data"])
 
 
 def is_healthy() -> bool:
