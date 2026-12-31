@@ -23,14 +23,16 @@ locale/   Dutch texts; the English texts are in the code
 
 1. `provider_id` stays `pocket-id` for every login server. It is in the callback address, so a change breaks the
    login of each install.
-2. The bot and the web server are two processes on one SQLite file. Change the settings of a person only through
-   `save_and_judge`, else the bot can send a home that fitted only the old settings.
-3. A value that a site does not give is `None`, never a guess. The person gets a warning to check it.
+2. The bot and the web server are two processes on one SQLite file. Change what a person
+   wants (towns, rent, household) only through `save_and_judge`, else the bot can send a home that fitted only the
+   old settings.
+3. A value that a site does not give is `None`, never a guess. For the town, rent and bedrooms,
+   the person then gets a warning to check it.
 4. Telegram addresses contain the bot token. Keep `httpx` logs at WARNING, and `diagnose=False` in the logger:
    a traceback could show an income.
 5. After a change of a text, run `make texts` and translate it in `locale/nl`. The `.mo` files are not in git.
 6. The panel is in English only. The chat is in English and Dutch.
-7. In the panel, yellow means one thing: a home was found.
+7. In the panel, yellow means one thing: a home was sent.
 8. Tests never touch the real housing sites or Telegram. `tests/e2e/` has stand-ins for both, and for the login.
 
 ## Conventions

@@ -15,8 +15,9 @@ Only the latest release gets security fixes.
 
 ## What woonalert keeps
 
-The database holds what people tell the bot: their towns, highest rent, household, income and birth year, and the
-number of their Telegram chat. Everyone in `ADMIN_EMAILS` can see and change the settings of each person. A way for
+The database holds the name of each person, what they tell the bot (their towns, highest rent, household, income and
+birth year), the number of their Telegram chat, the homes that were compared with their settings, and their answers. It
+also holds the accounts of the admins. Everyone in `ADMIN_EMAILS` can see and change the settings of each person. A way for
 anyone else to read this data is a security bug.
 
 Woonalert never asks for a password of a housing site, and never logs in there.
