@@ -7,6 +7,7 @@ from django.http import HttpRequest, HttpResponse
 OPEN = {
     "health",
     "login",
+    "log_out",
     "logged_out",
     "openid_connect_login",
     "openid_connect_callback",

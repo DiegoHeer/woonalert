@@ -32,7 +32,7 @@ ADDRESSES = [path for path, name in addresses(get_resolver()) if name not in OPE
 
 
 def test_all_pages_are_in_the_list():
-    assert {"/", "/people/", "/homes/", "/check/rijnmond/", "/logout/", "/old/login/"} <= set(ADDRESSES)
+    assert {"/", "/people/", "/homes/", "/check/rijnmond/", "/old/login/"} <= set(ADDRESSES)
 
 
 @pytest.mark.parametrize("path", ADDRESSES)
@@ -64,3 +64,7 @@ def test_unknown_page(panel, settings):
     settings.DEBUG = False
     page = panel.get("/nowhere/")
     assert page.status_code == 404 and "does not exist" in text_of(page)
+
+
+def test_logging_out_after_the_session_ended_does_not_ask_to_sign_in(client):
+    assert client.post("/logout/").url == "/logged-out/"
