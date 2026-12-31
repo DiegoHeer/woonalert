@@ -14,11 +14,25 @@ class Towns(forms.CheckboxSelectMultiple):
     template_name = "panel/_towns.html"
 
 
+class OpenedTowns(forms.MultipleHiddenInput):
+    """Sends an empty value too: else "no towns" and "not known" look the same."""
+
+    def format_value(self, value: list[str] | None) -> list[str]:
+        return ["", *(value or [])]
+
+    def value_from_datadict(self, *args: Any) -> list[str]:
+        return [town for town in super().value_from_datadict(*args) or [] if town]
+
+
+class TownsField(forms.MultipleChoiceField):
+    widget = Towns
+    hidden_widget = OpenedTowns
+
+
 class PersonForm(forms.ModelForm):
-    municipalities = forms.MultipleChoiceField(
+    municipalities = TownsField(
         label="Towns",
         choices=[(reader.name, [(town, town) for town in reader.municipalities]) for reader in READERS.values()],
-        widget=Towns,
         required=False,
     )
 
@@ -40,19 +54,20 @@ class PersonForm(forms.ModelForm):
             field.show_hidden_initial = True  # else a change in the chat meanwhile is undone
 
     def clean_municipalities(self) -> list[str]:
-        towns = sorted(self.cleaned_data["municipalities"])
-        if self.instance.setup_done and not towns:
-            raise forms.ValidationError("Choose at least one town.")
-        return towns
+        return sorted(self.cleaned_data["municipalities"])
 
     def clean(self) -> dict[str, Any]:
         values = super().clean()
+        # What the admin did not change can be newer in the database, from the chat.
+        values |= {field: getattr(self.instance, field) for field in values if field not in self.changed_data}
+        if self.instance.setup_done and values.get("municipalities") == []:
+            self.add_error("municipalities", "Choose at least one town.")
         for field in NUMBERS:
             low, high = self._limits(field)
             if values.get(field) is not None and not low <= values[field] <= high:
                 self.add_error(field, f"Choose a number from {low} to {high}.")
         if "people" in values and values.get("children", 0) >= values["people"]:
-            self.add_error("children", "At least one person must be an adult.")
+            self.add_error("children", f"One person must be an adult. The number of people is {values['people']}.")
         return values
 
     def values_of(self, fields: Iterable[str]) -> dict[str, Any]:

@@ -65,14 +65,14 @@ def state(person: Person) -> tuple[str, str]:
 
 def looks_for(person: Person) -> str:
     """Never the income or the birth year: this is also shown in the list."""
-    if person.municipalities:
-        rent = "No highest rent" if person.max_rent is None else f"Up to {euros(person.max_rent)} a month"
-        return f"{_towns(person.municipalities)}. {rent}, {_bedrooms(person.min_bedrooms)}, for {_household(person)}."
     if not person.chat_id:
         return f"{person} did not open the invite link yet."
-    return (
-        f"{person} gets nothing without a town." if person.setup_done else f"{person} did not answer all questions yet."
-    )
+    if not person.setup_done:
+        return f"{person} did not answer all questions yet."
+    if not person.municipalities:
+        return f"{person} gets nothing without a town."
+    rent = "No highest rent" if person.max_rent is None else f"Up to {euros(person.max_rent)} a month"
+    return f"{_towns(person.municipalities)}. {rent}, {_bedrooms(person.min_bedrooms)}, for {_household(person)}."
 
 
 def _towns(towns: list[str]) -> str:

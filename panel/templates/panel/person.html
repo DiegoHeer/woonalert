@@ -14,7 +14,7 @@
 {% endif %}
 {% if form.errors %}<p class="note bad" role="alert">Nothing is saved yet. Look at the red text below.</p>{% endif %}
 <div class="edit">
-  <form method="post" id="person" data-warn>
+  <form method="post" id="person" data-warn="{% if form.errors %}changed{% endif %}">
     {% csrf_token %}
     <section>{% include "panel/_field.html" with field=form.name %}</section>
     <section><h2>Where</h2>{{ form.municipalities }}{{ form.municipalities.errors }}</section>

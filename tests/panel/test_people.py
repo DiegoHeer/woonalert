@@ -1,3 +1,4 @@
+import re
 from datetime import timedelta
 
 import pytest
@@ -65,6 +66,7 @@ def test_five_states(panel, changes, words):
         ({"municipalities": []}, "Test gets nothing without a town."),
         ({"municipalities": [], "setup_done": False}, "Test did not answer all questions yet."),
         ({"municipalities": [], "chat_id": None}, "Test did not open the invite link yet."),
+        ({"setup_done": False}, "Test did not answer all questions yet."),
     ],
 )
 def test_what_a_person_looks_for(changes, sentence):
@@ -161,6 +163,40 @@ def test_wrong_values_are_refused(telegram, panel, changes, field):
     assert not telegram.calls
 
 
+def hidden_values(page: str) -> dict[str, list[str]]:
+    found = {}
+    for name, value in re.findall(r'<input type="hidden" name="(initial-[^"]+)"(?: value="([^"]*)")?', page):
+        found.setdefault(name, []).append(value)
+    return found
+
+
+def test_new_towns_stay_after_an_error_in_another_field(telegram, panel):
+    person = add_person(municipalities=[])
+    page = f"/people/{person.pk}/"
+    typed = {"name": "Test", "language": "en", "min_bedrooms": 0, "people": 1, "children": 0}
+    typed |= {"municipalities": ["Rotterdam"], "directkans_reminder": "on"}
+    refused = panel.post(page, hidden_values(text_of(panel.get(page))) | typed | {"max_rent": 9})
+    assert 'data-warn="changed"' in text_of(refused)
+    panel.post(page, hidden_values(text_of(refused)) | typed | {"max_rent": 900})
+    person.refresh_from_db()
+    assert (person.municipalities, person.max_rent) == (["Rotterdam"], 900)
+
+
+@pytest.mark.parametrize(
+    ("opened", "in_the_chat", "typed", "error"),
+    [
+        ({"people": 3}, {"people": 1}, {"children": 1}, "The number of people is 1."),
+        ({"municipalities": []}, {"municipalities": ["Delft"]}, {"max_rent": 900}, None),
+    ],
+)
+def test_check_uses_what_the_chat_changed_meanwhile(telegram, panel, opened, in_the_chat, typed, error):
+    page = f"/people/{add_person(**opened).pk}/"
+    data = filled_in(panel, page) | typed
+    Person.objects.update(**in_the_chat)
+    answer = panel.post(page, data)
+    assert error in text_of(answer) if error else answer.status_code == 302
+
+
 def test_page_title_keeps_the_saved_name_until_the_save(panel):
     page = f"/people/{add_person(name='Anna').pk}/"
     answer = panel.post(page, filled_in(panel, page) | {"name": "Other", "people": 0})
@@ -185,6 +221,12 @@ def test_pause_and_resume_work_at_once(telegram, panel, add_home):
     assert Person.objects.get().active and not match.fits
     panel.post(active, {"active": "1"})
     assert len(telegram.sent()) == 2
+
+
+def test_resume_without_towns_promises_no_homes(telegram, panel):
+    person = add_person(active=False, municipalities=[])
+    page = text_of(panel.post(f"/people/{person.pk}/active/", {"active": "1"}, follow=True))
+    assert "gets homes again" not in page and "Choose a town" in page
 
 
 def test_no_pause_before_the_setup_is_done(telegram, panel):
@@ -216,6 +258,7 @@ def test_link_is_not_shown_on_the_page_of_another_person(telegram, panel):
     panel.post(f"/people/{anna.pk}/invite/")
     anna.refresh_from_db()
     assert anna.invite_token not in text_of(panel.get(f"/people/{bo.pk}/"))
+    assert anna.invite_token in text_of(panel.get(f"/people/{anna.pk}/"))
 
 
 def test_link_without_a_bot_name(panel, monkeypatch):

@@ -38,13 +38,12 @@ def person(request: HttpRequest, pk: int) -> HttpResponse:
     if form.is_valid():
         _save(request, person, form)
         return redirect("person", pk)
-    owner, link = request.session.pop(NEW_LINK, (None, ""))
     shown = {
         "page": "people",
         "person": person,
         "form": form,
         "sent": _sent_this_week().get(pk, 0),
-        "link": link if owner == pk else "",
+        "link": _new_link_once(request, pk),
     }
     return render(request, "panel/person.html", shown)
 
@@ -53,7 +52,7 @@ def set_active(request: HttpRequest, pk: int) -> HttpResponse:
     person, active = get_object_or_404(Person, pk=pk), request.POST.get("active") == "1"
     if "active" in request.POST and person.setup_done and person.active != active:
         _tell_and_save(request, person, active=active)
-        messages.success(request, f"{person} gets homes again." if active else f"{person} is paused.")
+        messages.success(request, _after(person))
     return redirect("person", pk)
 
 
@@ -81,6 +80,22 @@ def _show_new_link(request: HttpRequest, person: Person) -> HttpResponse:
     except ImproperlyConfigured as error:
         messages.error(request, f"There is no link: {error}")
     return redirect("person", person.pk)
+
+
+def _new_link_once(request: HttpRequest, pk: int) -> str:
+    owner, link = request.session.get(NEW_LINK, (None, ""))
+    if owner != pk:
+        return ""
+    del request.session[NEW_LINK]
+    return link
+
+
+def _after(person: Person) -> str:
+    if not person.active:
+        return f"{person} is paused."
+    if not person.municipalities:
+        return f"{person} is not paused now. Choose a town, else there are no homes."
+    return f"{person} gets homes again."
 
 
 def _save(request: HttpRequest, person: Person, form: PersonForm) -> None:

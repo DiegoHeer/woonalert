@@ -5,7 +5,7 @@
   <a class="back" href="{% url 'people' %}">‹ People</a>
   <h1>Add a person</h1>
   <p class="soft">You get a link to send to this person. The bot asks the other questions in the chat.</p>
-  <form method="post" data-warn>
+  <form method="post" data-warn="{% if form.errors %}changed{% endif %}">
     {% csrf_token %}
     {% include "panel/_field.html" with field=form.name %}
     {% include "panel/_field.html" with field=form.language %}

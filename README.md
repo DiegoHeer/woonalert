@@ -47,7 +47,7 @@ before you copy the folder: a copy of a running database can miss the last chang
 Callback address for the login server: `<APP_URL>/accounts/oidc/pocket-id/login/callback/`.
 It must send the e-mail address and say that the address is verified.
 
-Then open the panel, add a person, and press "Save and create invite link". Send that link to them.
+Then open the panel, add a person, and press "Save and make invite link". Send that link to them.
 
 ## Develop
 
