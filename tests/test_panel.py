@@ -5,6 +5,7 @@ from html import unescape
 
 import pytest
 from django.contrib.auth.models import User
+from django.contrib.staticfiles.finders import find
 from django.utils import timezone
 from django.utils.formats import date_format
 
@@ -237,3 +238,10 @@ def test_homes_matches_and_checks_are_read_only(panel, add_home, model):
     assert panel.post(page + "change/", {}).status_code == 403
     assert panel.post(page + "delete/", {"post": "yes"}).status_code == 403
     assert panel.get(f"/homes/{model}/add/").status_code == 403
+
+
+def test_panel_shows_the_icon_in_the_tab_and_the_menu(panel):
+    page = text_of(panel.get("/"))
+    link = re.search(r'<link rel="icon"\s+href="([^"]+)"\s+type="image/svg\+xml"', page)
+    assert link and f'<img src="{link[1]}"' in page
+    assert find("icon.svg")

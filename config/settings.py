@@ -2,6 +2,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
+from django.templatetags.static import static
 from loguru import logger
 
 from config.env import env
@@ -109,13 +110,15 @@ SOCIALACCOUNT_PROVIDERS = {
 UNFOLD = {
     "SITE_TITLE": "Woonalert",
     "SITE_HEADER": "Woonalert",
-    "SITE_SYMBOL": "home",
+    "SITE_ICON": lambda request: static("icon.svg"),
+    "SITE_FAVICONS": [{"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("icon.svg")}],
     "SHOW_HISTORY": False,
     "SHOW_VIEW_ON_SITE": False,
     "DASHBOARD_CALLBACK": "homes.dashboard.dashboard",
 }
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 if not DEBUG:
     STORAGES = {
