@@ -22,8 +22,22 @@ With another bot, each person needs a new [invite link](../use/invite.mdx). Thei
 
 ## The token in a file
 
-Do you like settings in files? Put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_NAME` (the user name, without `@`) under
-`environment` in `compose.yml`. They win from the panel, and the page **Bot** is then not in the menu.
+Do you like settings in files? Put these lines under `environment` in `compose.yml`, with the user name of your bot without
+`@`:
+
+```yaml
+TELEGRAM_BOT_NAME: my_homes_bot
+TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
+```
+
+And put the token in `.env`:
+
+```bash
+TELEGRAM_BOT_TOKEN='the token from @BotFather'
+```
+
+These values win from the panel, and the page **Bot** is then not in the menu. For a new token, change `.env` and run
+`docker compose up -d`.
 
 ## Who can use the bot
 

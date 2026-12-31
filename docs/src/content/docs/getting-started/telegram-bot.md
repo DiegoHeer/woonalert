@@ -22,8 +22,22 @@ Met een andere bot heeft iedereen een nieuwe [uitnodiging](../use/invite.mdx) no
 
 ## Het token in een bestand
 
-Heb je instellingen liever in een bestand? Zet `TELEGRAM_BOT_TOKEN` en `TELEGRAM_BOT_NAME` (de gebruikersnaam, zonder `@`)
-onder `environment` in `compose.yml`. Die gaan voor op het paneel, en de pagina **Bot** staat dan niet in het menu.
+Heb je instellingen liever in een bestand? Zet deze regels onder `environment` in `compose.yml`, met de gebruikersnaam van je
+bot zonder `@`:
+
+```yaml
+TELEGRAM_BOT_NAME: mijn_woningen_bot
+TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
+```
+
+En zet het token in `.env`:
+
+```bash
+TELEGRAM_BOT_TOKEN='het token van @BotFather'
+```
+
+Deze waarden gaan voor op het paneel, en de pagina **Bot** staat dan niet in het menu. Heb je een nieuw token? Verander het in
+`.env` en voer `docker compose up -d` uit.
 
 ## Wie de bot kan gebruiken
 

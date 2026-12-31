@@ -16,7 +16,7 @@ services:
       # Behind your own proxy with HTTPS? Use that address, such as https://woonalert.example.com
       APP_URL: http://localhost:8000
       # Optional, but recommended: log in through a login server instead of with a password.
-      # Put OIDC_CLIENT_SECRET='<the client secret from your login server>' in .env too.
+      # Put OIDC_CLIENT_SECRET='<the client secret from your login server>' in a `.env` file next to this file.
       # OIDC_SERVER_URL: https://login.example.com
       # OIDC_CLIENT_ID: woonalert
       # OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}

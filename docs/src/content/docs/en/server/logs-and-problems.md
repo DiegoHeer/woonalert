@@ -15,7 +15,8 @@ its logs, but names of homes are visible. Read the text before you share it.
 
 ## The container is not healthy
 
-Woonalert is `healthy` when both the panel and the bot work. The address `/healthz` tells which part has a problem:
+Woonalert is `healthy` when both the panel and the bot run. A bot that waits for a token also counts: the panel then asks for
+it. The address `/healthz` tells which part has a problem:
 
 ```bash
 docker compose exec woonalert python -c "import httpx; print(httpx.get('http://localhost:8000/healthz').text)"

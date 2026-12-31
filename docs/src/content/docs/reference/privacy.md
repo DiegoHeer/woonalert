@@ -24,7 +24,8 @@ leesbaar in de database.
 
 Van elke woning: wat de woningsite openbaar toont.
 
-Alles staat in één databasebestand in het Docker-volume. Het bestand is niet versleuteld. Zorg dus dat je computer en je
+Alles staat in één databasebestand in het Docker-volume. Daarnaast staat `secret_key`, de sleutel die de logins beschermt. De
+bestanden zijn niet versleuteld. Zorg dus dat je computer en je
 back-ups veilig zijn.
 
 ## Wie het kan zien

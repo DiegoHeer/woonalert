@@ -21,7 +21,7 @@ docker compose start woonalert
 Kopieer de database niet terwijl woonalert draait: de laatste wijzigingen kunnen dan ontbreken.
 
 Bewaar `compose.yml`, en `.env` als je dat hebt, bij de back-up. In de back-up staan persoonlijke gegevens, zoals inkomens,
-en het token van je bot. Bewaar hem dus op een veilige plek.
+het token van je bot en de geheime sleutel van de logins. Bewaar hem dus op een veilige plek.
 
 ## Zet een back-up terug
 
@@ -47,7 +47,10 @@ docker compose up -d
 
 4. Na ongeveer een halve minuut moet `docker compose ps` `healthy` tonen.
 
-Met `latest` in `compose.yml` krijg je altijd de nieuwste versie. Wil je zelf het moment kiezen? Gebruik dan een
+Met Houd je eigen `compose.yml`. Je hebt het nieuwste startbestand niet nodig. Wil je het toch? Neem dan eerst je eigen waarden
+over, zoals `TELEGRAM_BOT_NAME`, `TELEGRAM_BOT_TOKEN` en de loginserver, want die staan niet in het nieuwe bestand.
+
+`latest` in `compose.yml` krijg je altijd de nieuwste versie. Wil je zelf het moment kiezen? Gebruik dan een
 versienummer van de releases, zonder de `v`:
 
 ```yaml

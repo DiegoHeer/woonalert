@@ -24,7 +24,8 @@ the database.
 
 For each home: what the housing site shows in public.
 
-Everything is in one database file in the Docker volume. The file is not encrypted, so keep your computer and your backups
+Everything is in one database file in the Docker volume. Next to it is `secret_key`, the key that protects the logins. The
+files are not encrypted, so keep your computer and your backups
 safe.
 
 ## Who can see it
