@@ -1,0 +1,98 @@
+---
+import { WORDS } from "../../motion/bot-words";
+import Phone, { type Message } from "../motion/Phone.astro";
+import Guide from "./Guide.astro";
+
+const messages: Message[] = [
+  { at: 0, lines: [WORDS.language.text], keys: [{ words: "English", tap: 1.2 }, { words: "Nederlands" }] },
+  {
+    at: 1.7,
+    lines: [WORDS.towns.text],
+    keys: [
+      { words: "Delft", tap: 2.9, box: true },
+      { words: "Rijswijk", tap: 3.7, box: true },
+      { words: "Rotterdam", box: true },
+      { words: "Schiedam", box: true },
+      { words: WORDS.townsDone, tap: 4.5, wide: true },
+    ],
+  },
+  {
+    at: 5,
+    lines: [WORDS.rent.text],
+    keys: [{ words: WORDS.rent741 }, { words: WORDS.rent960, tap: 6.4 }, { words: WORDS.rent1264 }, { words: WORDS.noMaximum }],
+  },
+  { at: 6.9, lines: [WORDS.minBedrooms.text], keys: [{ words: WORDS.studio }, { words: "1" }, { words: "2", tap: 8.3 }, { words: "3" }, { words: "4" }] },
+  { at: 8.8, lines: [WORDS.people.text], keys: ["1", "2", "3", "4", "5", "6", "7", "8"].map((words) => ({ words, tap: words === "2" ? 10.2 : undefined })) },
+  { at: 10.7, lines: [WORDS.children.text], keys: [{ words: "0", tap: 12.1 }, { words: "1" }] },
+  { at: 12.6, lines: [WORDS.income.text], keys: [{ words: WORDS.skip, tap: 14.4 }] },
+  { at: 14.9, lines: [WORDS.birthYear.text], keys: [{ words: WORDS.skip, tap: 16.6 }] },
+  { at: 17.1, lines: [WORDS.ready.text] },
+];
+const answers = [
+  { label: "Language", value: "English", at: 1.3 },
+  { label: "Towns", value: "Delft, Rijswijk", at: 4.6 },
+  { label: "Highest rent", value: "€960", at: 6.5 },
+  { label: "Fewest bedrooms", value: "2", at: 8.4 },
+  { label: "People", value: "2", at: 10.3 },
+  { label: "Children under 18", value: "0", at: 12.2 },
+  { label: "Income", value: "Skipped", at: 14.5 },
+  { label: "Birth year", value: "Skipped", at: 16.7 },
+];
+const steps = [
+  { label: "Town and rent", from: 0, show: 6.8 },
+  { label: "Bedrooms", from: 6.9, show: 8.7 },
+  { label: "The people", from: 8.8, show: 17 },
+  { label: "Ready", from: 17.1, show: 19 },
+];
+---
+
+<Guide seconds={21} still={19} steps={steps}>
+  <div class="setup">
+    <Phone messages={messages} />
+    <dl>
+      {answers.map(({ label, value, at }) => <div><dt>{label}</dt><dd data-in={at}>{value}</dd></div>)}
+    </dl>
+  </div>
+  <p slot="text">
+    The bot asks for a language, towns, the highest rent, the fewest bedrooms, the people, the children, the income and the birth
+    year, one after the other. You tap an answer. You can skip the income and the birth year.
+  </p>
+</Guide>
+
+<style>
+  .setup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .setup :global(.phone) {
+    position: relative;
+    flex: 0 1 284px;
+    height: 470px;
+  }
+  dl {
+    flex: 1;
+    max-width: 300px;
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #2c5a49;
+  }
+  dt {
+    color: #b9d2c7;
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  @container (max-width: 560px) {
+    dl {
+      display: none;
+    }
+  }
+</style>

@@ -67,4 +67,4 @@ After about half a minute, the second command shows `healthy`. If not, see
 3. Fill in a name, and press **Save and make invite link**.
 4. Send the link to that person, or open it yourself on your phone.
 
-The bot then asks [a few questions](../use/setup.md), and sends the homes that fit.
+The bot then asks [a few questions](../use/setup.mdx), and sends the homes that fit.

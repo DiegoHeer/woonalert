@@ -1,0 +1,118 @@
+---
+import { CHECK_TIMES } from "../../motion/bot-words";
+import Guide from "./Guide.astro";
+
+const FIRST = 1.5;
+const EACH = 1.8;
+const at = (time: string) => FIRST + CHECK_TIMES.indexOf(time) * EACH;
+
+type Window = "sent" | "failed" | "missed" | "good";
+const SIGNS = { failed: "!", missed: "–" };
+const sites: { name: string; sent: Record<string, number>; other: Record<string, Window> }[] = [
+  { name: "Woonnet Rijnmond", sent: { "10:00": 2, "20:01": 3 }, other: { "14:00": "missed" } },
+  { name: "Woonnet Haaglanden", sent: { "18:00": 1 }, other: { "14:00": "missed", "16:00": "failed" } },
+];
+const windowOf = (site: (typeof sites)[number], time: string) => {
+  if (site.sent[time]) return { state: "sent", sign: site.sent[time] };
+  const state = site.other[time] ?? "good";
+  return { state, sign: SIGNS[state as keyof typeof SIGNS] ?? "" };
+};
+const says = [
+  { text: "Still to come: only a line around it", from: 0 },
+  { text: "Empty: a good check, nothing new", from: at("8:00") },
+  { text: "Yellow: 2 homes were sent", from: at("10:00") },
+  { text: "Empty: a good check, nothing new", from: at("12:00") },
+  { text: "A dash: no check ran", from: at("14:00") },
+  { text: "Red: the check failed", from: at("16:00") },
+  { text: "Yellow: 1 home was sent", from: at("18:00") },
+  { text: "Empty: a good check, nothing new", from: at("19:50") },
+  { text: "Yellow: 3 homes were sent", from: at("20:01") },
+];
+const steps = [
+  { label: "The morning", from: 0, show: at("10:00") + 1 },
+  { label: "No check ran", from: at("14:00"), show: at("14:00") + 1 },
+  { label: "A failed check", from: at("16:00"), show: at("16:00") + 1 },
+  { label: "The evening", from: at("18:00"), show: at("20:01") + 1 },
+];
+const end = at("20:01") + 4;
+---
+
+<Guide seconds={end} still={end - 1} steps={steps}>
+  <div class="says">
+    {says.map(({ text, from }, i) => <p data-in={from} data-out={says[i + 1]?.from}>{text}</p>)}
+  </div>
+  {sites.map((site) => (
+    <div class="site">
+      <h4>{site.name}</h4>
+      <div class="windows">
+        {CHECK_TIMES.map((time) => {
+          const { state, sign } = windowOf(site, time);
+          return <div><span class="window"><b class={state} data-in={at(time)}>{sign}</b></span>{time}</div>;
+        })}
+      </div>
+    </div>
+  ))}
+  <p slot="text">
+    During the day, the windows of each site fill up. An empty window is a good check with nothing new. A yellow window shows how many
+    homes were sent. A dash means that no check ran. A red window means that the check failed.
+  </p>
+</Guide>
+
+<style>
+  .says {
+    display: grid;
+    font: 600 22px/1.3 Gabarito, sans-serif;
+  }
+  .says p {
+    grid-area: 1 / 1;
+  }
+  h4 {
+    margin: 20px 0 10px;
+    font: 600 16px/1.3 Figtree, sans-serif;
+  }
+  .windows {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    color: #b9d2c7;
+    font-size: 13px;
+    text-align: center;
+  }
+  .window {
+    display: block;
+    height: 52px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1.5px #3c7561;
+  }
+  b {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border-radius: 6px;
+    background: #1c5743;
+    color: #fff;
+    font-size: 19px;
+  }
+  .sent {
+    background: #ffc53d;
+    color: #3b2900;
+  }
+  .failed {
+    background: #5b211b;
+    color: #ffd9d3;
+    box-shadow: inset 0 0 0 2px #ff9b8e;
+  }
+  .missed {
+    background: #0c3225;
+    border: 1.5px dashed #6f9a89;
+  }
+  @container (max-width: 480px) {
+    .windows {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .window {
+      height: 42px;
+    }
+  }
+</style>

@@ -1,7 +1,6 @@
 ---
-import { WORDS } from "../../motion/bot-words";
+import { CHECK_TIMES, WORDS } from "../../motion/bot-words";
 
-const checks = ["8:00", "10:00", "12:00", "14:00", "16:00", "18:00", "19:50", "20:01"];
 const privacy = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/reference/privacy/`;
 const sent: Record<string, number> = { "10:00": 2, "20:01": 1 };
 ---
@@ -31,7 +30,7 @@ const sent: Record<string, number> = { "10:00": 2, "20:01": 1 };
     </div>
     <div class="shot">
       <div class="day" role="img" aria-label="A day with eight checks. Two homes were found at 10:00 and one at 20:01.">
-        {checks.map((time) => <span class:list={{ lit: sent[time] }}><b>{sent[time] ?? ""}</b>{time}</span>)}
+        {CHECK_TIMES.map((time) => <span class:list={{ lit: sent[time] }}><b>{sent[time] ?? ""}</b>{time}</span>)}
       </div>
     </div>
   </div>

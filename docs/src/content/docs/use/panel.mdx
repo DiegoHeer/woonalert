@@ -4,11 +4,15 @@ sidebar:
   order: 4
 ---
 
+import PanelDay from "../../../components/guides/PanelDay.astro";
+
 The panel shows what the bot does, and lets you change it. It is in English.
 
 ## Today
 
 Each site has a row of eight windows, one for each check of the day.
+
+<PanelDay />
 
 - **Yellow with a number:** that many homes were sent.
 - **Empty:** the check was good, and there was nothing new.
@@ -26,6 +30,6 @@ settings. The person gets a message about each change.
 ## Homes
 
 All homes that the bot found, also the ones that it did not send. Open **Why not?** below a home to read why it was
-hidden, for each person. [Shown or hidden](../reference/shown-or-hidden.md) explains the rules.
+hidden, for each person. [Shown or hidden](../reference/shown-or-hidden.mdx) explains the rules.
 
 Homes stay here for 90 days after the bot last saw them.
