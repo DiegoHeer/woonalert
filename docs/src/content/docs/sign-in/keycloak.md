@@ -8,7 +8,7 @@ Zo koppel je woonalert aan [Keycloak](https://www.keycloak.org). In deze uitleg 
 van Keycloak, met een realm die `home` heet, en `https://woonalert.example.com` dat van woonalert.
 
 :::note
-Deze uitleg volgt de documentatie van Keycloak. Niemand heeft hem nog met de hand getest met woonalert. Werkt een stap niet?
+Deze uitleg volgt de documentatie van Keycloak. Nog niemand heeft hem met de hand getest met woonalert. Werkt een stap niet?
 [Open dan een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
@@ -37,8 +37,8 @@ Deze uitleg volgt de documentatie van Keycloak. Niemand heeft hem nog met de han
 
 ## E-mailadres
 
-Je gebruiker heeft een e-mailadres nodig waarbij **Email verified** aan staat. Dat vind je onder **Users**.
+Je gebruiker heeft een e-mailadres nodig waarbij **Email verified** aanstaat. Dat vind je onder **Users**.
 
 Mensen kunnen in Keycloak standaard hun eigen adres wijzigen. Wil je dat niet? Open **Realm settings → User profile**, klik
-op `email` en haal het vinkje weg bij **User** onder **Who can edit?**. Laat ook **User registration** uit staan onder
+op `email` en haal het vinkje weg bij **User** onder **Who can edit?**. Laat ook **User registration** uitstaan onder
 **Realm settings → Login**.

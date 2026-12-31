@@ -8,7 +8,7 @@ Zo koppel je woonalert aan [Authelia](https://www.authelia.com). In deze uitleg 
 Authelia en `https://woonalert.example.com` dat van woonalert.
 
 :::note
-Deze uitleg volgt de documentatie van Authelia. Niemand heeft hem nog met de hand getest met woonalert. Werkt een stap niet?
+Deze uitleg volgt de documentatie van Authelia. Nog niemand heeft hem met de hand getest met woonalert. Werkt een stap niet?
 [Open dan een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
@@ -64,5 +64,5 @@ Deze uitleg volgt de documentatie van Authelia. Niemand heeft hem nog met de han
 
 ## E-mailadres
 
-Staan je gebruikers in een bestand? Dan kun je alleen zelf een adres wijzigen, en is dit veilig. Gebruik je LDAP? Zorg dan dat
+Staan je gebruikers in een bestand? Dan kan alleen jij een adres wijzigen, en is dit veilig. Gebruik je LDAP? Zorg dan dat
 mensen hun eigen `mail`-waarde niet kunnen wijzigen.

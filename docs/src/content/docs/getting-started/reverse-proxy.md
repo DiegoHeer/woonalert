@@ -10,7 +10,7 @@ aanneemt en doorgeeft aan woonalert. De bot zelf heeft geen open poort nodig. Hi
 ## Nog geen proxy
 
 Deze opzet start woonalert samen met [Caddy](https://caddyserver.com). Caddy regelt het HTTPS-certificaat voor je. Je hebt
-een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten open staan.
+een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten openstaan.
 
 ```bash
 mkdir woonalert && cd woonalert

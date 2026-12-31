@@ -48,7 +48,7 @@ Het adres in de browser is niet het adres in `APP_URL`, of de proxy geeft de `Ho
 2. Open **Today**. De controles moeten goed zijn. Klik op **Check now** om er een te proberen.
 3. Open **Homes** en kies de persoon. Bij **Why not?** staat waarom een woning verborgen bleef.
 
-Is de status **Paused** en heeft niemand op pauze gezet? Dan heeft de persoon de bot geblokkeerd in Telegram. Die moet de
+Is de status **Paused** en heeft niemand de berichten gepauzeerd? Dan heeft de persoon de bot geblokkeerd in Telegram. Die moet de
 blokkade opheffen en `/start` sturen.
 
 ## Een woningsite werkt niet

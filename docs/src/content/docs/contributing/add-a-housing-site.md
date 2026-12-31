@@ -15,7 +15,7 @@ Elke woningsite heeft één lezer in `sites/`. De chat, de regels en het paneel 
 ## Regels voor een lezer
 
 - Een waarde die de site niet geeft, is `None`. Raad nooit.
-- Geef een `SiteError` als de site niet te lezen is. Een leeg antwoord mag niet lijken op "geen woningen".
+- Gooi een `SiteError` (met `raise`) als de site niet te lezen is. Een leeg antwoord mag niet lijken op "geen woningen".
 - Vraag zo weinig mogelijk op, en log nooit in.
 
 ## Probeer het

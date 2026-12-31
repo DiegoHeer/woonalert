@@ -16,7 +16,7 @@ Deze waarden zet je onder `environment` in `compose.yml`. De startbestanden leze
 | `OIDC_CLIENT_ID` | Verplicht | De client ID van de loginserver |
 | `OIDC_CLIENT_SECRET` | Verplicht, geheim | Het client secret van de loginserver |
 | `DJANGO_SECRET_KEY` | Verplicht, geheim | Een lange willekeurige tekst. Die beschermt de logins. Met een nieuwe tekst moeten beheerders opnieuw inloggen |
-| `ADMIN_CHAT_ID` | Mag leeg | De Telegram-chat die het hoort als een woningsite twee keer achter elkaar niet werkt |
+| `ADMIN_CHAT_ID` | Mag leeg | De Telegram-chat die een bericht krijgt als een woningsite twee keer achter elkaar niet werkt |
 | `LOG_LEVEL` | Mag leeg | Standaard `INFO`. Met `DEBUG` zie je meer |
 
 Voer na een wijziging `docker compose up -d` uit.

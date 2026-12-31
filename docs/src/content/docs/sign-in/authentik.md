@@ -8,7 +8,7 @@ Zo koppel je woonalert aan [Authentik](https://goauthentik.io). In deze uitleg i
 van Authentik en `https://woonalert.example.com` dat van woonalert.
 
 :::note
-Deze uitleg volgt de documentatie van Authentik. Niemand heeft hem nog met de hand getest met woonalert. Werkt een stap
+Deze uitleg volgt de documentatie van Authentik. Nog niemand heeft hem met de hand getest met woonalert. Werkt een stap
 niet? [Open dan een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
@@ -53,4 +53,4 @@ scope mapping (een regel voor wat Authentik aan de app vertelt).
 ## E-mailadres
 
 De mapping zegt dat elk adres bevestigd is. Controleer daarom in de systeeminstellingen van Authentik dat **Allow users to
-change email** uit staat. Staat het aan, dan kan elke gebruiker jouw beheerder worden.
+change email** uitstaat. Staat het aan, dan kan elke gebruiker jouw beheerder worden.
