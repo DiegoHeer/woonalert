@@ -20,6 +20,22 @@ services:
       ADDRESS_URL: http://sites:9000/address
     volumes: ["data:/data"]
     ports: ["127.0.0.1:18000:8000"]
+  # An install without a login server. It has its own Telegram, else the two bots take each other's messages.
+  password-app:
+    image: woonalert:e2e
+    pull_policy: never
+    depends_on: [app]
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: e2e-only
+      TELEGRAM_API_URL: http://telegram-2:9001
+      TELEGRAM_BOT_TOKEN: "1:e2e"
+      TELEGRAM_BOT_NAME: e2e_bot
+      APP_URL: http://panel.test:18003
+      RIJNMOND_URL: http://sites:9000/rijnmond
+      HAAGLANDEN_URL: http://sites:9000/haaglanden
+    volumes: ["password-data:/data"]
+    ports: ["127.0.0.1:18003:8000"]
   sites:
     image: python:3.14-slim
     command: python /stub_sites.py
@@ -33,8 +49,14 @@ services:
     init: true
     ports: ["127.0.0.1:18001:9001"]
     volumes: ["./fake_telegram.py:/fake_telegram.py:ro,z"]
+  telegram-2:
+    image: python:3.14-slim
+    command: python /fake_telegram.py
+    init: true
+    volumes: ["./fake_telegram.py:/fake_telegram.py:ro,z"]
   login:
     image: ghcr.io/navikt/mock-oauth2-server:7.0.2
     ports: ["127.0.0.1:18002:8080"]
 volumes:
   data:
+  password-data:

@@ -1,0 +1,15 @@
+{% extends "panel/plain.html" %}
+{% block title %}Set up{% endblock %}
+{% block content %}
+  <h1>Set up Woonalert</h1>
+  {% if too_many_tries %}
+    {% include "panel/_too_many_tries.html" %}
+  {% else %}
+  <p>Choose the name and password of the admin.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}{% include "panel/_field.html" %}{% endfor %}
+    <button class="btn main">Save and log in</button>
+  </form>
+  {% endif %}
+{% endblock %}
