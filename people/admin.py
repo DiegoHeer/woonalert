@@ -16,6 +16,8 @@ from homes.checking import rejudge
 from people.models import Person
 from sites.registry import READERS
 
+NUMBERS = ("max_rent", "min_bedrooms", "people", "income", "birth_year")
+
 
 class PersonForm(forms.ModelForm):
     municipalities = forms.MultipleChoiceField(
@@ -40,13 +42,19 @@ class PersonForm(forms.ModelForm):
 
     def clean(self) -> dict[str, Any]:
         values = super().clean()
-        for field, question in QUESTIONS.items():
-            low, high = question.typed.start, question.typed.stop - 1
-            if question.typed and values.get(field) is not None and not low <= values[field] <= high:
+        for field in NUMBERS:
+            low, high = self._limits(field)
+            if values.get(field) is not None and not low <= values[field] <= high:
                 self.add_error(field, f"Choose a number from {low} to {high}.")
-        if values.get("children", 0) >= max(values.get("people", 1), 1):
+        if "people" in values and values.get("children", 0) >= values["people"]:
             self.add_error("children", "At least one person must be an adult.")
         return values
+
+    def _limits(self, field: str) -> tuple[int, int]:
+        """The same limits as in the chat."""
+        question = QUESTIONS[field]
+        numbers = question.typed or [int(value) for value, _text in question.choices(self.instance)]
+        return numbers[0], numbers[-1]
 
 
 @admin.register(Person)

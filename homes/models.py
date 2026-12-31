@@ -38,6 +38,10 @@ class Home(models.Model):
     def __str__(self) -> str:
         return f"{self.address}, {self.place}"
 
+    @property
+    def gone(self) -> bool:
+        return not self.online or (self.closes_at is not None and self.closes_at <= timezone.now())
+
     @staticmethod
     def values_from(data: HomeData) -> dict[str, Any]:
         return {field.name: getattr(data, field.name) for field in fields(HomeData)}

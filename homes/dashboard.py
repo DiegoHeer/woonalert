@@ -11,11 +11,10 @@ from django.utils.formats import date_format
 from django.utils.html import format_html
 from django.utils.http import urlencode
 from django.utils.safestring import SafeString
-from django.views.decorators.http import require_POST
 from unfold.widgets import INPUT_CLASSES, SELECT_CLASSES
 
 from bot.render import describe
-from homes.checking import run_check
+from homes.checking import KEEP_UNSEEN, run_check
 from homes.models import Match, SiteCheck
 from homes.overview import ONE_DAY, OverviewRow, daily_overview, midnight
 from homes.rules import Note
@@ -23,7 +22,6 @@ from people.models import Person
 from sites.registry import READERS
 
 DAYS_SHOWN = 7
-MAX_DAYS = 92
 LATEST_HOMES = 20
 
 
@@ -48,11 +46,12 @@ class OverviewFilter(forms.Form):
         values = super().clean()
         if self.errors:
             return values
-        days = (values["end"] - values["start"]).days
-        if days < 0:
+        if values["end"] < values["start"]:
             raise forms.ValidationError("The first day must be before the last day.")
-        if days > MAX_DAYS:
-            raise forms.ValidationError(f"Choose at most {MAX_DAYS} days.")
+        today = timezone.localdate()
+        oldest = today - KEEP_UNSEEN
+        if values["start"] < oldest or values["end"] > today:
+            raise forms.ValidationError(f"Choose days from {date_format(oldest)} to today. Older homes are deleted.")
         return values
 
 
@@ -72,16 +71,24 @@ def dashboard(request: HttpRequest, context: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-@require_POST
 def check_now(request: HttpRequest, code: str) -> HttpResponse:
     if code not in READERS:
         raise Http404
-    check = run_check(code)
+    if request.method == "POST":
+        _check(request, code)
+    return redirect("admin:index")
+
+
+def _check(request: HttpRequest, code: str) -> None:
+    try:
+        check = run_check(code, wait=False)
+    except BlockingIOError:
+        messages.info(request, f"{READERS[code].name} is being checked at this moment. Look again in a minute.")
+        return
     if check.ok:
         messages.success(request, f"{READERS[code].name}: {check.home_count} homes.")
     else:
         messages.error(request, f"{READERS[code].name} failed: {check.error}")
-    return redirect("admin:index")
 
 
 def site_name(code: str) -> str:
@@ -92,7 +99,7 @@ def result(match: Match) -> str:
     if match.sent_at:
         return "Sent " + date_format(timezone.localtime(match.sent_at), "D j M H:i")
     if match.fits:
-        return "Not sent yet" if match.home.online else "Not sent: the home is gone"
+        return "Not sent: the home is gone" if match.home.gone else "Not sent yet"
     return "Hidden: " + in_words(match.reasons)
 
 

@@ -6,8 +6,10 @@ from html import unescape
 import pytest
 from django.contrib.auth.models import User
 from django.utils import timezone
+from django.utils.formats import date_format
 
 from homes import dashboard
+from homes.checking import one_at_a_time
 from homes.models import Match, SiteCheck
 from people.models import Person
 from tests.bot.conftest import CHAT, add_match, add_person
@@ -104,7 +106,16 @@ def test_person_who_did_not_join_gets_no_message(telegram, save):
 
 @pytest.mark.parametrize(
     "changes",
-    [{"people": 1, "children": 1}, {"municipalities": []}, {"birth_year": 1800}, {"income": 12}, {"max_rent": "9"}],
+    [
+        {"people": 0},
+        {"people": 9},
+        {"min_bedrooms": 5},
+        {"people": 1, "children": 1},
+        {"municipalities": []},
+        {"birth_year": 1800},
+        {"income": 12},
+        {"max_rent": "9"},
+    ],
 )
 def test_wrong_preferences_are_refused(telegram, panel, changes):
     person = add_person()
@@ -129,16 +140,25 @@ def test_deleting_a_person_erases_their_data(telegram, panel, add_home):
 
 
 def test_check_now_runs_one_site(panel, monkeypatch):
-    def check(code: str) -> SiteCheck:
+    def check(code: str, wait: bool) -> SiteCheck:
         return SiteCheck.objects.create(site=code, ok=False, error="It is <broken>", finished_at=timezone.now())
 
     monkeypatch.setattr(dashboard, "run_check", check)
-    assert panel.get("/check/rijnmond/").status_code == 405
+    assert panel.get("/check/rijnmond/").url == "/"  # after a new sign-in the browser asks with GET
+    assert not SiteCheck.objects.exists()
     assert panel.post("/check/nowhere/").status_code == 404
     page = panel.post("/check/rijnmond/", follow=True)
     assert SiteCheck.objects.get().site == "rijnmond"
     assert b"<broken>" not in page.content
     assert "It is <broken>" in text_of(page)
+
+
+def test_check_now_does_not_wait_for_a_running_check(panel, settings, tmp_path):
+    settings.DATA_DIR = tmp_path
+    with one_at_a_time("rijnmond"):
+        page = panel.post("/check/rijnmond/", follow=True)
+    assert "is being checked" in text_of(page)
+    assert not SiteCheck.objects.exists()
 
 
 def test_check_now_needs_a_login(client):
@@ -164,15 +184,27 @@ def test_count_links_to_those_matches(panel, add_home):
 def test_overview_filter(panel):
     add_person(1, name="Anna")
     bo = add_person(2, name="Bo")
-    page = panel.get("/", {"person": bo.pk, "start": "2027-01-01", "end": "2027-01-03"})
-    assert [row[0].replace("\N{NO-BREAK SPACE}", " ") for row in page.context["overview"]["rows"]] == [
-        "Sun 3 Jan",
-        "Sat 2 Jan",
-        "Fri 1 Jan",
-    ]
-    assert {str(row[1]) for row in page.context["overview"]["rows"]} == {"Bo"}
-    assert "before" in text_of(panel.get("/", {"start": "2027-01-03", "end": "2027-01-01"}))
-    assert "days" in text_of(panel.get("/", {"start": "2020-01-01", "end": "2027-01-01"}))
+    today = timezone.localdate()
+    page = panel.get("/", {"person": bo.pk, "start": today - timedelta(days=2), "end": today})
+    rows = page.context["overview"]["rows"]
+    days = [date_format(today - timedelta(days=ago), "D j M") for ago in range(3)]
+    assert [row[0].replace("\N{NO-BREAK SPACE}", " ") for row in rows] == days
+    assert {row[1] for row in rows} == {"Bo"}
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "problem"),
+    [
+        (0, 1, "before"),
+        (91, 0, "Choose days from"),
+        (0, -1, "Choose days from"),
+        (-2_900_000, -2_900_000, "Choose days"),
+    ],
+)
+def test_overview_filter_refuses_strange_days(panel, start, end, problem):
+    today = timezone.localdate()
+    chosen = {"start": today - timedelta(days=start), "end": today - timedelta(days=end)}
+    assert problem in text_of(panel.get("/", chosen))
 
 
 def test_start_page_shows_hidden_reason_in_words(panel, add_home):
@@ -186,6 +218,12 @@ def test_start_page_shows_hidden_reason_in_words(panel, add_home):
     page = text_of(panel.get("/"))
     assert "Hidden: The rent of €1,200 is above the maximum of €900. · age: 21 to 27" in page
     assert "Sent " in page
+
+
+@pytest.mark.parametrize("home", [{"online": False}, {"closes_at": timezone.now() - timedelta(minutes=1)}])
+def test_home_that_will_never_be_sent_is_shown_as_gone(panel, add_home, home):
+    add_match(add_person(), add_home(**home))
+    assert "Not sent: the home is gone" in text_of(panel.get("/"))
 
 
 @pytest.mark.parametrize("model", ["home", "match", "sitecheck"])

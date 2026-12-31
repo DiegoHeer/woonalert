@@ -79,6 +79,7 @@ DATABASES = {
 # Traefik, the proxy in front of the app, sets this header.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 CSRF_TRUSTED_ORIGINS = [env.app_url]
+SESSION_COOKIE_AGE = 12 * 60 * 60  # an address removed from ADMIN_EMAILS loses its access at the next sign-in
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = env.app_url.startswith("https://")
 
 LOGIN_URL = "/login/"
