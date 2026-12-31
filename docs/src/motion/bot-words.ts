@@ -44,6 +44,15 @@ export const WORDS = {
     en: "In which year were you born? Type it, for example 1990.",
     nl: "In welk jaar ben je geboren? Typ het, bijvoorbeeld 1990.",
   },
+  places: {
+    startOnly: true,
+    en: "Which places are important to you?",
+    nl: "Welke plekken zijn belangrijk voor je?",
+  },
+  work: { en: "Work", nl: "Werk" },
+  school: { en: "School", nl: "School" },
+  family: { en: "Family", nl: "Familie" },
+  otherPlace: { en: "Other place", nl: "Andere plek" },
   skip: { en: "Skip", nl: "Overslaan" },
   ready: {
     startOnly: true,
@@ -57,6 +66,7 @@ export const WORDS = {
   labelPeople: { en: "People", nl: "Personen" },
   labelChildren: { en: "Children under 18", nl: "Kinderen onder 18" },
   labelIncome: { en: "Income", nl: "Inkomen" },
+  labelPlaces: { en: "Important places", nl: "Belangrijke plekken" },
   labelBirthYear: { en: "Birth year", nl: "Geboortejaar" },
   basicRent: { en: "%(rent)s basic rent", nl: "%(rent)s kale huur" },
   bedrooms: { en: "%(count)s bedrooms", nl: "%(count)s slaapkamers" },

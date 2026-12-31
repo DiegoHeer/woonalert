@@ -3,14 +3,17 @@ from decimal import Decimal
 from html import escape
 from typing import Any
 
+from django.db.models import prefetch_related_objects
 from django.utils import timezone
 from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy, gettext_noop, ngettext
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
+from homes.distance import kilometres
 from homes.models import Home, Match
 from homes.rules import Note
+from people.models import Place
 from sites.base import Allocation
 
 MAX_MESSAGE = 4096
@@ -27,6 +30,13 @@ ALLOCATIONS = {
     Allocation.FIRST_TO_RESPOND: gettext_lazy("first to respond"),
     Allocation.NEW_BUILD_PROJECT: gettext_lazy("new-build project"),
     Allocation.OTHER: gettext_lazy("other"),
+}
+PLACE_ICONS = {Place.Kind.WORK: "💼", Place.Kind.SCHOOL: "🎒", Place.Kind.FAMILY: "❤️", Place.Kind.OTHER: "📍"}
+PLACE_NAMES = {
+    Place.Kind.WORK: gettext_lazy("Work"),
+    Place.Kind.SCHOOL: gettext_lazy("School"),
+    Place.Kind.FAMILY: gettext_lazy("Family"),
+    Place.Kind.OTHER: gettext_lazy("Other place"),
 }
 LIMITS = {
     "people": gettext_noop("household: %(range)s"),
@@ -76,6 +86,8 @@ def home_message(match: Match) -> tuple[str, InlineKeyboardMarkup]:
     home = match.home
     town = f" ({escape(home.municipality)})" if home.municipality not in (None, home.place) else ""
     lines = [f"🏠 <b>{escape(str(home))}</b>{town}", facts(home)]
+    if line := distances(match):
+        lines.append(line)
     if home.closes_at:
         closes = date_format(timezone.localtime(home.closes_at), "D j M H:i")
         lines.append("⏰ " + _("React before %(moment)s") % {"moment": closes})
@@ -95,6 +107,8 @@ def home_buttons(match: Match) -> InlineKeyboardMarkup:
 def list_messages(matches: Iterable[Match], title: str) -> list[tuple[str, list[Match]]]:
     """Put many homes in as few messages as Telegram allows."""
     messages: list[tuple[str, list[Match]]] = []
+    matches = list(matches)
+    prefetch_related_objects(matches, "person__places")
     for match in matches:
         line = _list_line(match)
         if not messages or len(messages[-1][0]) + len(line) + 2 > MAX_MESSAGE:
@@ -110,11 +124,32 @@ def euros(value: Decimal | int | str) -> str:
     return _("€%(amount)s") % {"amount": number}
 
 
+def place_name(kind: str, number: int | None) -> str:
+    return f"{PLACE_NAMES[kind]} {number}" if number else str(PLACE_NAMES[kind])
+
+
+def distances(match: Match) -> str:
+    """How far the home is from each place of the person. Empty without places."""
+    places, home = match.person.numbered_places(), match.home.point
+    if places and home is None:
+        return "📍 " + _("Distance unknown")
+    return " · ".join(
+        f"{PLACE_ICONS[place.kind]} {place_name(place.kind, number)} {_kilometres(kilometres(place.point, home))}"
+        for place, number in places
+    )
+
+
+def _kilometres(distance: float) -> str:
+    decimals = 1 if round(distance, 1) < 10 else 0
+    return _("%(distance)s km") % {"distance": number_format(round(distance, decimals), decimal_pos=decimals)}
+
+
 def _list_line(match: Match) -> str:
     codes = {note["code"] for note in match.warnings}
     chance = " · " + _("lower chance") if "lower_chance" in codes else ""
     check = " ⚠️" if codes - CHANCES else ""
-    return f'🏠 <a href="{escape(match.home.url)}">{escape(str(match.home))}</a>\n{facts(match.home)}{chance}{check}'
+    title = f'🏠 <a href="{escape(match.home.url)}">{escape(str(match.home))}</a>'
+    return "\n".join(filter(None, [title, facts(match.home) + chance + check, distances(match)]))
 
 
 def facts(home: Home) -> str:

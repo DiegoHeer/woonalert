@@ -60,6 +60,49 @@ msgstr "Deze woning is weg."
 msgid "⏰ DirectKans homes appear at 20:00 at Woonnet Rijnmond. You can react until 20:15."
 msgstr "⏰ Om 20:00 komen de DirectKans-woningen op Woonnet Rijnmond. Je kunt reageren tot 20:15."
 
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Which places are important to you? I show how far each home is, in a straight line."
+msgstr "Welke plekken zijn belangrijk voor je? Ik laat zien hoe ver elke woning is, in een rechte lijn."
+
+msgid "Type the address or postcode. You can also send a location with 📎."
+msgstr "Typ het adres of de postcode. Je kunt ook een locatie sturen met 📎."
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "I did not find that address."
+msgstr "Ik heb dat adres niet gevonden."
+
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+msgid "Which one is right?"
+msgstr "Welke klopt?"
+
+msgid "First tap what it is."
+msgstr "Tik eerst aan wat het is."
+
+msgid "Remove place"
+msgstr "Plek verwijderen"
+
+msgid "Add another"
+msgstr "Nog een toevoegen"
+
+#, python-format
+msgid "You can save %(count)s places. Remove one first."
+msgstr "Je kunt %(count)s plekken bewaren. Verwijder er eerst een."
+
+msgid "Location"
+msgstr "Locatie"
+
+msgid "I cannot search for addresses now. Send a location, or try again later."
+msgstr "Ik kan nu geen adressen zoeken. Stuur een locatie, of probeer het later opnieuw."
+
 msgid "waiting time"
 msgstr "inschrijfduur"
 
@@ -83,6 +126,18 @@ msgstr "nieuwbouwproject"
 
 msgid "other"
 msgstr "anders"
+
+msgid "Work"
+msgstr "Werk"
+
+msgid "School"
+msgstr "School"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Other place"
+msgstr "Andere plek"
 
 #, python-format
 msgid "household: %(range)s"
@@ -186,6 +241,13 @@ msgstr "Open woning"
 msgid "€%(amount)s"
 msgstr "€ %(amount)s"
 
+msgid "Distance unknown"
+msgstr "Afstand onbekend"
+
+#, python-format
+msgid "%(distance)s km"
+msgstr "%(distance)s km"
+
 msgid "lower chance"
 msgstr "minder kans"
 
@@ -275,9 +337,6 @@ msgstr "Inkomen"
 msgid "What is your gross income per year, together with your partner? Type a number, for example 35000. Per month? Multiply it by 12 and add holiday pay."
 msgstr "Wat is je bruto inkomen per jaar, samen met je partner? Typ een getal, bijvoorbeeld 35000. Per maand? Doe het keer 12 en tel je vakantiegeld erbij."
 
-msgid "Skip"
-msgstr "Overslaan"
-
 msgid "Birth year"
 msgstr "Geboortejaar"
 
@@ -299,6 +358,15 @@ msgstr "Ik begrijp dat antwoord niet."
 msgid "Choose at least one town."
 msgstr "Kies minstens één gemeente."
 
+msgid "Done! 🎉 I send you a message when a home fits you. Homes that are online now come first."
+msgstr "Klaar! 🎉 Ik stuur je een bericht als een woning bij je past. Eerst krijg je de woningen die nu online staan."
+
+msgid "Change your settings with /settings."
+msgstr "Wijzig je instellingen met /settings."
+
+msgid "Important places"
+msgstr "Belangrijke plekken"
+
 msgid "These are your settings. Tap one to change it."
 msgstr "Dit zijn je instellingen. Tik er een aan om die te wijzigen."
 
@@ -311,18 +379,9 @@ msgstr "Berichten: aan"
 msgid "Messages: paused"
 msgstr "Berichten: gepauzeerd"
 
-msgid "Done! 🎉 I send you a message when a home fits you. Homes that are online now come first."
-msgstr "Klaar! 🎉 Ik stuur je een bericht als een woning bij je past. Eerst krijg je de woningen die nu online staan."
-
-msgid "Change your settings with /settings."
-msgstr "Wijzig je instellingen met /settings."
-
 #, python-format
 msgid "All of %(site)s"
 msgstr "Heel %(site)s"
-
-msgid "Done"
-msgstr "Klaar"
 
 msgid "The admin of this bot can see and change these settings."
 msgstr "De beheerder van deze bot kan deze instellingen zien en wijzigen."

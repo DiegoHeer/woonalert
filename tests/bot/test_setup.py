@@ -30,7 +30,8 @@ def test_setup_in_dutch_saves_all_preferences(phone, newcomer, add_home):
     phone.tap("set:people:2")
     phone.tap("set:children:1")
     phone.say("46.700")
-    assert "Diego" not in phone.say("1990")
+    assert "plekken" in phone.say("1990")
+    assert "Klaar" in phone.tap("places_done")
     assert "beheerder" in phone.text
     newcomer.refresh_from_db()
     towns = {*READERS["haaglanden"].municipalities, "Rotterdam"} - {"Delft"}
@@ -145,6 +146,7 @@ def test_pause_during_setup_ends_when_the_setup_is_done(phone, newcomer):
     phone.tap("ask:income")
     phone.tap("set:income:")
     phone.tap("set:birth_year:")
+    phone.tap("places_done")
     assert newcomer in Person.objects.ready()
 
 
@@ -164,7 +166,7 @@ def test_cents_of_the_highest_rent_are_rounded_up(phone, person, text, rent):
         ({"people": 3, "children": 2}, "set:people:1"),
         ({}, "town:Schiedam"),
         ({"active": False}, "resume"),
-        ({"setup_done": False, "asking": "directkans_reminder"}, "set:birth_year:"),
+        ({"setup_done": False, "asking": "places"}, "places_done"),
     ],
 )
 def test_the_bot_cannot_send_homes_between_a_change_and_its_judging(phone, monkeypatch, before, tap):

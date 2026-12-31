@@ -16,6 +16,7 @@ class SiteError(Exception):
     """The site could not be read, so its homes are unknown."""
 
 
+NETHERLANDS = ((50.7, 53.6), (3.3, 7.3))
 UNREADABLE = (KeyError, IndexError, TypeError, ValueError, AttributeError, ArithmeticError)
 
 
@@ -69,6 +70,8 @@ class HomeData:
     published_at: datetime | None = None
     closes_at: datetime | None = None
     photo_url: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
 
 
 @dataclass(frozen=True)
@@ -126,6 +129,14 @@ def if_readable[T](read: Callable[[], T]) -> T | None:
         return read()
     except UNREADABLE:
         return None
+
+
+def position(read: Callable[[], tuple[Any, Any]]) -> dict[str, float | None]:
+    """Both numbers, or none of them when the site gives no place in the Netherlands."""
+    point = if_readable(lambda: tuple(float(number) for number in read()))
+    if point and all(low <= number <= high for number, (low, high) in zip(point, NETHERLANDS, strict=True)):
+        return {"latitude": point[0], "longitude": point[1]}
+    return {"latitude": None, "longitude": None}
 
 
 def photo_address(site_url: str, path: str) -> str:

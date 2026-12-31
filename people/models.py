@@ -1,10 +1,15 @@
 import secrets
+from collections import Counter
+from itertools import count
 
 from django.core.exceptions import ImproperlyConfigured
 from django.db import models
 
 from config.env import env
+from homes.distance import Point
 from homes.rules import Preferences
+
+MOST_PLACES = 5
 
 
 class PersonQuerySet(models.QuerySet):
@@ -50,6 +55,13 @@ class Person(models.Model):
         self.save(update_fields=["invite_token"])
         return f"https://t.me/{env.telegram_bot_name}?start={self.invite_token}"
 
+    def numbered_places(self) -> list[tuple[Place, int | None]]:
+        """Each place, with a number when the person has more places of that kind."""
+        places = list(self.places.all())
+        total = Counter(place.kind for place in places)
+        numbers = {kind: count(1) for kind in total}
+        return [(place, next(numbers[place.kind]) if total[place.kind] > 1 else None) for place in places]
+
     def preferences(self) -> Preferences:
         return Preferences(
             municipalities=frozenset(self.municipalities),
@@ -60,3 +72,29 @@ class Person(models.Model):
             children=self.children,
             birth_year=self.birth_year,
         )
+
+
+class Place(models.Model):
+    """Somewhere that matters to a person, such as their work."""
+
+    class Kind(models.TextChoices):
+        WORK = "work"
+        SCHOOL = "school"
+        FAMILY = "family"
+        OTHER = "other"
+
+    person = models.ForeignKey(Person, on_delete=models.CASCADE, related_name="places")
+    kind = models.CharField(max_length=10, choices=Kind)
+    address = models.CharField(max_length=200, blank=True)
+    latitude = models.FloatField()
+    longitude = models.FloatField()
+
+    class Meta:
+        ordering = ["pk"]
+
+    def __str__(self) -> str:
+        return f"{self.person} / {self.kind}"
+
+    @property
+    def point(self) -> Point:
+        return self.latitude, self.longitude

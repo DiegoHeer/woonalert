@@ -15,6 +15,7 @@ from sites.base import (
     if_readable,
     parse_rows,
     photo_address,
+    position,
     reading_answer,
     rent_or_unknown,
     request_json,
@@ -95,6 +96,7 @@ class Haaglanden(SiteReader):
             published_at=_moment(row["publicationDate"]),
             closes_at=_moment(row["closingDate"]),
             photo_url=if_readable(lambda: photo_address(SITE_URL, row["pictures"][0]["uri"])),
+            **position(lambda: (row["latitude"], row["longitude"])),
         )
 
     def _parse_project(self, row: dict) -> HomeData:
@@ -114,6 +116,7 @@ class Haaglanden(SiteReader):
             published_at=_moment(row["publicationDate"]),
             closes_at=_moment(row["closingDate"]),
             photo_url=if_readable(lambda: photo_address(SITE_URL, row["pictures"][0]["uri"])),
+            **position(lambda: (row["latitude"], row["longitude"])),
         )
 
 

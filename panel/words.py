@@ -6,7 +6,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.text import get_text_list
 
-from bot.render import describe, euros
+from bot.render import describe, euros, place_name
 from homes.models import Home, Match
 from homes.rules import Note
 from people.models import Person
@@ -85,6 +85,12 @@ def looks_for(person: Person) -> str:
         return f"{person} gets nothing without a town."
     rent = "No highest rent" if person.max_rent is None else f"Up to {euros(person.max_rent)} a month"
     return f"{_towns(person.municipalities)}. {rent}, {_bedrooms(person.min_bedrooms)}, for {_household(person)}."
+
+
+def places(person: Person) -> list[str]:
+    return [
+        f"{place_name(place.kind, number)}: {place.address or 'Location'}" for place, number in person.numbered_places()
+    ]
 
 
 def _towns(towns: list[str]) -> str:

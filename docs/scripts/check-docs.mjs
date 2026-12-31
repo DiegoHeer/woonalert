@@ -9,7 +9,7 @@ const files = (pattern) => globSync(pattern, { cwd: root });
 const DOCS = "docs/src/content/docs/";
 const inBothLanguages = (path) => [`${DOCS}${path}.md`, `${DOCS}en/${path}.md`].map(read);
 
-const INTERNAL = ["debug", "database_path", "telegram_api_url", "delivery_seconds", "rijnmond_url", "haaglanden_url"];
+const INTERNAL = ["debug", "database_path", "telegram_api_url", "delivery_seconds", "rijnmond_url", "haaglanden_url", "address_url"];
 const CALLBACK = "/accounts/oidc/pocket-id/login/callback/";
 
 function missingSettings() {

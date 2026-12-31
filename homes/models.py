@@ -4,6 +4,7 @@ from typing import Any
 from django.db import models
 from django.utils import timezone
 
+from homes.distance import Point
 from people.models import Person
 from sites.base import Allocation, HomeData
 
@@ -32,6 +33,8 @@ class Home(models.Model):
     published_at = models.DateTimeField(null=True)
     closes_at = models.DateTimeField(null=True)
     photo_url = models.URLField(max_length=500, null=True)
+    latitude = models.FloatField(null=True)
+    longitude = models.FloatField(null=True)
 
     first_seen = models.DateTimeField(default=timezone.now)
     last_seen = models.DateTimeField(default=timezone.now, db_index=True)
@@ -48,6 +51,10 @@ class Home(models.Model):
     @property
     def gone(self) -> bool:
         return not self.online or (self.closes_at is not None and self.closes_at <= timezone.now())
+
+    @property
+    def point(self) -> Point | None:
+        return None if self.latitude is None or self.longitude is None else (self.latitude, self.longitude)
 
     @staticmethod
     def values_from(data: HomeData) -> dict[str, Any]:

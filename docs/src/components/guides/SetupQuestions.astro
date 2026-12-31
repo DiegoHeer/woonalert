@@ -11,12 +11,12 @@ const t = {
   nl: {
     steps: ["Plaats en huur", "Slaapkamers", "De mensen", "Klaar"],
     skipped: "Overgeslagen",
-    text: "De bot vraagt een voor een naar de taal, de gemeenten, de hoogste huur, het minste aantal slaapkamers, de personen, de kinderen, het inkomen en het geboortejaar. Je tikt op een antwoord. Het inkomen en het geboortejaar kun je overslaan.",
+    text: "De bot vraagt een voor een naar de taal, de gemeenten, de hoogste huur, het minste aantal slaapkamers, de personen, de kinderen, het inkomen, het geboortejaar en je belangrijke plekken. Je tikt op een antwoord. Het inkomen, het geboortejaar en de plekken kun je overslaan.",
   },
   en: {
     steps: ["Town and rent", "Bedrooms", "The people", "Ready"],
     skipped: "Skipped",
-    text: "The bot asks for a language, towns, the highest rent, the fewest bedrooms, the people, the children, the income and the birth year, one after the other. You tap an answer. You can skip the income and the birth year.",
+    text: "The bot asks for a language, towns, the highest rent, the fewest bedrooms, the people, the children, the income, the birth year and your important places, one after the other. You tap an answer. You can skip the income, the birth year and the places.",
   },
 }[lang];
 const languages = [
@@ -55,7 +55,18 @@ const messages: Message[] = [
   { at: 10.7, lines: [say("children")], keys: [{ words: "0", tap: 12.1 }, { words: "1" }] },
   { at: 12.6, lines: [say("income")], keys: [{ words: say("skip"), tap: 14.4 }] },
   { at: 14.9, lines: [say("birthYear")], keys: [{ words: say("skip"), tap: 16.6 }] },
-  { at: 17.1, lines: [say("ready")] },
+  {
+    at: 17.1,
+    lines: [say("places")],
+    keys: [
+      { words: `💼 ${say("work")}` },
+      { words: `🎒 ${say("school")}` },
+      { words: `❤️ ${say("family")}` },
+      { words: `📍 ${say("otherPlace")}` },
+      { words: say("skip"), tap: 18.8, wide: true },
+    ],
+  },
+  { at: 19.3, lines: [say("ready")] },
 ];
 const answers = [
   { label: say("labelLanguage"), value: { nl: "Nederlands", en: "English" }[lang], at: 1.3 },
@@ -66,16 +77,17 @@ const answers = [
   { label: say("labelChildren"), value: "0", at: 12.2 },
   { label: say("labelIncome"), value: t.skipped, at: 14.5 },
   { label: say("labelBirthYear"), value: t.skipped, at: 16.7 },
+  { label: say("labelPlaces"), value: t.skipped, at: 18.9 },
 ];
 const steps = [
   { label: t.steps[0], from: 0, show: 6.8 },
   { label: t.steps[1], from: 6.9, show: 8.7 },
-  { label: t.steps[2], from: 8.8, show: 17 },
-  { label: t.steps[3], from: 17.1, show: 19 },
+  { label: t.steps[2], from: 8.8, show: 19.2 },
+  { label: t.steps[3], from: 19.3, show: 21.2 },
 ];
 ---
 
-<Guide seconds={21} still={19} steps={steps}>
+<Guide seconds={23} still={21.2} steps={steps}>
   <div class="setup">
     <Phone messages={messages} />
     <dl>

@@ -7,7 +7,9 @@ from django.utils.translation import activate, gettext_lazy, override
 from django.utils.translation import gettext as _
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
+from bot.places import ask_again, is_asking, list_places
 from bot.render import euros
+from bot.screen import Screen, lines, rows
 from homes.checking import save_and_judge
 from people.models import Person
 from sites.registry import READERS
@@ -16,13 +18,6 @@ NUMBER = re.compile(r"€?\s*(\d{1,3}(?:[., ]\d{3})+|\d+)(?:[.,](\d\d|-))?")
 SKIP = ""
 
 Choices = list[tuple[str, str]]
-
-
-@dataclass(frozen=True)
-class Screen:
-    text: str | None = None
-    keyboard: InlineKeyboardMarkup | None = None
-    alert: str | None = None
 
 
 @dataclass(frozen=True)
@@ -100,7 +95,7 @@ def ask(person: Person, field: str, problem: str = "") -> Screen:
     if question.skip:
         choices = [*choices, (SKIP, str(question.skip))]
     buttons = [InlineKeyboardButton(text, callback_data=f"set:{field}:{value}") for value, text in choices]
-    return Screen(_lines(problem, str(question.text)), InlineKeyboardMarkup(_rows(buttons, 2)))
+    return Screen(lines(problem, str(question.text)), InlineKeyboardMarkup(rows(buttons, 2)))
 
 
 def answer(person: Person, field: str, raw: str) -> Screen:
@@ -132,16 +127,28 @@ def finish_towns(person: Person) -> Screen:
     return _next(person, "municipalities")
 
 
+def finish_places(person: Person) -> Screen:
+    if person.setup_done or not is_asking(person):
+        return settings_screen(person)
+    if not person.municipalities:
+        return ask(person, "municipalities", _("Choose at least one town."))
+    save_and_judge(person, setup_done=True, active=True, asking="")
+    done = _("Done! 🎉 I send you a message when a home fits you. Homes that are online now come first.")
+    return Screen(lines(done, _("Change your settings with /settings."), _admin_note()))
+
+
 def settings_screen(person: Person) -> Screen:
     if not person.setup_done:
-        return ask(person, person.asking or "language")
+        return ask_again(person) if is_asking(person) else ask(person, person.asking or "language")
     _save(person, asking="")
     buttons = [
         InlineKeyboardButton(f"{question.label}: {_current(person, field)}", callback_data=f"ask:{field}")
         for field, question in QUESTIONS.items()
     ]
+    places = _("Important places")
+    buttons.append(InlineKeyboardButton(f"{places}: {person.places.count()}", callback_data="places"))
     text = _("These are your settings. Tap one to change it.")
-    return Screen(_lines(text, _admin_note()), InlineKeyboardMarkup(_rows(buttons, 1)))
+    return Screen(lines(text, _admin_note()), InlineKeyboardMarkup(rows(buttons, 1)))
 
 
 def changes_text(person: Person, fields: Iterable[str]) -> str:
@@ -166,11 +173,7 @@ def _next(person: Person, field: str, **values: object) -> Screen:
     if person.people == 1:
         order.remove("children")
     following = order[order.index(field) + 1 :] if field in order else order
-    if following:
-        return ask(person, following[0])
-    save_and_judge(person, setup_done=True, active=True, asking="")
-    done = _("Done! 🎉 I send you a message when a home fits you. Homes that are online now come first.")
-    return Screen(_lines(done, _("Change your settings with /settings."), _admin_note()))
+    return ask(person, following[0]) if following else list_places(person)
 
 
 def _toggle(person: Person, towns: set[str]) -> Screen:
@@ -181,13 +184,13 @@ def _toggle(person: Person, towns: set[str]) -> Screen:
 
 
 def _towns_screen(person: Person, problem: str) -> Screen:
-    rows = []
+    buttons = []
     for reader in READERS.values():
         everything = _("All of %(site)s") % {"site": reader.name}
-        rows.append([_town_button(person, everything, f"towns:{reader.code}", reader.municipalities)])
-        rows += _rows([_town_button(person, town, f"town:{town}", [town]) for town in reader.municipalities], 2)
-    rows.append([InlineKeyboardButton(_("Done"), callback_data="towns_done")])
-    return Screen(_lines(problem, str(QUESTIONS["municipalities"].text)), InlineKeyboardMarkup(rows))
+        buttons.append([_town_button(person, everything, f"towns:{reader.code}", reader.municipalities)])
+        buttons += rows([_town_button(person, town, f"town:{town}", [town]) for town in reader.municipalities], 2)
+    buttons.append([InlineKeyboardButton(_("Done"), callback_data="towns_done")])
+    return Screen(lines(problem, str(QUESTIONS["municipalities"].text)), InlineKeyboardMarkup(buttons))
 
 
 def _town_button(person: Person, text: str, data: str, towns: Iterable[str]) -> InlineKeyboardButton:
@@ -222,14 +225,6 @@ def _admin_note() -> str:
 
 def _numbers(numbers: range) -> Choices:
     return [(str(number), str(number)) for number in numbers]
-
-
-def _rows(buttons: list[InlineKeyboardButton], width: int) -> list[list[InlineKeyboardButton]]:
-    return [buttons[start : start + width] for start in range(0, len(buttons), width)]
-
-
-def _lines(*texts: str) -> str:
-    return "\n\n".join(text for text in texts if text)
 
 
 def _save(person: Person, **values: object) -> None:

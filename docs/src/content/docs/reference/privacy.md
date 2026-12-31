@@ -12,6 +12,7 @@ Van elke persoon:
 
 - de naam die de beheerder gaf, de taal en het nummer van de Telegram-chat
 - de instellingen: gemeenten, hoogste huur, slaapkamers, huishouden, kinderen, inkomen en geboortejaar
+- de belangrijke plekken: wat het is, het adres of de naam, en het punt op de kaart
 - de woningen die met deze instellingen zijn vergeleken, en de antwoorden "Ik heb gereageerd" en "Niets voor mij"
 
 Van elke beheerder: de gegevens die de loginserver stuurt, zoals het e-mailadres, de naam, de gebruikersnaam, het adres van de
@@ -24,11 +25,13 @@ back-ups veilig zijn.
 
 ## Wie het kan zien
 
-- **Elke beheerder** kan alle instellingen van elke persoon zien en wijzigen, ook het inkomen en het geboortejaar. De bot zegt
-  dat tijdens het instellen.
+- **Elke beheerder** kan alle instellingen van elke persoon zien en wijzigen, ook het inkomen en het geboortejaar. Ze kunnen ook de
+  belangrijke plekken zien. De bot zegt dat tijdens het instellen.
 - **Telegram** bezorgt de berichten. Chats met bots zijn niet van begin tot eind versleuteld, dus Telegram kan ze lezen.
 - **De woningsites** zien dat je computer de lijst met woningen opvraagt. Ze zien niet voor wie. Het paneel laadt de foto's van
   woningen bij hen, dus ze zien ook het IP-adres van een beheerder die het paneel opent.
+- **PDOK**, de kaartdienst van de overheid, krijgt het adres dat iemand typt voor een belangrijke plek. PDOK ziet dat je
+  computer het vraagt, en niet voor wie. Een locatie die iemand stuurt, gaat niet naar PDOK.
 
 De foto's in de berichten komen van de woningsites, via Telegram.
 

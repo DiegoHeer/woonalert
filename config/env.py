@@ -20,6 +20,7 @@ class Env(BaseSettings):
     delivery_seconds: int = 60
     rijnmond_url: str = "https://housing.mesh-router.embracecloud.nl/graphql"
     haaglanden_url: str = "https://woonnethaaglanden-aanbodapi.zig365.nl/api/v1/actueel-aanbod"
+    address_url: str = "https://api.pdok.nl/bzk/locatieserver/search/v3_1"
 
     @property
     def uses_login_server(self) -> bool:

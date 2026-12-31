@@ -169,3 +169,31 @@ def test_directkans_closes_at_quarter_past_eight(homes):
     closes = home.closes_at.astimezone(AMSTERDAM)
     assert (closes.date(), closes.hour, closes.minute) == (home.published_at.astimezone(AMSTERDAM).date(), 20, 15)
     assert homes["Rijnsingel 437"].closes_at is None
+
+
+def test_position(homes):
+    home = homes["Mathenesserdijk 9"]
+    assert (home.latitude, home.longitude) == (51.91374023, 4.43329391)
+    assert isinstance(home.latitude, float)
+
+
+def test_home_without_a_position(homes):
+    assert (homes["Rijnsingel 437"].latitude, homes["Rijnsingel 437"].longitude) == (None, None)
+
+
+def test_problem_with_one_position_does_not_fail_the_check(client_for):
+    answer = load("rijnmond.json")
+    path = ["housingPublications", "nodes", "edges", 0, "node", "unit", "location", "geoPosition"]
+    answer["errors"] = [{"message": "no position", "path": path}]
+    assert READER.fetch(client_for(answer)).homes
+
+
+def test_asks_the_site_for_the_position():
+    asked = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        asked.append(json.loads(request.content)["query"])
+        return httpx.Response(200, json=load("rijnmond.json"))
+
+    READER.fetch(httpx.Client(transport=httpx.MockTransport(respond)))
+    assert "geoPosition { latitude longitude }" in asked[0]

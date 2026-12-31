@@ -211,3 +211,15 @@ def test_picture_address_is_made_safe(client_for):
     assert home.photo_url == "https://www.woonnet-haaglanden.nl/portal/uploads/first%20floor.jpg"
     home = change_first_home(client_for, pictures=[{"uri": "https://example.com/a%20b.jpg"}])
     assert home.photo_url == "https://example.com/a%20b.jpg"
+
+
+def test_position(homes):
+    home = homes["Sint Martinuslaan 280"]
+    assert (home.latitude, home.longitude) == (52.0730, 4.4040)
+    assert isinstance(home.latitude, float)
+
+
+@pytest.mark.parametrize("values", [(None, 4.4), (52.0, None), (0, 0), ("x", 4.4), (4.4, 52.0)])
+def test_strange_position_is_unknown(client_for, values):
+    home = change_first_home(client_for, latitude=values[0], longitude=values[1])
+    assert (home.latitude, home.longitude) == (None, None)
