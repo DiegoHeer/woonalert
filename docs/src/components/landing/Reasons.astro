@@ -1,0 +1,121 @@
+---
+import { WORDS } from "../../motion/bot-words";
+
+const checks = ["8:00", "10:00", "12:00", "14:00", "16:00", "18:00", "19:50", "20:01"];
+const privacy = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/reference/privacy/`;
+const sent: Record<string, number> = { "10:00": 2, "20:01": 1 };
+---
+
+<section class="wide" id="features">
+  <div class="row">
+    <div>
+      <h2>Only homes that fit</h2>
+      <p>
+        You tell the bot your towns, highest rent, household, income and age. It leaves out the homes that do
+        not fit. When it is not sure, you still get the home, with a warning.
+      </p>
+    </div>
+    <div class="shot message">
+      <p>🏠 <b>Voorbeeldstraat 12, Delft</b></p>
+      <p>{WORDS.basicRent.text} · {WORDS.bedrooms.text} · {WORDS.lottery.text}</p>
+      <p>✅ {WORDS.fits.text}</p>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <h2>It looks, so you do not have to</h2>
+      <p>
+        The bot checks both sites eight times a day. The last time is just after 20:00, when the DirectKans homes appear. You have
+        15 minutes for those.
+      </p>
+    </div>
+    <div class="shot">
+      <div class="day" role="img" aria-label="A day with eight checks. Two homes were found at 10:00 and one at 20:01.">
+        {checks.map((time) => <span class:list={{ lit: sent[time] }}><b>{sent[time] ?? ""}</b>{time}</span>)}
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <h2>You run it yourself</h2>
+      <p>
+        It runs on your own computer, for you, your family or friends. The panel shows what was found, what was sent, and why a
+        home was hidden. The bot never asks for the password of a housing site. <a href={privacy}>What it stores, and who can see it</a>
+      </p>
+    </div>
+    <div class="shot why">
+      <p><b>Voorbeeldlaan 3, Rotterdam</b></p>
+      <p>Why not?</p>
+      <p><b>Anna:</b> {WORDS.whyTown.text}</p>
+      <p><b>Tom:</b> {WORDS.whyRent.text}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: clamp(44px, 7vw, 76px);
+    padding-block: clamp(52px, 8vw, 92px);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px clamp(24px, 6vw, 72px);
+  }
+  h2 {
+    margin-bottom: 12px;
+    font-size: clamp(26px, 3.4vw, 34px);
+  }
+  .shot {
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .shot p + p {
+    margin-top: 5px;
+  }
+  .message {
+    border-bottom-left-radius: 4px;
+  }
+  .why p:nth-child(2) {
+    color: var(--leaf);
+    font-weight: 600;
+  }
+  .day {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .day span {
+    color: var(--soft);
+    font-size: 13px;
+    text-align: center;
+  }
+  .day b {
+    display: grid;
+    place-items: center;
+    height: 54px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    background: var(--mist);
+    font-size: 18px;
+  }
+  .day .lit b {
+    background: var(--lamp);
+    color: #3b2900;
+  }
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .shot {
+      padding: 16px;
+    }
+    .day {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 6px;
+    }
+  }
+</style>
