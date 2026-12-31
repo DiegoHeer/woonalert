@@ -59,5 +59,11 @@ admins change addresses there, or let the login server check a new address first
 ## Remove an admin
 
 1. Take the address out of `ADMIN_EMAILS`.
-2. Put a new `DJANGO_SECRET_KEY` in `.env`. This logs everyone out. Without it, a person who is logged in can keep access.
-3. Run `docker compose up -d`.
+2. Remove the secret key. This logs everyone out. Without it, a person who is logged in can keep access.
+
+   ```bash
+   docker compose exec woonalert rm -f /data/secret_key
+   ```
+
+   Do you have a `DJANGO_SECRET_KEY` in `.env`? Then put a new one there.
+3. Run `docker compose up -d --force-recreate`.

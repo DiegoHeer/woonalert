@@ -11,15 +11,19 @@ Each install of woonalert has its own bot. You make it in Telegram, with a bot t
 3. Choose a user name. It must end in `bot`, such as `my_homes_bot`.
 4. BotFather sends a token. That is the password of your bot.
 
-Put the values in your install:
-
-- the user name, without `@`, in `TELEGRAM_BOT_NAME` in `compose.yml`
-- the token in `TELEGRAM_BOT_TOKEN` in `.env`
+Paste the token in the admin panel, on the page **Bot**. After a new install, the panel opens this page by itself.
 
 :::caution
-Everyone who has the token can act as your bot. Did it leak? Send `/revoke` to BotFather, put the new token in `.env`,
-and run `docker compose up -d`.
+Everyone who has the token can act as your bot. Did it leak? Send `/revoke` to BotFather and paste the new token on the page
+**Bot**.
 :::
+
+With another bot, each person needs a new [invite link](../use/invite.mdx). Their settings stay.
+
+## The token in a file
+
+Do you like settings in files? Put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_NAME` (the user name, without `@`) under
+`environment` in `compose.yml`. They win from the panel, and the page **Bot** is then not in the menu.
 
 ## Who can use the bot
 

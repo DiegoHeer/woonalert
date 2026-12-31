@@ -28,6 +28,11 @@ docker compose exec woonalert python -c "import httpx; print(httpx.get('http://l
 Read the logs. `Telegram refused TELEGRAM_BOT_TOKEN` means that the token in `.env` is wrong. Correct it and run
 `docker compose up -d`.
 
+## The bot does not answer
+
+Does the panel say that Telegram refused the token? Then the token is not valid any more. Copy the token from
+@BotFather and paste it on the page **Bot** in the panel. The bot then starts again by itself.
+
 ## The panel shows "Bad Request (400)"
 
 The address in the browser is not the one in `APP_URL`, or the proxy does not pass on the `Host` header. See

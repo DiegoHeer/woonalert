@@ -20,8 +20,8 @@ docker compose start woonalert
 
 Kopieer de database niet terwijl woonalert draait: de laatste wijzigingen kunnen dan ontbreken.
 
-Bewaar `compose.yml` en `.env` bij de back-up. In de back-up staan persoonlijke gegevens, zoals inkomens. Bewaar hem dus op
-een veilige plek.
+Bewaar `compose.yml`, en `.env` als je dat hebt, bij de back-up. In de back-up staan persoonlijke gegevens, zoals inkomens,
+en het token van je bot. Bewaar hem dus op een veilige plek.
 
 ## Zet een back-up terug
 

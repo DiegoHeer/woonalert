@@ -20,8 +20,8 @@ docker compose start woonalert
 
 Do not copy the database while woonalert runs: the copy can miss the last changes.
 
-Keep `compose.yml` and `.env` with the backup. The backup holds personal data, such as incomes, so keep it in a safe
-place.
+Keep `compose.yml`, and `.env` if you have one, with the backup. The backup holds personal data, such as incomes, and the token of
+your bot. So keep it in a safe place.
 
 ## Restore
 

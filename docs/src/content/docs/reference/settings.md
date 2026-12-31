@@ -4,14 +4,14 @@ sidebar:
   order: 1
 ---
 
-Deze waarden zet je onder `environment` in `compose.yml`. De startbestanden lezen de geheimen uit `.env`.
+Deze waarden zet je onder `environment` in `compose.yml`. Zet geheimen in `.env`, en verwijs ernaar zoals in de startbestanden.
 
 | Instelling | | Betekenis |
 |---|---|---|
 | `APP_URL` | Verplicht | Het adres van het paneel: `http://localhost:8000`, of een openbaar adres zoals `https://woonalert.example.com` |
-| `TELEGRAM_BOT_NAME` | Verplicht | De gebruikersnaam van de bot zonder `@`, voor de uitnodigingen |
-| `TELEGRAM_BOT_TOKEN` | Verplicht, geheim | Het token van @BotFather |
-| `DJANGO_SECRET_KEY` | Verplicht, geheim | Een lange willekeurige tekst. Die beschermt de logins. Met een nieuwe tekst moeten beheerders opnieuw inloggen |
+| `TELEGRAM_BOT_TOKEN` | Mag leeg, geheim | Het token van @BotFather. Zonder deze waarde [plak je het in het paneel](../getting-started/telegram-bot.md) |
+| `TELEGRAM_BOT_NAME` | Mag leeg | De gebruikersnaam van de bot zonder `@`, voor de uitnodigingen. Nodig bij `TELEGRAM_BOT_TOKEN` |
+| `DJANGO_SECRET_KEY` | Mag leeg, geheim | Een lange willekeurige tekst die de logins beschermt. Zonder deze waarde maakt woonalert er een en bewaart die in het datavolume |
 | `OIDC_SERVER_URL` | Mag leeg | Het adres van de loginserver |
 | `OIDC_CLIENT_ID` | Mag leeg | De client ID van de loginserver |
 | `OIDC_CLIENT_SECRET` | Mag leeg, geheim | Het client secret van de loginserver |

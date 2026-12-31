@@ -59,6 +59,12 @@ openen. Laat dus alleen beheerders adressen wijzigen, of laat de loginserver een
 ## Verwijder een beheerder
 
 1. Haal het adres uit `ADMIN_EMAILS`.
-2. Zet een nieuwe `DJANGO_SECRET_KEY` in `.env`. Daarmee is iedereen uitgelogd. Zonder deze stap kan iemand die nog
-   ingelogd is, toegang houden.
-3. Voer `docker compose up -d` uit.
+2. Verwijder de geheime sleutel. Daarmee is iedereen uitgelogd. Zonder deze stap kan iemand die nog ingelogd is, toegang
+   houden.
+
+   ```bash
+   docker compose exec woonalert rm -f /data/secret_key
+   ```
+
+   Staat er een `DJANGO_SECRET_KEY` in `.env`? Zet daar dan een nieuwe neer.
+3. Voer `docker compose up -d --force-recreate` uit.

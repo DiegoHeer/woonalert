@@ -19,6 +19,9 @@ For each admin: the details that the login server sends, such as the e-mail addr
 groups. Without a login server: the name and a hash of the password. A hash is a scrambled form that nobody can turn back into
 the password.
 
+For the bot: its name and its token, if you pasted the token in the panel. The bot needs the real token, so it is readable in
+the database.
+
 For each home: what the housing site shows in public.
 
 Everything is in one database file in the Docker volume. The file is not encrypted, so keep your computer and your backups
