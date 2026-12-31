@@ -1,11 +1,15 @@
+import secrets
+
+from django.core.exceptions import ImproperlyConfigured
 from django.db import models
 
+from config.env import env
 from homes.rules import Preferences
 
 
 class PersonQuerySet(models.QuerySet):
     def ready(self) -> PersonQuerySet:
-        return self.filter(active=True, chat_id__isnull=False).exclude(municipalities=[])
+        return self.filter(active=True, setup_done=True, chat_id__isnull=False).exclude(municipalities=[])
 
 
 class Person(models.Model):
@@ -18,6 +22,8 @@ class Person(models.Model):
     chat_id = models.BigIntegerField(unique=True, null=True, blank=True, editable=False)
     language = models.CharField(max_length=2, choices=Language, default=Language.ENGLISH)
     active = models.BooleanField(default=True)
+    setup_done = models.BooleanField(default=False, editable=False)
+    asking = models.CharField(max_length=30, blank=True, editable=False)
 
     municipalities = models.JSONField(default=list, blank=True)
     max_rent = models.DecimalField("highest rent", max_digits=7, decimal_places=2, null=True, blank=True)
@@ -35,6 +41,14 @@ class Person(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    def invite(self) -> str:
+        """Make a new invite link. It works once, stops older links, and can move a person to another chat."""
+        if not env.telegram_bot_name:
+            raise ImproperlyConfigured("Set TELEGRAM_BOT_NAME")
+        self.invite_token = secrets.token_urlsafe(16)
+        self.save(update_fields=["invite_token"])
+        return f"https://t.me/{env.telegram_bot_name}?start={self.invite_token}"
 
     def preferences(self) -> Preferences:
         return Preferences(

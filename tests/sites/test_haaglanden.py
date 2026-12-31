@@ -185,3 +185,10 @@ def test_timeout_is_a_site_error():
 
     with pytest.raises(SiteError):
         READER.fetch(httpx.Client(transport=httpx.MockTransport(time_out)))
+
+
+def test_no_maximum_income_is_no_limit(client_for):
+    row = next(row for row in load("haaglanden.json")["data"] if row.get("street") == "Sint Martinuslaan")
+    rules = [rule | {"inkomen": {"min": "45479", "max": "9999999"}} for rule in row["relatieHuurInkomenRegels"]]
+    incomes = change_first_home(client_for, relatieHuurInkomenRegels=rules).requirements["and"][-1]["or"]
+    assert {"min_people": 1, "max_people": 1, "min_income": 45479} in incomes

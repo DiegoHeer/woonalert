@@ -1,0 +1,312 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "See or change your settings"
+msgstr "Bekijk of wijzig je instellingen"
+
+msgid "Homes of today"
+msgstr "Woningen van vandaag"
+
+msgid "Pause the messages"
+msgstr "Pauzeer de berichten"
+
+msgid "What can I do?"
+msgstr "Wat kan ik?"
+
+msgid "Erase my data"
+msgstr "Wis mijn gegevens"
+
+msgid "No homes for you today. I keep looking."
+msgstr "Vandaag geen woningen voor jou. Ik blijf zoeken."
+
+msgid "Start again"
+msgstr "Ga weer verder"
+
+msgid "Paused. I send you nothing until you start again."
+msgstr "Gepauzeerd. Je krijgt niets tot je weer verdergaat."
+
+msgid ""
+"I send you a message when a home fits you. I never apply for you: you do that on the site.\n"
+"\n"
+"/settings – see or change what you look for\n"
+"/today – the homes of today again\n"
+"/pause – stop the messages for a while\n"
+"/delete – erase your data"
+msgstr "Ik stuur je een bericht als een woning bij je past. Ik reageer nooit voor jou: dat doe je zelf op de site.\n\n/settings – bekijk of wijzig wat je zoekt\n/today – de woningen van vandaag nog een keer\n/pause – stop de berichten een tijdje\n/delete – wis je gegevens"
+
+msgid "Yes, erase everything"
+msgstr "Ja, wis alles"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Do you want to erase all your data? You need a new invite to come back."
+msgstr "Wil je al je gegevens wissen? Je hebt een nieuwe uitnodiging nodig om terug te komen."
+
+msgid "Your data is erased. Goodbye!"
+msgstr "Je gegevens zijn gewist. Tot ziens!"
+
+msgid "This home is gone."
+msgstr "Deze woning is weg."
+
+msgid "waiting time"
+msgstr "inschrijfduur"
+
+msgid "lottery"
+msgstr "loting"
+
+msgid "DirectKans (lottery, react before 20:15)"
+msgstr "DirectKans (loting, reageer vóór 20:15)"
+
+msgid "wish and wait"
+msgstr "Wens&Wacht"
+
+msgid "outside landlord"
+msgstr "externe verhuurder"
+
+msgid "first to respond"
+msgstr "eerste reageerder"
+
+msgid "new-build project"
+msgstr "nieuwbouwproject"
+
+msgid "other"
+msgstr "anders"
+
+#, python-format
+msgid "household: %(range)s"
+msgstr "huishouden: %(range)s"
+
+#, python-format
+msgid "children under 18: %(range)s"
+msgstr "kinderen onder 18: %(range)s"
+
+#, python-format
+msgid "income: %(range)s a year"
+msgstr "inkomen: %(range)s per jaar"
+
+#, python-format
+msgid "age: %(range)s"
+msgstr "leeftijd: %(range)s"
+
+msgid "The closing date has passed."
+msgstr "De sluitingsdatum is voorbij."
+
+#, python-format
+msgid "%(place)s is not one of the chosen towns."
+msgstr "%(place)s is niet een van de gekozen gemeenten."
+
+#, python-format
+msgid "The rent of %(rent)s is above the maximum of %(max)s."
+msgstr "De huur van %(rent)s is hoger dan het maximum van %(max)s."
+
+#, python-format
+msgid "Too few bedrooms: %(bedrooms)s."
+msgstr "Te weinig slaapkamers: %(bedrooms)s."
+
+#, python-format
+msgid "Only for large families: %(min)s people or more."
+msgstr "Alleen voor grote gezinnen: %(min)s personen of meer."
+
+#, python-format
+msgid "I do not know which municipality %(place)s is in."
+msgstr "Ik weet niet in welke gemeente %(place)s ligt."
+
+msgid "The site does not give the basic rent."
+msgstr "De site geeft geen kale huur."
+
+msgid "The site does not give the number of bedrooms."
+msgstr "De site geeft het aantal slaapkamers niet."
+
+#, python-format
+msgid "Meant for a special group: %(group)s."
+msgstr "Bedoeld voor een speciale groep: %(group)s."
+
+#, python-format
+msgid "Check this condition: %(text)s."
+msgstr "Controleer deze voorwaarde: %(text)s."
+
+msgid "There is an income limit, and your income is not set."
+msgstr "Er is een inkomensgrens, en je inkomen is niet ingevuld."
+
+msgid "There is an age limit, and your birth year is not set."
+msgstr "Er is een leeftijdsgrens, en je geboortejaar is niet ingevuld."
+
+msgid "You are close to the age limit. Check it on the site."
+msgstr "Je zit dicht bij de leeftijdsgrens. Controleer dit op de site."
+
+msgid "A special rule applies. Check if it is for you."
+msgstr "Er geldt een speciale regel. Controleer of die voor jou is."
+
+#, python-format
+msgid "Lower chance. These people go first: %(who)s"
+msgstr "Minder kans. Deze mensen gaan voor: %(who)s"
+
+#, python-format
+msgid "Priority for: %(who)s"
+msgstr "Voorrang voor: %(who)s"
+
+msgid "Other people may go first. That depends on your income, which is not set."
+msgstr "Misschien gaan anderen voor. Dat hangt af van je inkomen, en dat is niet ingevuld."
+
+msgid "Other people may go first. That depends on your birth year, which is not set."
+msgstr "Misschien gaan anderen voor. Dat hangt af van je geboortejaar, en dat is niet ingevuld."
+
+msgid "Other people may go first. You are close to the age limit."
+msgstr "Misschien gaan anderen voor. Je zit dicht bij de leeftijdsgrens."
+
+msgid "Other people may go first. A special rule applies."
+msgstr "Misschien gaan anderen voor. Er geldt een speciale regel."
+
+#, python-format
+msgid "React before %(moment)s"
+msgstr "Reageer vóór %(moment)s"
+
+msgid "I applied"
+msgstr "Ik heb gereageerd"
+
+msgid "Not for me"
+msgstr "Niets voor mij"
+
+msgid "Open home"
+msgstr "Open woning"
+
+#, python-format
+msgid "€%(amount)s"
+msgstr "€ %(amount)s"
+
+msgid "lower chance"
+msgstr "minder kans"
+
+#, python-format
+msgid "%(rent)s basic rent"
+msgstr "%(rent)s kale huur"
+
+msgid "rent unknown"
+msgstr "huur onbekend"
+
+msgid "bedrooms unknown"
+msgstr "slaapkamers onbekend"
+
+#, python-format
+msgid "%(count)s bedroom"
+msgid_plural "%(count)s bedrooms"
+msgstr[0] "%(count)s slaapkamer"
+msgstr[1] "%(count)s slaapkamers"
+
+msgid "studio"
+msgstr "studio"
+
+msgid "Fits your settings"
+msgstr "Past bij je instellingen"
+
+#, python-format
+msgid "%(low)s to %(high)s"
+msgstr "%(low)s tot en met %(high)s"
+
+#, python-format
+msgid "up to %(high)s"
+msgstr "maximaal %(high)s"
+
+#, python-format
+msgid "%(low)s or more"
+msgstr "%(low)s of meer"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Which language do you want? / Welke taal wil je?"
+msgstr "Welke taal wil je? / Which language do you want?"
+
+msgid "Towns"
+msgstr "Gemeenten"
+
+msgid "In which municipalities do you want to live? Tap all that are OK."
+msgstr "In welke gemeenten wil je wonen? Tik op alle gemeenten die goed zijn."
+
+msgid "Highest rent"
+msgstr "Hoogste huur"
+
+msgid "What is the highest basic rent you want to pay each month? Tap an amount or type one."
+msgstr "Wat is de hoogste kale huur die je per maand wilt betalen? Tik op een bedrag of typ er een."
+
+#, python-format
+msgid "up to %(rent)s"
+msgstr "tot %(rent)s"
+
+msgid "No maximum"
+msgstr "Geen maximum"
+
+msgid "Fewest bedrooms"
+msgstr "Minste slaapkamers"
+
+msgid "How many bedrooms do you need at least?"
+msgstr "Hoeveel slaapkamers heb je minstens nodig?"
+
+msgid "Studio is OK"
+msgstr "Studio is goed"
+
+msgid "People"
+msgstr "Personen"
+
+msgid "How many people will live in the home, you included?"
+msgstr "Met hoeveel personen ga je er wonen, jij meegeteld?"
+
+msgid "Children under 18"
+msgstr "Kinderen onder 18"
+
+msgid "How many of them are children under 18?"
+msgstr "Hoeveel daarvan zijn kinderen onder 18?"
+
+msgid "Income"
+msgstr "Inkomen"
+
+msgid "What is your gross income per year, together with your partner? Type a number, for example 35000. Per month? Multiply it by 12 and add holiday pay."
+msgstr "Wat is je bruto inkomen per jaar, samen met je partner? Typ een getal, bijvoorbeeld 35000. Per maand? Doe het keer 12 en tel je vakantiegeld erbij."
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Birth year"
+msgstr "Geboortejaar"
+
+msgid "In which year were you born? Type it, for example 1990. Some homes have an age limit."
+msgstr "In welk jaar ben je geboren? Typ het, bijvoorbeeld 1990. Sommige woningen hebben een leeftijdsgrens."
+
+msgid "DirectKans reminder"
+msgstr "DirectKans-herinnering"
+
+msgid "Do you want a reminder at 19:55 every day? DirectKans homes appear at 20:00."
+msgstr "Wil je elke dag om 19:55 een herinnering? DirectKans-woningen komen om 20:00."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "I do not understand that answer."
+msgstr "Ik begrijp dat antwoord niet."
+
+msgid "Choose at least one town."
+msgstr "Kies minstens één gemeente."
+
+msgid "These are your settings. Tap one to change it."
+msgstr "Dit zijn je instellingen. Tik er een aan om die te wijzigen."
+
+msgid "Done! 🎉 I send you a message when a home fits you. Homes that are online now come first."
+msgstr "Klaar! 🎉 Ik stuur je een bericht als een woning bij je past. Eerst krijg je de woningen die nu online staan."
+
+msgid "Change your settings with /settings."
+msgstr "Wijzig je instellingen met /settings."
+
+#, python-format
+msgid "All of %(site)s"
+msgstr "Heel %(site)s"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "The admin of this bot can see and change these settings."
+msgstr "De beheerder van deze bot kan deze instellingen zien en wijzigen."

@@ -320,6 +320,11 @@ def test_homes_unseen_for_90_days_are_deleted(): ...    # 90 days goes, 89 days 
 
 # PR 3: the bot
 
+> Changed while building: this is two PRs, Task 6 and Task 7, because of the size. The open question is stored on
+> `Person.asking` instead of in a `ConversationHandler`, so a restart during the setup loses nothing. A person gets
+> homes only when `setup_done` is set. `notify.send_text` moves to Task 9, its only user is the panel. Messages about
+> one home show its first picture.
+
 ### Task 6: Private access and setup
 
 **Files:** Create `bot/render.py`, `setup.py`, `handlers.py`, `app.py`, `locale/nl/...`, `tests/bot/test_setup.py`, `test_access.py`, `test_render.py`, `tests/e2e/fake_telegram.py`; modify `runbot.py`, `people/models.py`

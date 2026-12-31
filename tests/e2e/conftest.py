@@ -1,7 +1,10 @@
+import json
 import subprocess
 import time
 from collections.abc import Callable
+from itertools import count
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 import pytest
 
@@ -39,6 +42,42 @@ class App:
 
     def _compose(self, *args: str) -> str:
         return _run(*COMPOSE, *args)
+
+
+class Chat:
+    """A chat with the bot, through the fake Telegram server."""
+
+    server = "http://127.0.0.1:18001/test/"
+    numbers = count(int(time.time()))
+
+    def __init__(self, chat_id: int) -> None:
+        self.chat_id = chat_id
+
+    def say(self, text: str) -> str:
+        entities = [{"type": "bot_command", "offset": 0, "length": len(text.split()[0])}] if text[0] == "/" else []
+        return self._act({"message": self._message(text) | {"entities": entities}})
+
+    def tap(self, data: str) -> str:
+        callback = {"id": "1", "from": self._user(), "chat_instance": "1", "data": data}
+        return self._act({"callback_query": callback | {"message": self._message("old")}})
+
+    def received(self) -> list[str]:
+        calls = json.load(urlopen(self.server + "calls"))
+        return [call["text"] for call in calls if call.get("chat_id") == str(self.chat_id) and "text" in call]
+
+    def _act(self, content: dict) -> str:
+        before = len(self.received())
+        update = json.dumps({"update_id": next(self.numbers)} | content).encode()
+        urlopen(Request(self.server + "update", data=update))
+        assert wait_until(lambda: len(self.received()) > before, seconds=15)
+        return self.received()[-1]
+
+    def _user(self) -> dict:
+        return {"id": self.chat_id, "is_bot": False, "first_name": "Test"}
+
+    def _message(self, text: str) -> dict:
+        chat = {"id": self.chat_id, "type": "private"}
+        return {"message_id": 1, "date": 1_800_000_000, "chat": chat, "from": self._user(), "text": text}
 
 
 def _run(*command: str) -> str:

@@ -23,6 +23,7 @@ PROJECT_URL = "https://www.woonnet-haaglanden.nl/aanbod/nu-te-huur/nieuwbouwproj
 PAGE_SIZE = 300
 MAX_PAGES = 10
 ADULT_AGE = 18
+NO_MAXIMUM_INCOME = 999_999
 
 ALLOCATIONS = {
     "inschrijfduur": Allocation.WAITING_TIME,
@@ -139,7 +140,10 @@ def _is_for_everyone(rule: dict) -> bool:
 
 
 def _income(limits: dict[str, str]) -> Rule:
-    return {"min_income": int(Decimal(limits["min"])), "max_income": int(Decimal(limits["max"]))}
+    income: Rule = {"min_income": int(Decimal(limits["min"]))}
+    if Decimal(limits["max"]) < NO_MAXIMUM_INCOME:
+        income["max_income"] = int(Decimal(limits["max"]))
+    return income
 
 
 def _limits(what: str, minimum: int | None, maximum: int | None) -> dict[str, Any]:

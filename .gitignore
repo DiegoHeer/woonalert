@@ -8,3 +8,4 @@ data/
 staticfiles/
 .env
 *.sqlite3*
+*.mo

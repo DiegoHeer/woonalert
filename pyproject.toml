@@ -10,6 +10,7 @@ dependencies = [
     "httpx>=0.28,<0.29",
     "loguru>=0.8.0",
     "pydantic-settings>=2.16.4",
+    "python-telegram-bot[job-queue]>=22.8",
     "whitenoise>=6.12.0",
 ]
 
@@ -27,6 +28,7 @@ python_files = ["test_*.py"]
 testpaths = ["tests"]
 addopts = "-m 'not e2e'"
 env = ["DEBUG=true"]
+filterwarnings = ["ignore::telegram.warnings.PTBDeprecationWarning"]
 markers = ["e2e: runs against the real Docker image (make verify)"]
 
 [dependency-groups]
