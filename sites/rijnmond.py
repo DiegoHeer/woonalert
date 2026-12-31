@@ -159,7 +159,7 @@ class Rijnmond(SiteReader):
             site=self.code,
             external_id=row["id"],
             url=HOME_URL + unit["slug"]["value"],
-            address=unit["location"]["addressLine1"],
+            address=" ".join(unit["location"]["addressLine1"].split()),
             place=place,
             municipality=MUNICIPALITY_OF.get(place),
             rent=rent_or_unknown((unit["basicRent"] or {}).get("exact")),

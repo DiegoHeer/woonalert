@@ -28,6 +28,13 @@ def test_maps_a_home(homes):
     assert home.url.startswith("https://www.woonnetrijnmond.nl/nl-NL/aanbod/advertentie/Spijkenisse-Ganzenhoek-30-")
 
 
+def test_address_without_house_number_has_no_loose_space(client_for):
+    page = load("rijnmond.json")
+    row = page["data"]["housingPublications"]["nodes"]["edges"][0]["node"]
+    row["unit"]["location"]["addressLine1"] = "Kapteynhof "
+    assert "Kapteynhof" in by_address(READER.fetch(client_for(page)).homes)
+
+
 def test_rent_zero_is_unknown(homes):
     assert homes["Willem de Zwijgerlaan 14"].rent is None
 
