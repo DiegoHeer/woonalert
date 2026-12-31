@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 import pytest
+from django.db import connection
 
 from homes.models import Match
 from people.models import Person
@@ -153,3 +154,30 @@ def test_cents_of_the_highest_rent_are_rounded_up(phone, person, text, rent):
     phone.say(text)
     person.refresh_from_db()
     assert person.max_rent == rent
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize(
+    ("before", "tap"),
+    [
+        ({}, "set:max_rent:741"),
+        ({"people": 3, "children": 2}, "set:people:1"),
+        ({}, "town:Schiedam"),
+        ({"active": False}, "resume"),
+        ({"setup_done": False, "asking": "directkans_reminder"}, "set:birth_year:"),
+    ],
+)
+def test_the_bot_cannot_send_homes_between_a_change_and_its_judging(phone, monkeypatch, before, tap):
+    steps = []
+    save = Person.save
+
+    def saving(person, **options) -> None:
+        steps.append(("save", connection.in_atomic_block))
+        save(person, **options)
+
+    monkeypatch.setattr("homes.checking._judge", lambda *_args: steps.append(("judge", connection.in_atomic_block)))
+    add_person(**before)
+    monkeypatch.setattr(Person, "save", saving)
+    phone.tap(tap)
+    judged = steps.index(("judge", True))
+    assert steps[judged - 1] == ("save", True)

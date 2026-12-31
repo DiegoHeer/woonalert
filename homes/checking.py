@@ -2,7 +2,7 @@ import fcntl
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, fields, replace
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 
 import httpx
 from django.conf import settings
@@ -17,6 +17,7 @@ from people.models import Person
 from sites.base import Found, HomeData, Rule, SiteError, SiteReader, new_client
 from sites.registry import READERS
 
+CHECK_TIMES = [time(hour) for hour in (8, 10, 12, 14, 16, 18)] + [time(19, 50), time(20, 1)]
 KEEP_UNSEEN = timedelta(days=90)
 MAX_FAILED_RULES = 3
 RULES_MISSING: Rule = {"name": "De voorwaarden konden niet worden gelezen"}
@@ -57,6 +58,16 @@ def _run_check(code: str) -> SiteCheck:
     check.finished_at = timezone.now()
     check.save()
     return check
+
+
+def save_and_judge(person: Person, **values: object) -> None:
+    """In one step: else the bot can send a home in between that fitted only the old settings."""
+    for name, value in values.items():
+        setattr(person, name, value)
+    with transaction.atomic():
+        person.save(update_fields=list(values))
+        person.refresh_from_db()
+        rejudge(person)
 
 
 def rejudge(person: Person) -> None:

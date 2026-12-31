@@ -75,7 +75,7 @@ def describe(note: Note) -> str:
 def home_message(match: Match) -> tuple[str, InlineKeyboardMarkup]:
     home = match.home
     town = f" ({escape(home.municipality)})" if home.municipality not in (None, home.place) else ""
-    lines = [f"🏠 <b>{escape(str(home))}</b>{town}", _facts(home)]
+    lines = [f"🏠 <b>{escape(str(home))}</b>{town}", facts(home)]
     if home.closes_at:
         closes = date_format(timezone.localtime(home.closes_at), "D j M H:i")
         lines.append("⏰ " + _("React before %(moment)s") % {"moment": closes})
@@ -114,10 +114,10 @@ def _list_line(match: Match) -> str:
     codes = {note["code"] for note in match.warnings}
     chance = " · " + _("lower chance") if "lower_chance" in codes else ""
     check = " ⚠️" if codes - CHANCES else ""
-    return f'🏠 <a href="{escape(match.home.url)}">{escape(str(match.home))}</a>\n{_facts(match.home)}{chance}{check}'
+    return f'🏠 <a href="{escape(match.home.url)}">{escape(str(match.home))}</a>\n{facts(match.home)}{chance}{check}'
 
 
-def _facts(home: Home) -> str:
+def facts(home: Home) -> str:
     rent = _("%(rent)s basic rent") % {"rent": euros(home.rent)} if home.rent else _("rent unknown")
     return " · ".join([rent, _bedrooms(home.bedrooms), str(ALLOCATIONS[Allocation(home.allocation)])])
 

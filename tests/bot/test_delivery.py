@@ -186,3 +186,19 @@ def test_crash_for_one_person_does_not_stop_the_others(telegram, add_home, monke
     monkeypatch.setattr(delivery, "home_message", crash_in_english)
     run_delivery()
     assert len(telegram.sent(2)) == 1
+
+
+def test_home_that_stops_fitting_during_the_round_is_not_sent(telegram, person, add_home, monkeypatch):
+    for _ in range(3):
+        add_match(person, add_home())
+    original = telegram.do_request
+
+    async def change_after_first(request, url, method, request_data=None, **options):
+        answer = await original(request, url, method, request_data, **options)
+        if url.endswith("sendMessage"):
+            await Match.objects.aupdate(fits=False)
+        return answer
+
+    monkeypatch.setattr(telegram, "do_request", change_after_first)
+    run_delivery()
+    assert len(telegram.sent()) == 1

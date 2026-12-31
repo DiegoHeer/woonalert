@@ -1,0 +1,23 @@
+{% extends "panel/plain.html" %}{% load static %}
+{% block body %}
+  <header class="top">
+    <div class="wide">
+      <a class="logo" href="{% url 'today' %}"><img src="{% static 'icon.svg' %}" alt="" width="38" height="38">Woonalert</a>
+      <nav aria-label="Pages">
+        <a href="{% url 'today' %}"{% if page == "today" %} aria-current="page"{% endif %}>Today</a>
+        <a href="{% url 'people' %}"{% if page == "people" %} aria-current="page"{% endif %}>People</a>
+        <a href="{% url 'homes' %}"{% if page == "homes" %} aria-current="page"{% endif %}>Homes</a>
+      </nav>
+      <form method="post" action="{% url 'log_out' %}">{% csrf_token %}<button>Log out</button></form>
+    </div>
+  </header>
+  <main>
+    {% if messages %}
+      <div class="wide messages" role="status">
+        {% for message in messages %}<p class="note{% if message.level_tag == 'error' or message.level_tag == 'warning' %} bad{% endif %}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block band %}{% endblock %}
+    <div class="wide body">{% block content %}{% endblock %}</div>
+  </main>
+{% endblock %}

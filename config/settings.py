@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "homes",
     "people",
     "bot",
+    "panel",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -47,6 +48,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "panel.access.AdminOnlyMiddleware",
 ]
 TEMPLATES = [
     {
@@ -114,7 +116,6 @@ UNFOLD = {
     "SITE_FAVICONS": [{"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("icon.svg")}],
     "SHOW_HISTORY": False,
     "SHOW_VIEW_ON_SITE": False,
-    "DASHBOARD_CALLBACK": "homes.dashboard.dashboard",
 }
 
 STATIC_URL = "static/"

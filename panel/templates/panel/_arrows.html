@@ -1,0 +1,5 @@
+<nav class="arrows" aria-label="Choose a {{ unit }}">
+  {% if before %}<a href="?day={{ before|date:'Y-m-d' }}" aria-label="The {{ unit }} before">‹</a>{% else %}<span aria-hidden="true">‹</span>{% endif %}
+  <b>{{ now }}</b>
+  {% if after %}<a href="?day={{ after|date:'Y-m-d' }}" aria-label="The next {{ unit }}">›</a>{% else %}<span aria-hidden="true">›</span>{% endif %}
+</nav>

@@ -1,0 +1,11 @@
+{% load panel %}
+<article class="home">
+  <div class="photo">{% if home.photo_url %}<img src="{{ home.photo_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</div>
+  <div>
+    <h3>{{ home }}</h3>
+    <p class="soft">{{ home|facts }}</p>
+    <p class="small">{% if home.gone %}No longer online{% else %}<a href="{{ home.url }}" rel="noreferrer">See it on {{ home.site|site_name }}</a>{% endif %}</p>
+    {% for moment, names in home.sent_matches|sent_to %}<p class="line"><span class="new">{{ moment }}</span> to {{ names }}.</p>{% endfor %}
+    {% with answers=home.sent_matches|answers %}{% if answers %}<p class="line">{{ answers }}</p>{% endif %}{% endwith %}
+  </div>
+</article>

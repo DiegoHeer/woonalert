@@ -14,12 +14,11 @@ from bot.delivery import deliver
 from bot.notify import try_to_send
 from config.env import env
 from config.health import beat
-from homes.checking import delete_old_homes, failures_in_a_row, run_check
+from homes.checking import CHECK_TIMES, delete_old_homes, failures_in_a_row, run_check
 from homes.models import Home, SiteCheck
 from people.models import Person
 from sites.registry import READERS
 
-CHECK_TIMES = [time(hour) for hour in (8, 10, 12, 14, 16, 18)] + [time(19, 50), time(20, 1)]
 REPEAT_TIMES = [time(20, 3), time(20, 6)]
 NEW_HOMES_AT = time(20)
 FAILURES_TO_REPORT = 2

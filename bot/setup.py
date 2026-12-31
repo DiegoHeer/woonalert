@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 from bot.render import euros
-from homes.checking import rejudge
+from homes.checking import save_and_judge
 from people.models import Person
 from sites.registry import READERS
 
@@ -110,12 +110,12 @@ def answer(person: Person, field: str, raw: str) -> Screen:
     value = _read(question, person, raw)
     if value is None and not (raw == SKIP and question.skip):
         return ask(person, field, _("I do not understand that answer."))
-    _save(person, **{field: value})
+    values = {field: value}
     if field == "language":
-        activate(person.language)
-    if field == "people" and person.children >= person.people:
-        _save(person, children=person.people - 1)
-    return _next(person, field)
+        activate(value)
+    if field == "people" and person.children >= value:
+        values["children"] = value - 1
+    return _next(person, field, **values)
 
 
 def toggle_town(person: Person, town: str) -> Screen:
@@ -157,18 +157,18 @@ def changes_text(person: Person, fields: Iterable[str]) -> str:
         return "\n".join(lines)
 
 
-def _next(person: Person, field: str) -> Screen:
+def _next(person: Person, field: str, **values: object) -> Screen:
     if person.setup_done:
-        rejudge(person)
+        save_and_judge(person, **values)
         return settings_screen(person)
+    _save(person, **values)
     order = [name for name, question in QUESTIONS.items() if not question.only_later]
     if person.people == 1:
         order.remove("children")
     following = order[order.index(field) + 1 :] if field in order else order
     if following:
         return ask(person, following[0])
-    _save(person, setup_done=True, active=True, asking="")
-    rejudge(person)
+    save_and_judge(person, setup_done=True, active=True, asking="")
     done = _("Done! 🎉 I send you a message when a home fits you. Homes that are online now come first.")
     return Screen(_lines(done, _("Change your settings with /settings."), _admin_note()))
 
@@ -176,8 +176,7 @@ def _next(person: Person, field: str) -> Screen:
 def _toggle(person: Person, towns: set[str]) -> Screen:
     chosen = set(person.municipalities)
     chosen = chosen - towns if towns <= chosen else chosen | towns
-    _save(person, municipalities=sorted(chosen))
-    rejudge(person)
+    save_and_judge(person, municipalities=sorted(chosen))
     return ask(person, "municipalities", "" if chosen else _("Choose at least one town."))
 
 

@@ -12,7 +12,7 @@ from unfold.widgets import UnfoldAdminCheckboxSelectMultipleWidget
 
 from bot.notify import send_text
 from bot.setup import QUESTIONS, changes_text
-from homes.checking import rejudge
+from homes.checking import save_and_judge
 from people.models import Person
 from sites.registry import READERS
 
@@ -89,15 +89,19 @@ class PersonAdmin(ModelAdmin):
         messages.success(request, format_html(text, person.name, link, link))
 
     def save_model(self, request: HttpRequest, person: Person, form: PersonForm, change: bool) -> None:
-        super().save_model(request, person, form, change)
         changed = [field for field in form.changed_data if field in ("active", *QUESTIONS)]
         if change and changed:
-            transaction.on_commit(lambda: self._after_change(request, person, changed))
+            values = {field: getattr(person, field) for field in form.changed_data}
+            transaction.on_commit(lambda: self._change(request, person, changed, values))
+        else:
+            super().save_model(request, person, form, change)
 
-    def _after_change(self, request: HttpRequest, person: Person, changed: list[str]) -> None:
-        rejudge(person)
-        if not person.chat_id:
-            return
+    def _change(self, request: HttpRequest, person: Person, changed: list[str], values: dict[str, Any]) -> None:
+        if person.chat_id:
+            self._tell(request, person, changed)
+        save_and_judge(person, **values)  # last, so that new homes arrive after the message
+
+    def _tell(self, request: HttpRequest, person: Person, changed: list[str]) -> None:
         if send_text(person.chat_id, changes_text(person, changed)):
             messages.success(request, f"{person} got a message about the change.")
         else:

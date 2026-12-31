@@ -1,0 +1,12 @@
+{% extends "panel/plain.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+  <h1>Log in</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label class="field">Name {{ form.username }}</label>
+    <label class="field">Password {{ form.password }}</label>
+    <button class="btn main">Log in</button>
+  </form>
+{% endblock %}
