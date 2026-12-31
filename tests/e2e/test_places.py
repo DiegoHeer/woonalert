@@ -78,7 +78,7 @@ def test_many_quick_taps_save_one_place(app: App):
     chat, person = joined(app, 7109)
     for _ in range(6):
         chat.tap_without_waiting("place_pick:work:adr-2b8ff43ab15e2797010d826e22b3ff80")
-    assert wait_until(lambda: len(chat.received()) == 6, seconds=15)
+    assert wait_until(lambda: len(chat.replies()) == 6, seconds=15)
     assert app.shell(f"from people.models import Place; print(Place.objects.filter(person_id={person}).count())") == "1"
 
 
