@@ -1,7 +1,7 @@
 // Fails the build when a guide no longer says what the code does.
 import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { CHECK_TIMES, WORDS } from "../src/motion/bot-words.ts";
+import { CHECK_TIMES, RENTS, WORDS } from "../src/motion/bot-words.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(root + path, "utf8");
@@ -44,9 +44,16 @@ const missingStartFiles = () =>
 
 function unknownBotWords() {
   const code = files("{bot,homes,panel}/**/*.py").map(read).join("\n");
-  return Object.values(WORDS)
-    .map(({ text, code: inCode }) => inCode ?? text)
-    .filter((words) => !code.includes(words));
+  const translations = read("locale/nl/LC_MESSAGES/django.po")
+    .split("\n\n")
+    .filter((entry) => !entry.includes("#, fuzzy"))
+    .map((entry) => entry.split(/^msgstr/m));
+  const quoted = (words, startOnly) => `"${words}${startOnly ? "" : '"'}`;
+  return Object.values(WORDS).flatMap(({ en, nl, startOnly }) => {
+    const [english, dutch] = [quoted(en, startOnly), quoted(nl, startOnly)];
+    const translated = translations.some(([from, ...to]) => from.includes(english) && to.join("").includes(dutch));
+    return [...(code.includes(english) ? [] : [en]), ...(translated ? [] : [nl])];
+  });
 }
 
 function guidesInOneLanguage() {
@@ -57,7 +64,7 @@ function guidesInOneLanguage() {
 
 function wrongRents() {
   const inCode = read("bot/setup.py").match(/for rent in \(([^)]*)\)/)[1].split(", ");
-  return inCode.filter((rent) => WORDS[`rent${rent}`]?.text !== `up to €${Number(rent).toLocaleString("en")}`);
+  return differences(inCode.map(Number), RENTS);
 }
 
 function requestsToOtherServers() {

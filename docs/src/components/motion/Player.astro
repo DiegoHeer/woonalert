@@ -1,4 +1,6 @@
 ---
+import { langOf } from "../../language";
+
 interface Props {
   name: string;
   seconds: number;
@@ -8,14 +10,18 @@ interface Props {
 }
 
 const { name, seconds, still, steps } = Astro.props;
+const t = {
+  nl: { steps: "Stappen van de animatie", play: "Speel af", pause: "Pauze" },
+  en: { steps: "Steps of the animation", play: "Play", pause: "Pause" },
+}[langOf(Astro.url)];
 ---
 
 <div class="motion not-content" data-motion={name} data-seconds={seconds} data-still={still}>
   <noscript><style is:inline>.motion > [aria-hidden], .motion .controls { display: none !important; }</style></noscript>
   <div aria-hidden="true"><slot /></div>
   <div class="words"><slot name="text" /></div>
-  <div class="controls" role="group" aria-label="Steps of the animation">
-    <button type="button" class="play" data-play>Play</button>
+  <div class="controls" role="group" aria-label={t.steps}>
+    <button type="button" class="play" data-play={t.play} data-pause={t.pause}>{t.play}</button>
     {steps.map((step, i) => (
       <button type="button" data-from={step.from} data-show={step.show}><b>{i + 1}</b>{step.label}</button>
     ))}

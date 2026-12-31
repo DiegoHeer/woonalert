@@ -1,16 +1,41 @@
 ---
-import { WORDS } from "../../motion/bot-words";
+import { langOf } from "../../language";
+import { botWords, euros } from "../../motion/bot-words";
 import Guide from "./Guide.astro";
 
 const EACH = 6;
-const wishes = [["Town", "Delft or Rijswijk"], ["Basic rent", "up to €960"], ["Bedrooms", "2 or more"]];
+const lang = langOf(Astro.url);
+const say = botWords(lang);
+const euro = euros(lang);
+const t = {
+  nl: {
+    rows: ["Plaats", "Kale huur", "Slaapkamers"],
+    wishes: ["Delft of Rijswijk", `tot ${euro(960)}`, "2 of meer"],
+    want: "Jij wilt",
+    home: "Deze woning",
+    notGiven: "onbekend",
+    results: ["Je krijgt een bericht", "Je krijgt niets. De reden:", "Je krijgt een bericht met een waarschuwing"],
+    steps: ["Hij past", "Hij past niet", "Niet zeker"],
+    text: "Je wilt Delft of Rijswijk, tot € 960, met 2 slaapkamers of meer. Een woning in Delft voor € 812 past, dus je krijgt een bericht. Een woning voor € 1.050 is te duur, dus je krijgt niets. Bij een woning zonder huur op de site krijg je een bericht met een waarschuwing.",
+  },
+  en: {
+    rows: ["Town", "Basic rent", "Bedrooms"],
+    wishes: ["Delft or Rijswijk", `up to ${euro(960)}`, "2 or more"],
+    want: "You want",
+    home: "This home",
+    notGiven: "not given",
+    results: ["You get a message", "You get nothing. The panel says:", "You get a message with a warning"],
+    steps: ["It fits", "It does not fit", "Not sure"],
+    text: "You want Delft or Rijswijk, up to €960, with 2 bedrooms or more. A home in Delft for €812 fits, so you get a message. A home for €1,050 is too expensive, so you get nothing. For a home without a rent on the site, you get a message with a warning.",
+  },
+}[lang];
+const tooExpensive = say("whyRent", { rent: euro(1050), max: euro(960) });
 const homes = [
-  { name: "Voorbeeldstraat 12", facts: ["Delft", "€812", "2"], marks: ["✅", "✅", "✅"], sent: true, result: "You get a message", why: WORDS.fits.text },
-  { name: "Voorbeeldlaan 3", facts: ["Delft", "€1,050", "3"], marks: ["✅", "❌", "✅"], sent: false, result: "You get nothing. The panel says:", why: WORDS.whyRent960.text },
-  { name: "Voorbeeldplein 7", facts: ["Rijswijk", "not given", "2"], marks: ["✅", "⚠️", "✅"], sent: true, result: "You get a message with a warning", why: WORDS.unknownRent.text },
+  { name: "Voorbeeldstraat 12", facts: ["Delft", euro(812), "2"], marks: ["✅", "✅", "✅"], sent: true, why: say("fits") },
+  { name: "Voorbeeldlaan 3", facts: ["Delft", euro(1050), "3"], marks: ["✅", "❌", "✅"], sent: false, why: tooExpensive },
+  { name: "Voorbeeldplein 7", facts: ["Rijswijk", t.notGiven, "2"], marks: ["✅", "⚠️", "✅"], sent: true, why: say("unknownRent") },
 ];
-const labels = ["It fits", "It does not fit", "Not sure"];
-const steps = labels.map((label, i) => ({ label, from: i * EACH, show: i * EACH + 4.5 }));
+const steps = t.steps.map((label, i) => ({ label, from: i * EACH, show: i * EACH + 4.5 }));
 ---
 
 <Guide seconds={homes.length * EACH} still={4.5} steps={steps}>
@@ -18,21 +43,18 @@ const steps = labels.map((label, i) => ({ label, from: i * EACH, show: i * EACH 
     {homes.map((home, i) => (
       <div class="home" data-in={i * EACH} data-out={(i + 1) * EACH - 0.3}>
         <h4>{home.name}</h4>
-        <div class="row head"><span></span><span>You want</span><span>This home</span><span></span></div>
-        {wishes.map(([label, wish], row) => (
+        <div class="row head"><span></span><span>{t.want}</span><span>{t.home}</span><span></span></div>
+        {t.rows.map((label, row) => (
           <div class="row">
-            <span>{label}</span><span>{wish}</span><b>{home.facts[row]}</b>
+            <span>{label}</span><span>{t.wishes[row]}</span><b>{home.facts[row]}</b>
             <span data-in={i * EACH + 1 + row * 0.7}>{home.marks[row]}</span>
           </div>
         ))}
-        <div class:list={["result", { sent: home.sent }]} data-in={i * EACH + 3.3}><b>{home.result}</b><p>{home.why}</p></div>
+        <div class:list={["result", { sent: home.sent }]} data-in={i * EACH + 3.3}><b>{t.results[i]}</b><p>{home.why}</p></div>
       </div>
     ))}
   </div>
-  <p slot="text">
-    You want Delft or Rijswijk, up to €960, with 2 bedrooms or more. A home in Delft for €812 fits, so you get a message. A home for
-    €1,050 is too expensive, so you get nothing. For a home without a rent on the site, you get a message with a warning.
-  </p>
+  <p slot="text">{t.text}</p>
 </Guide>
 
 <style>
@@ -71,6 +93,7 @@ const steps = labels.map((label, i) => ({ label, from: i * EACH, show: i * EACH 
   }
   @container (max-width: 420px) {
     .row {
+      grid-template-columns: 1.15fr 1.15fr 1fr 24px;
       gap: 6px;
       font-size: 14px;
     }

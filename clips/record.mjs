@@ -56,10 +56,10 @@ async function whyNot(page) {
 
 async function story(page) {
   await page.route(`${SITE}**`, (route) => {
-    const path = route.request().url().slice(SITE.length) || "index.html";
+    const path = route.request().url().slice(SITE.length).replace(/\/$/, "/index.html");
     return route.fulfill({ path: `${root}docs/dist/${path}` });
   });
-  await page.goto(SITE);
+  await page.goto(`${SITE}en/`); // the README is in English
   const player = page.locator('[data-motion="story"][data-ready]');
   const film = new Film(page, work, player.locator("[data-frame]"));
   const show = (time) => player.evaluate((root, detail) => root.dispatchEvent(new CustomEvent("motion:show", { detail })), time);

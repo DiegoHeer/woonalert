@@ -1,43 +1,73 @@
 ---
-import { WORDS } from "../../motion/bot-words";
+import { langOf } from "../../language";
+import { RENTS, botWords, euros } from "../../motion/bot-words";
 import Phone, { type Message } from "../motion/Phone.astro";
 import Player from "../motion/Player.astro";
 import { HOMES } from "./homes";
 
+const lang = langOf(Astro.url);
+const say = botWords(lang);
+const euro = euros(lang);
+const t = {
+  nl: {
+    steps: ["Zeg wat je zoekt", "De bot kijkt op twee sites", "Wat niet past, wordt donker", "Jij krijgt de woning die past"],
+    says: ["Je stelt het één keer in", "De bot wacht", "Kijkt op beide sites", "Vergelijkt met je keuzes", "Eén woning past"],
+    choices: "Jouw keuzes",
+    reasons: { town: "Andere plaats", rent: "Te duur", age: "Alleen 65+" },
+    fits: "Past bij jou",
+    site: "De woningsite",
+    react: "Hier log je zelf in en reageer je zelf. De bot doet dat nooit voor je.",
+    text: "In een chat kies je gemeenten en een hoogste huur, hier Delft en Rijswijk, tot € 960. Om 20:01 kijkt de bot op twee woningsites. Woningen in een andere plaats, te dure woningen en woningen voor andere mensen vallen af. Eén woning in Delft past. Je krijgt hem op je telefoon, met een knop die de woningsite opent.",
+  },
+  en: {
+    steps: ["Say what you want", "The bot checks two sites", "What does not fit goes dark", "You get the home that fits"],
+    says: ["You set it up once", "The bot waits", "Checking both sites", "Comparing with your choices", "One home fits"],
+    choices: "Your choices",
+    reasons: { town: "Other town", rent: "Too expensive", age: "Only for 65+" },
+    fits: "Fits you",
+    site: "The housing site",
+    react: "You log in and react here yourself. The bot never does that for you.",
+    text: "You choose towns and a highest rent in a chat, here Delft and Rijswijk, up to €960. At 20:01 the bot checks two housing sites. Homes in another town, homes that cost too much and homes for other people are left out. One home in Delft fits. You get it on your phone, with a button that opens the housing site.",
+  },
+}[lang];
+
 const messages: Message[] = [
   {
     at: 0,
-    lines: [WORDS.towns.text],
+    lines: [say("towns")],
     keys: [
       { words: "Delft", tap: 1.5, box: true },
       { words: "Rijswijk", tap: 2.3, box: true },
       { words: "Rotterdam", box: true },
       { words: "Schiedam", box: true },
-      { words: WORDS.townsDone, tap: 3.1, wide: true },
+      { words: say("townsDone"), tap: 3.1, wide: true },
     ],
   },
   {
     at: 3.4,
-    lines: [WORDS.rent.text],
-    keys: [{ words: WORDS.rent741 }, { words: WORDS.rent960, tap: 4.6 }, { words: WORDS.rent1264 }, { words: WORDS.noMaximum }],
+    lines: [say("rent")],
+    keys: [
+      ...RENTS.map((rent) => ({ words: say("upTo", { rent: euro(rent) }), tap: rent === 960 ? 4.6 : undefined })),
+      { words: say("noMaximum") },
+    ],
   },
-  { at: 5.1, lines: [WORDS.ready.text] },
+  { at: 5.1, lines: [say("ready")] },
   {
     at: 13.6,
     picture: true,
     lines: [
       "🏠 <b>Voorbeeldstraat 12, Delft</b>",
-      `${WORDS.basicRent.text} · ${WORDS.bedrooms.text} · ${WORDS.lottery.text}`,
-      `✅ ${WORDS.fits.text}`,
+      `${say("basicRent", { rent: euro(812) })} · ${say("bedrooms", { count: 2 })} · ${say("lottery")}`,
+      `✅ ${say("fits")}`,
     ],
-    keys: [{ words: WORDS.open, tap: 16.6, wide: true }, { words: WORDS.applied }, { words: WORDS.notForMe }],
+    keys: [{ words: say("open"), tap: 16.6, wide: true }, { words: say("applied") }, { words: say("notForMe") }],
   },
 ];
 const steps = [
-  { label: "Say what you want", from: 0, show: 5 },
-  { label: "The bot checks two sites", from: 6, show: 10.6 },
-  { label: "What does not fit goes dark", from: 10.7, show: 12.7 },
-  { label: "You get the home that fits", from: 12.8, show: 15.6 },
+  { label: t.steps[0], from: 0, show: 5 },
+  { label: t.steps[1], from: 6, show: 10.6 },
+  { label: t.steps[2], from: 10.7, show: 12.7 },
+  { label: t.steps[3], from: 12.8, show: 15.6 },
 ];
 ---
 
@@ -47,13 +77,13 @@ const steps = [
       <div class="sky"></div>
       <div class="sky day" data-day></div>
       <div class="ground"></div>
-      <div class="clock"><b data-clock>8:00</b><span data-says>You set it up once</span></div>
+      <div class="clock"><b data-clock>8:00</b><span data-says={JSON.stringify(t.says)}>{t.says[0]}</span></div>
       <div class="site rijnmond" data-site>Woonnet<small>Rijnmond</small></div>
       <div class="site haaglanden" data-site>Woonnet<small>Haaglanden</small></div>
       <div class="choices" data-choices>
-        <span>Your choices</span>
+        <span>{t.choices}</span>
         <p><b data-choice="1.5">Delft</b><b data-choice="2.3">Rijswijk</b></p>
-        <p><b data-choice="4.6">{WORDS.rent960.text}</b></p>
+        <p><b data-choice="4.6">{say("upTo", { rent: euro(960) })}</b></p>
       </div>
       {HOMES.map((home, i) => (
         <div class="home" data-home hidden>
@@ -61,24 +91,20 @@ const steps = [
             <path class="wall" d={i % 2 ? "M6 92V34L39 6l33 28v58z" : "M6 92V22h16V8h34v14h16v70z"}></path>
             <rect class="window" x="27" y="42" width="24" height="26" rx="2"></rect>
           </svg>
-          <p><b>{home.town}</b>{home.rent}<strong class:list={{ fits: !home.reason }}>{home.reason ?? "Fits you"}</strong></p>
+          <p><b>{home.town}</b>{euro(home.rent)}<strong class:list={{ fits: !home.reason }}>{home.reason ? t.reasons[home.reason] : t.fits}</strong></p>
         </div>
       ))}
       <Phone messages={messages}>
         <div class="sheet" data-sheet>
-          <small>The housing site</small>
+          <small>{t.site}</small>
           <h3>Voorbeeldstraat 12, Delft</h3>
-          <p>You log in and react here yourself. The bot never does that for you.</p>
+          <p>{t.react}</p>
         </div>
       </Phone>
       <div class="dot" data-dot></div>
     </div>
   </div>
-  <p slot="text">
-    You choose towns and a highest rent in a chat, here Delft and Rijswijk, up to €960. At 20:01 the bot checks two housing
-    sites. Homes in another town, homes that cost too much and homes for other people are left out. One home in Delft fits.
-    You get it on your phone, with a button that opens the housing site.
-  </p>
+  <p slot="text">{t.text}</p>
 </Player>
 
 <script>

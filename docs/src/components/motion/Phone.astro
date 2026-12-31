@@ -1,8 +1,6 @@
 ---
-import type { Words } from "../../motion/bot-words";
-
 export interface Key {
-  words: Words | string;
+  words: string;
   tap?: number;
   /** Shows a tick box, as the towns do. */
   box?: boolean;
@@ -20,7 +18,6 @@ interface Props {
 }
 
 const { messages } = Astro.props;
-const label = (words: Words | string) => (typeof words === "string" ? words : words.text);
 ---
 
 <div class="phone" data-phone>
@@ -49,7 +46,7 @@ const label = (words: Words | string) => (typeof words === "string" ? words : wo
         {message.keys && (
           <div class="keys">
             {message.keys.map((key) => (
-              <div class:list={["key", { box: key.box, full: key.wide }]} data-tap={key.tap}>{label(key.words)}</div>
+              <div class:list={["key", { box: key.box, full: key.wide }]} data-tap={key.tap}>{key.words}</div>
             ))}
           </div>
         )}
