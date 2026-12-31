@@ -20,6 +20,10 @@ msgstr "Wat kan ik?"
 msgid "Erase my data"
 msgstr "Wis mijn gegevens"
 
+#, python-format
+msgid "%(count)s homes fit you"
+msgstr "%(count)s woningen passen bij jou"
+
 msgid "No homes for you today. I keep looking."
 msgstr "Vandaag geen woningen voor jou. Ik blijf zoeken."
 
@@ -52,6 +56,9 @@ msgstr "Je gegevens zijn gewist. Tot ziens!"
 
 msgid "This home is gone."
 msgstr "Deze woning is weg."
+
+msgid "⏰ DirectKans homes appear at 20:00 at Woonnet Rijnmond. You can react until 20:15."
+msgstr "⏰ Om 20:00 komen de DirectKans-woningen op Woonnet Rijnmond. Je kunt reageren tot 20:15."
 
 msgid "waiting time"
 msgstr "inschrijfduur"

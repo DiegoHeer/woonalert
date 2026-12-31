@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Env(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", env_ignore_empty=True, extra="ignore")
 
     debug: bool = False
     django_secret_key: str = ""
@@ -12,6 +12,8 @@ class Env(BaseSettings):
     telegram_bot_token: str = ""
     telegram_bot_name: str = ""
     telegram_api_url: str = "https://api.telegram.org"
+    admin_chat_id: int | None = None
+    delivery_seconds: int = 60
     rijnmond_url: str = "https://housing.mesh-router.embracecloud.nl/graphql"
     haaglanden_url: str = "https://woonnethaaglanden-aanbodapi.zig365.nl/api/v1/actueel-aanbod"
 

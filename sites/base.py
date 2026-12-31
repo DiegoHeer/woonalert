@@ -6,6 +6,7 @@ from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any, TypedDict
+from urllib.parse import quote, urljoin
 
 import httpx
 from loguru import logger
@@ -67,6 +68,7 @@ class HomeData:
     priorities: Rule | None = None
     published_at: datetime | None = None
     closes_at: datetime | None = None
+    photo_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -116,6 +118,18 @@ def parse_rows(site: str, rows: Iterable[dict], parse: Callable[[dict], HomeData
     if skipped > len(homes):
         raise SiteError(f"{skipped} of {skipped + len(homes)} homes are unreadable")
     return Found(homes, skipped)
+
+
+def if_readable[T](read: Callable[[], T]) -> T | None:
+    """For details that are nice to have: a strange value must not lose the home."""
+    try:
+        return read()
+    except UNREADABLE:
+        return None
+
+
+def photo_address(site_url: str, path: str) -> str:
+    return urljoin(site_url, quote(path, safe="/:?=&%"))
 
 
 def rent_or_unknown(value: Decimal | int | None) -> Decimal | None:

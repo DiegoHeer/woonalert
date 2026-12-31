@@ -1,11 +1,12 @@
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from threading import Event, Thread
 
 import pytest
 from django.utils import timezone
 
-from homes.checking import delete_old_homes, failures_in_a_row, rejudge, run_check
+from homes.checking import delete_old_homes, failures_in_a_row, one_at_a_time, rejudge, run_check
 from homes.models import Home, Match, SiteCheck
 from people.models import Person
 from sites.base import Allocation, Found, HomeData, SiteError, SiteReader
@@ -261,3 +262,19 @@ def test_homes_unseen_for_90_days_are_deleted():
         Home.objects.create(**Home.values_from(data), last_seen=now - timedelta(days=days))
     assert delete_old_homes(now) == 1
     assert Home.objects.get().external_id == "89"
+
+
+def test_checks_of_one_site_wait_for_each_other(settings, tmp_path):
+    settings.DATA_DIR = tmp_path
+    started = {code: Event() for code in ("fake", "other")}
+
+    def check(code: str) -> None:
+        with one_at_a_time(code):
+            started[code].set()
+
+    with one_at_a_time("fake"):
+        for code in started:
+            Thread(target=check, args=[code]).start()
+        assert started["other"].wait(5)
+        assert not started["fake"].wait(0.3)
+    assert started["fake"].wait(5)

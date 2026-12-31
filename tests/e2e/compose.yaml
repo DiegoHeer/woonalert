@@ -9,6 +9,7 @@ services:
       TELEGRAM_API_URL: http://telegram:9001
       TELEGRAM_BOT_TOKEN: "1:e2e"
       TELEGRAM_BOT_NAME: e2e_bot
+      DELIVERY_SECONDS: 2
       RIJNMOND_URL: http://sites:9000/rijnmond
       HAAGLANDEN_URL: http://sites:9000/haaglanden
     volumes: ["data:/data"]
