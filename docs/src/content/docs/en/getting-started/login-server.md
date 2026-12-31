@@ -10,6 +10,8 @@ can log in with a passkey (a login without a password) and have more than one ad
 Woonalert works with each login server that speaks OpenID Connect (a standard for logging in, also called OIDC). Only you,
 the admin, need this. The people who get homes only use Telegram.
 
+Did you start woonalert with one line? [Change to `compose.yml`](quickstart.md#start-with-composeyml) first.
+
 There is a guide for each of these:
 
 - [Pocket ID](../sign-in/pocket-id.md): small, and a good choice if you have nothing yet

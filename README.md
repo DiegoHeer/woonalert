@@ -30,12 +30,10 @@ It only sends messages. It never applies for a home, never logs in to a housing 
 
 ## Quickstart
 
-You need Docker and Telegram. You edit no files.
+You need Docker and Telegram. This one line works on Windows, Mac and Linux:
 
 ```bash
-mkdir woonalert && cd woonalert
-curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
-docker compose up -d
+docker run -d --name woonalert --restart unless-stopped -p 127.0.0.1:8000:8000 -v woonalert-data:/data ghcr.io/diegoheer/woonalert:latest
 ```
 
 Then open http://localhost:8000, choose a password, and paste the token of your
@@ -43,8 +41,9 @@ Then open http://localhost:8000, choose a password, and paste the token of your
 [full quickstart](https://diegoheer.github.io/woonalert/en/getting-started/quickstart/) explains each step.
 
 Optional: a [login server](https://diegoheer.github.io/woonalert/en/getting-started/login-server/) such as Pocket ID
-(recommended), and [HTTPS](https://diegoheer.github.io/woonalert/en/getting-started/reverse-proxy/) to open the panel from
-other devices.
+(recommended), and
+[HTTPS](https://diegoheer.github.io/woonalert/en/getting-started/reverse-proxy/) to open the panel from other devices. Both use
+[`compose.yml`](https://diegoheer.github.io/woonalert/en/getting-started/quickstart/#start-with-composeyml).
 
 ## Guides
 

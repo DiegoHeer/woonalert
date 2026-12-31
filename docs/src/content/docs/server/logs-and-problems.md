@@ -4,6 +4,15 @@ sidebar:
   order: 2
 ---
 
+## Ben je met één regel begonnen?
+
+De commando's op deze pagina zijn voor `compose.yml`. Heb je dat bestand niet? Gebruik dan deze:
+
+| Met `compose.yml` | Met één regel |
+|---|---|
+| `docker compose logs woonalert` | `docker logs woonalert` |
+| `docker compose exec woonalert …` | `docker exec -it woonalert …` |
+
 ## Lees de logs
 
 ```bash

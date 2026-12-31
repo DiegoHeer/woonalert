@@ -7,6 +7,9 @@ sidebar:
 Everything is in one place: the Docker volume `woonalert-data`. It holds the database with the people, their settings and
 the homes. Run the commands on this page in the folder with your `compose.yml`.
 
+Did you start with one line, without `compose.yml`? For a backup or a restore, use `docker stop woonalert` and `docker start woonalert` in
+place of the commands with `docker compose`. For an upgrade, see [below](#upgrade-without-composeyml).
+
 ## Back up
 
 The bot is away for a few seconds. Do not do this around 20:00.
@@ -55,6 +58,16 @@ release notes instead, without the `v`:
 
 ```yaml
 image: ghcr.io/diegoheer/woonalert:0.2.0
+```
+
+## Upgrade without `compose.yml`
+
+Make a backup. Then get the new version, remove the old container and start again. Your data stays in the volume.
+
+```bash
+docker pull ghcr.io/diegoheer/woonalert:latest
+docker rm -f woonalert
+docker run -d --name woonalert --restart unless-stopped -p 127.0.0.1:8000:8000 -v woonalert-data:/data ghcr.io/diegoheer/woonalert:latest
 ```
 
 ## Go back to an older version

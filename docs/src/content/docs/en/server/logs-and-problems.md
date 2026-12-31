@@ -4,6 +4,15 @@ sidebar:
   order: 2
 ---
 
+## Did you start with one line?
+
+The commands on this page are for `compose.yml`. Without that file, use these:
+
+| With `compose.yml` | With one line |
+|---|---|
+| `docker compose logs woonalert` | `docker logs woonalert` |
+| `docker compose exec woonalert …` | `docker exec -it woonalert …` |
+
 ## Read the logs
 
 ```bash

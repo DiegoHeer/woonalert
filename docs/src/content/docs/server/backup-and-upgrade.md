@@ -7,6 +7,10 @@ sidebar:
 Alles staat op één plek: het Docker-volume `woonalert-data`. Daarin zit de database met de mensen, hun instellingen en de
 woningen. Voer de commando's op deze pagina uit in de map met je `compose.yml`.
 
+Ben je met één regel begonnen, zonder `compose.yml`? Gebruik dan om een back-up te maken of terug te zetten `docker stop woonalert` en
+`docker start woonalert` in plaats van de commando's met `docker compose`. Voor een nieuwe versie, zie
+[hieronder](#nieuwe-versie-zonder-composeyml).
+
 ## Maak een back-up
 
 De bot is dan een paar seconden weg. Doe dit niet rond 20:00.
@@ -55,6 +59,17 @@ versienummer van de releases, zonder de `v`:
 
 ```yaml
 image: ghcr.io/diegoheer/woonalert:0.2.0
+```
+
+## Nieuwe versie zonder `compose.yml`
+
+Maak een back-up. Haal dan de nieuwe versie op, verwijder de oude container en start opnieuw. Je gegevens blijven in het
+volume.
+
+```bash
+docker pull ghcr.io/diegoheer/woonalert:latest
+docker rm -f woonalert
+docker run -d --name woonalert --restart unless-stopped -p 127.0.0.1:8000:8000 -v woonalert-data:/data ghcr.io/diegoheer/woonalert:latest
 ```
 
 ## Ga terug naar een oudere versie

@@ -4,7 +4,8 @@ sidebar:
   order: 1
 ---
 
-Deze waarden zet je onder `environment` in `compose.yml`. Zet geheimen in `.env`, en verwijs ernaar zoals in de startbestanden.
+Deze waarden zet je onder `environment` in `compose.yml`. Zet geheimen in `.env`, en verwijs ernaar zoals in de
+startbestanden. Heb je woonalert met één regel gestart? [Stap dan eerst over op `compose.yml`](../getting-started/quickstart.md#begin-met-composeyml).
 
 | Instelling | | Betekenis |
 |---|---|---|

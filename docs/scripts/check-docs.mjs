@@ -42,6 +42,14 @@ const missingStartFiles = () =>
     .flatMap((path) => [...read(path).matchAll(/woonalert\/main\/(\S+)/g)].map((match) => match[1]))
     .filter((path) => files(path).length === 0);
 
+const oneCommand = (text) => new Set(text.match(/^docker run -d .*$/gm));
+
+function otherOneCommands() {
+  const [command] = oneCommand(read("README.md"));
+  const guides = ["getting-started/quickstart", "server/backup-and-upgrade"].flatMap(inBothLanguages);
+  return guides.flatMap((guide) => differences([command], [...oneCommand(guide)]));
+}
+
 function unknownBotWords() {
   const code = files("{bot,homes,panel}/**/*.py").map(read).join("\n");
   const translations = read("locale/nl/LC_MESSAGES/django.po")
@@ -77,6 +85,7 @@ const checks = {
   "wrong check times in use/alerts.md or bot-words.ts": wrongCheckTimes,
   "sign-in guides without the callback address": guidesWithoutCallback,
   "start files that do not exist": missingStartFiles,
+  "one-line starts that differ from the README": otherOneCommands,
   "guides in one language only": guidesInOneLanguage,
   "words that the bot does not say": unknownBotWords,
   "rents of the bot that the drawings do not have": wrongRents,
