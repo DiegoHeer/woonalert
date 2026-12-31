@@ -1,14 +1,16 @@
 import pytest
 
-from bot import account as accounts
-from bot.account import account, connect
+from bot import connect as connecting
+from bot.account import account
+from bot.connect import connect
+from bot.models import SavedBot
 from config.env import env
 from people.models import Person
 from tests.panel.conftest import text_of
 
 pytestmark = pytest.mark.django_db
 
-TOKEN = "123:abc-DEF_4"
+TOKEN = "12345:abc-DEF_4567890123456"
 
 
 @pytest.fixture
@@ -16,7 +18,7 @@ def no_bot(monkeypatch, panel):
     async def name_of(_token: str) -> str:
         return "my_homes_bot"
 
-    monkeypatch.setattr(accounts, "_name_at_telegram", name_of)
+    monkeypatch.setattr(connecting, "_name_at_telegram", name_of)
     monkeypatch.setattr(env, "telegram_bot_token", "")
     monkeypatch.setattr(env, "telegram_bot_name", "")
     return panel
@@ -60,3 +62,12 @@ def test_a_token_in_the_settings_cannot_change_here(panel):
     page = panel.post("/telegram/", {"token": TOKEN})
     assert page.status_code == 200 and 'name="token"' not in text_of(page)
     assert account().from_settings
+
+
+def test_the_panel_tells_that_telegram_refused_the_token(no_bot):
+    connect(TOKEN)
+    assert no_bot.get("/").status_code == 200
+    SavedBot.objects.update(refused=True)
+    page = no_bot.get("/", follow=True)
+    assert page.redirect_chain == [("/telegram/", 302)] and "Telegram refused the token" in text_of(page)
+    assert no_bot.post("/telegram/", {"token": TOKEN}, follow=True).redirect_chain == [("/", 302)]

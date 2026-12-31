@@ -6,6 +6,7 @@ class SavedBot(models.Model):
 
     token = models.CharField(max_length=200)
     name = models.CharField(max_length=64)
+    refused = models.BooleanField(default=False)
 
     def __str__(self) -> str:
         return f"@{self.name}"

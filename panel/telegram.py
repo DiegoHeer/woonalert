@@ -4,7 +4,8 @@ from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 
-from bot.account import TokenRefused, account, connect
+from bot.account import account
+from bot.connect import TokenRefused, connect
 from panel.forms import TokenForm
 
 
@@ -15,10 +16,10 @@ def telegram(request: HttpRequest) -> HttpResponse:
     form = TokenForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
         try:
-            bot = connect(form.cleaned_data["token"])
+            name = connect(form.cleaned_data["token"])
         except TokenRefused as error:
             form.add_error("token", str(error))
         else:
-            messages.success(request, f"Connected to @{bot.name}. The bot starts in a few seconds.")
+            messages.success(request, f"Connected to @{name}. The bot starts in a few seconds.")
             return redirect("today")
     return render(request, "panel/telegram.html", {"page": "telegram", "bot": bot, "form": form})

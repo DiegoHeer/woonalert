@@ -23,6 +23,7 @@ from sites.registry import READERS
 REPEAT_TIMES = [time(20, 3), time(20, 6)]
 NEW_HOMES_AT = time(20)
 FAILURES_TO_REPORT = 2
+NEW_TOKEN = "new token"
 ON_TIME = {"misfire_grace_time": 120}
 
 
@@ -49,6 +50,7 @@ async def restart_on_new_token(context: ContextTypes.DEFAULT_TYPE) -> None:
     """The runbot command sees the new token, and starts again."""
     now = await sync_to_async(account)()
     if now and now.token != context.bot.token:
+        context.application.bot_data[NEW_TOKEN] = True
         context.application.stop_running()
 
 

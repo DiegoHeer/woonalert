@@ -1,7 +1,6 @@
 """The secret key of an install that has none in its settings."""
 
 import os
-from contextlib import suppress
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -16,9 +15,7 @@ def own_secret_key(folder: Path) -> str:
 
 
 def _make(file: Path) -> None:
-    """Two processes can do this at the same moment. The first one wins, and none reads half a key."""
-    with NamedTemporaryFile("w", dir=file.parent) as draft:  # only its owner can read it
+    """In one move, so that a stop halfway never leaves half a key."""
+    with NamedTemporaryFile("w", dir=file.parent, delete=False) as draft:  # only its owner can read it
         draft.write(get_random_secret_key())
-        draft.flush()
-        with suppress(FileExistsError):
-            os.link(draft.name, file)
+    os.replace(draft.name, file)

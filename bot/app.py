@@ -9,6 +9,8 @@ from bot.handlers import add_handlers
 from config.env import env
 from config.health import beat
 
+CONNECTED = "connected"  # Telegram accepted the token
+
 
 def build_app(token: str) -> Application:
     builder = ApplicationBuilder().token(token).base_url(f"{env.telegram_api_url}/bot")
@@ -18,6 +20,7 @@ def build_app(token: str) -> Application:
 
 
 async def _connected(app: Application) -> None:
+    app.bot_data[CONNECTED] = True
     try:
         for language in (None, "nl"):
             await app.bot.set_my_commands(await sync_to_async(_commands)(language or "en"), language_code=language)

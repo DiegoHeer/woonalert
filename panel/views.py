@@ -12,7 +12,8 @@ from sites.registry import READERS
 
 
 def today(request: HttpRequest) -> HttpResponse:
-    if account() is None:
+    bot = account()
+    if bot is None or bot.refused:
         return redirect("telegram")
     day = Day.chosen(request.GET.get("day", ""))
     sites = site_days(day)

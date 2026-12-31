@@ -8,7 +8,8 @@
   {% else %}
     <h1>{% if bot %}Your Telegram bot{% else %}Connect your Telegram bot{% endif %}</h1>
     {% if bot %}
-      <p class="soft">Woonalert uses <b>@{{ bot.name }}</b>. Paste a new token to change it. With another bot, each person needs a new invite link.</p>
+      {% if bot.refused %}<p class="note bad">Telegram refused the token of @{{ bot.name }}, so the bot does not work now. Copy the token again from @BotFather.</p>{% endif %}
+      <p class="soft">Woonalert uses <b>@{{ bot.name }}</b>. Paste a new token to change it. With another bot, each person needs a new invite link. Their settings stay.</p>
     {% else %}
       <p class="soft">Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> in Telegram, send <b>/newbot</b> and answer the questions. Then paste the token here.</p>
     {% endif %}
