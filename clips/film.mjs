@@ -1,18 +1,18 @@
 // Films a page picture by picture, so a clip plays at the same speed when a slow computer made it.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdtempSync } from "node:fs";
 import { join } from "node:path";
 
 const FRAME = 80; // milliseconds
 const slowEnds = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
 
 export class Film {
-  #folder = mkdtempSync(join(tmpdir(), "woonalert-film-"));
+  #folder;
   #pictures = [];
   #pointer = { x: 700, y: 420 };
 
-  constructor(page, target = page) {
+  constructor(page, folder, target = page) {
+    this.#folder = mkdtempSync(join(folder, "film-"));
     this.page = page;
     this.target = target;
   }
@@ -74,7 +74,6 @@ export class Film {
     const frames = this.#pictures.flatMap((one) => ["-d", String(Math.round(one.milliseconds)), ...options, one.path]);
     execFileSync("img2webp", ["-loop", "0", "-kmin", "3", "-kmax", "15", ...frames, "-o", `${path}.webp`], { stdio: "pipe" });
     execFileSync("cwebp", ["-quiet", "-q", "85", this.#pictures.at(-1).path, "-o", `${path}-still.webp`]);
-    rmSync(this.#folder, { recursive: true });
   }
 
   #drawPointer(size = 1) {

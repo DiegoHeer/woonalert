@@ -1,12 +1,15 @@
 // Makes every clip of the website and the README. Run it with `make clips`.
 import { spawn } from "node:child_process";
-import { mkdirSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { Film } from "./film.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const out = `${root}docs/public/clips`;
+const work = mkdtempSync(join(tmpdir(), "woonalert-clips-"));
 const PANEL = { port: 4401, url: "http://127.0.0.1:4401" };
 const SITE = "http://website.example/woonalert/"; // no server: the browser gets the built files
 const MOST_BYTES = 2_500_000;
@@ -14,7 +17,7 @@ const SIZE = { width: 1000, height: 640 };
 
 async function today(page) {
   await page.goto(PANEL.url);
-  const film = new Film(page);
+  const film = new Film(page, work);
   await film.hold(1.6);
   await film.click(page.locator("button.window.failed"));
   await film.hold(2);
@@ -29,7 +32,7 @@ async function today(page) {
 
 async function addPerson(page) {
   await page.goto(`${PANEL.url}/people/`);
-  const film = new Film(page);
+  const film = new Film(page, work);
   await film.hold(1.2);
   await film.click(page.getByRole("link", { name: "Add a person" }));
   await film.type(page.getByLabel("Name"), "Sam");
@@ -42,7 +45,7 @@ async function addPerson(page) {
 
 async function whyNot(page) {
   await page.goto(`${PANEL.url}/homes/`);
-  const film = new Film(page);
+  const film = new Film(page, work);
   await film.hold(1.2);
   await film.click(page.getByRole("button", { name: "Hidden" }));
   await film.hold(0.8);
@@ -58,7 +61,7 @@ async function story(page) {
   });
   await page.goto(SITE);
   const player = page.locator('[data-motion="story"][data-ready]');
-  const film = new Film(page, player.locator("[data-frame]"));
+  const film = new Film(page, work, player.locator("[data-frame]"));
   const show = (time) => player.evaluate((root, detail) => root.dispatchEvent(new CustomEvent("motion:show", { detail })), time);
   const seconds = Number(await player.getAttribute("data-seconds"));
   const still = Number(await player.getAttribute("data-still"));
@@ -75,12 +78,20 @@ const clips = { today, "add-person": addPerson, "why-not": whyNot, story };
 
 function startPanel() {
   const args = ["run", "--with", "time-machine==3.6.0", "python", "clips/demo.py", String(PANEL.port)];
-  const child = spawn("uv", args, { cwd: root, detached: true, stdio: ["ignore", "pipe", "ignore"] });
+  const child = spawn("uv", args, {
+    cwd: root,
+    env: { ...process.env, TMPDIR: work },
+    detached: true, // so that stop() also reaches the Python process that uv starts
+    stdio: ["ignore", "pipe", "ignore"],
+  });
   const cookie = new Promise((resolve, reject) => {
     child.stdout.once("data", (data) => resolve(String(data).trim()));
     child.once("exit", () => reject(new Error("The demo panel stopped. Start clips/demo.py by hand to see why.")));
   });
-  return { cookie, stop: () => process.kill(-child.pid) };
+  const stop = () => {
+    if (child.exitCode === null && child.signalCode === null) process.kill(-child.pid, "SIGKILL");
+  };
+  return { cookie, stop };
 }
 
 async function ready(url) {
@@ -104,12 +115,26 @@ async function make(browser, name, cookie) {
 mkdirSync(out, { recursive: true });
 const chosen = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(clips);
 const panel = startPanel();
-const cookie = await panel.cookie;
-const browser = await chromium.launch();
+
+function cleanUp() {
+  panel.stop();
+  rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.once(signal, () => {
+    cleanUp();
+    process.exit(1);
+  });
+}
+
+let browser;
 try {
+  const cookie = await panel.cookie;
+  browser = await chromium.launch();
   await ready(`${PANEL.url}/login/`);
   await Promise.all(chosen.map((name) => make(browser, name, cookie)));
 } finally {
-  await browser.close();
-  panel.stop();
+  await browser?.close();
+  cleanUp();
 }
