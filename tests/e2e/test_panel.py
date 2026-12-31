@@ -18,7 +18,8 @@ def test_admin_signs_in_changes_a_person_and_checks_a_site(app: App):
     start_page = browser.sign_in("admin@example.com")
     assert start_page.url.path == "/" and "Homes sent per day" in start_page.text
     style = re.search(r'href="(/static/unfold/css/[^"]+)"', start_page.text)
-    assert browser.get(style[1]).status_code == 200
+    icon = re.search(r'<link rel="icon"\s+href="([^"]+)"', start_page.text)
+    assert browser.get(style[1]).status_code == browser.get(icon[1]).status_code == 200
 
     preferences = {"municipalities": ["Rotterdam"], "min_bedrooms": "0", "people": "1", "children": "0"}
     page = browser.submit(
