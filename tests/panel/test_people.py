@@ -315,3 +315,10 @@ def test_saving_the_form_keeps_the_places(save, telegram):
     place = add_place(person)
     save(person, max_rent="900")
     assert person.places.get() == place
+
+
+def test_shows_the_limit_of_a_place(panel):
+    person = add_person()
+    add_place(person, limit=10)
+    page = text_of(panel.get(f"/people/{person.pk}/"))
+    assert "Work: Coolsingel 40, 3011AD Rotterdam. Homes further than 10 km are hidden." in page

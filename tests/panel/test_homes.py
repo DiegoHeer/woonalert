@@ -124,6 +124,13 @@ def test_people_with_the_same_reason_share_a_line(panel, add_home):
     assert sentences(page)[2:] == ["Anna and Bo: The rent of €1,200 is above the maximum of €900."]
 
 
+def test_a_home_that_is_too_far_says_how_far(panel, add_home):
+    values = {"kind": "work", "number": None, "distance": 14.4, "limit": 10}
+    add_match(add_person(name="Anna"), add_home(), fits=False, reasons=[{"code": "too_far", "values": values}])
+    found = sentences(text_of(panel.get("/homes/")))
+    assert found[2:] == ["Anna: Work is 14.4 km away. The limit is 10 km."]
+
+
 def test_a_person_is_named_once_for_the_same_reason(panel, add_home):
     same = [{"code": "rent", "values": {"rent": rent, "max": "900.00"}} for rent in ("1200.00", "1200.0")]
     add_match(add_person(name="Anna"), add_home(), fits=False, reasons=same)
