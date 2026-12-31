@@ -6,6 +6,7 @@ import httpx
 import pytest
 
 from sites.base import HomeData
+from tests.bot.conftest import add_home, telegram  # noqa: F401
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

@@ -8,10 +8,10 @@ from django.utils.translation import gettext as _
 from django.utils.translation import override
 from loguru import logger
 from telegram import Bot
-from telegram.error import TelegramError
 from telegram.ext import Application, ContextTypes
 
 from bot.delivery import deliver
+from bot.notify import try_to_send
 from config.env import env
 from config.health import beat
 from homes.checking import delete_old_homes, failures_in_a_row, run_check
@@ -61,7 +61,7 @@ async def repeat_evening_check(context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def remind_directkans(context: ContextTypes.DEFAULT_TYPE) -> None:
     for chat_id, text in await sync_to_async(_reminders)():
-        await _try_to_send(context.bot, chat_id, text)
+        await try_to_send(context.bot, chat_id, text)
 
 
 async def delete_unseen_homes(_context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -84,7 +84,7 @@ async def _check(bot: Bot, code: str) -> None:
 
 async def _tell_admin(bot: Bot, check: SiteCheck) -> None:
     text = await sync_to_async(_admin_text)(check)
-    if text and env.admin_chat_id and await _try_to_send(bot, env.admin_chat_id, text):
+    if text and env.admin_chat_id and await try_to_send(bot, env.admin_chat_id, text):
         check.reported = True
         await check.asave(update_fields=["reported"])
 
@@ -117,12 +117,3 @@ def _reminders() -> list[tuple[int, str]]:
                 text = _("⏰ DirectKans homes appear at 20:00 at Woonnet Rijnmond. You can react until 20:15.")
             reminders.append((person.chat_id, text))
     return reminders
-
-
-async def _try_to_send(bot: Bot, chat_id: int, text: str) -> bool:
-    try:
-        await bot.send_message(chat_id, text)
-        return True
-    except TelegramError as error:
-        logger.warning("Could not send a message: {}", error)
-        return False

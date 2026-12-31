@@ -6,6 +6,7 @@ from itertools import count
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+import httpx
 import pytest
 
 COMPOSE = ["docker", "compose", "-f", str(Path(__file__).parent / "compose.yaml")]
@@ -78,6 +79,30 @@ class Chat:
     def _message(self, text: str) -> dict:
         chat = {"id": self.chat_id, "type": "private"}
         return {"message_id": 1, "date": 1_800_000_000, "chat": chat, "from": self._user(), "text": text}
+
+
+class Browser(httpx.Client):
+    """A web browser that can also open the login server inside the Docker network."""
+
+    def __init__(self) -> None:
+        super().__init__(base_url="http://localhost:18000", follow_redirects=True, transport=_DockerNetwork())
+
+    def sign_in(self, email: str) -> httpx.Response:
+        login_page = self.get("/")
+        claims = json.dumps({"email": email, "email_verified": True})
+        return self.post(login_page.url, data={"username": email, "claims": claims})
+
+    def submit(self, page: str, **changes: str | list[str]) -> httpx.Response:
+        """Fill in the form of a person and save it."""
+        token = {"csrfmiddlewaretoken": self.cookies["csrftoken"]}
+        return self.post(page, data=changes | token)
+
+
+class _DockerNetwork(httpx.HTTPTransport):
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        if request.url.host == "login":
+            request.url = request.url.copy_with(host="127.0.0.1", port=18002)
+        return super().handle_request(request)
 
 
 def _run(*command: str) -> str:

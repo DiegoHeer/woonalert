@@ -3,7 +3,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from django.utils.functional import Promise
-from django.utils.translation import activate, gettext_lazy
+from django.utils.translation import activate, gettext_lazy, override
 from django.utils.translation import gettext as _
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
@@ -142,6 +142,19 @@ def settings_screen(person: Person) -> Screen:
     ]
     text = _("These are your settings. Tap one to change it.")
     return Screen(_lines(text, _admin_note()), InlineKeyboardMarkup(_rows(buttons, 1)))
+
+
+def changes_text(person: Person, fields: Iterable[str]) -> str:
+    """Tell a person, in their own language, what the admin changed."""
+    with override(person.language):
+        lines = [_("The admin of this bot changed your settings.")]
+        for field in fields:
+            if field == "active":
+                lines.append(_("Messages: on") if person.active else _("Messages: paused"))
+            else:
+                towns = ", ".join(person.municipalities) if field == "municipalities" else ""
+                lines.append(f"{QUESTIONS[field].label}: {towns or _current(person, field)}")
+        return "\n".join(lines)
 
 
 def _next(person: Person, field: str) -> Screen:

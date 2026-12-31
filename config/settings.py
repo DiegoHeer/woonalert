@@ -111,6 +111,7 @@ UNFOLD = {
     "SITE_SYMBOL": "home",
     "SHOW_HISTORY": False,
     "SHOW_VIEW_ON_SITE": False,
+    "DASHBOARD_CALLBACK": "homes.dashboard.dashboard",
 }
 
 STATIC_URL = "static/"
