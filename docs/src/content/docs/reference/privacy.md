@@ -16,7 +16,8 @@ Van elke persoon:
 - de woningen die met deze instellingen zijn vergeleken, en de antwoorden "Ik heb gereageerd" en "Niets voor mij"
 
 Van elke beheerder: de gegevens die de loginserver stuurt, zoals het e-mailadres, de naam, de gebruikersnaam, het adres van de
-foto en de groepen.
+foto en de groepen. Zonder loginserver: de naam en een hash van het wachtwoord. Een hash is een onleesbare vorm die niemand kan
+terugrekenen naar het wachtwoord.
 
 Van elke woning: wat de woningsite openbaar toont.
 

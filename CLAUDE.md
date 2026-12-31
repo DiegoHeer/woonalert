@@ -37,6 +37,9 @@ clips/    films the panel and the story for the website and the README
 7. In the panel, yellow means one thing: a home was sent.
 8. Tests never touch the real housing sites or Telegram. `tests/e2e/` has stand-ins for both, and for the login.
 
+9. One OIDC setting is enough to turn the password login off (`Env.uses_login_server`). So a half-filled login server never
+   opens the password setup.
+
 ## Conventions
 
 - Conventional Commits, atomic. PRs merge with merge commits only, at about 600 changed lines or fewer.

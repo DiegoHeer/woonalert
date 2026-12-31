@@ -16,7 +16,8 @@ For each person:
 - the homes that were compared with these settings, and the answers "I applied" and "Not for me"
 
 For each admin: the details that the login server sends, such as the e-mail address, name, user name, picture address and
-groups.
+groups. Without a login server: the name and a hash of the password. A hash is a scrambled form that nobody can turn back into
+the password.
 
 For each home: what the housing site shows in public.
 

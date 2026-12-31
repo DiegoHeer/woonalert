@@ -4,8 +4,12 @@ sidebar:
   order: 4
 ---
 
-The admin panel needs an address with HTTPS. A reverse proxy gives you that: a program that takes the HTTPS requests and
-passes them on to woonalert. The bot itself needs no open port. It asks Telegram for new messages.
+You only need this to open the admin panel from other devices, such as your phone. The panel then needs an address with HTTPS,
+else others on the network can read your password. A reverse proxy gives you that: a program that takes the HTTPS requests
+and passes them on to woonalert. The bot itself needs no open port. It asks Telegram for new messages.
+
+Do you log in with a password? Then the panel asks for a setup code the first time. It is in the logs:
+`docker compose logs woonalert`.
 
 ## No proxy yet
 
