@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/DiegoHeer/woonalert/compare/v0.3.0...v0.4.0) (2026-12-31)
+
+
+### Features
+
+* hide homes that are too far from an important place ([8ca6512](https://github.com/DiegoHeer/woonalert/commit/8ca651283d1bfd08bbfd8e15c82348dacc5d4882))
+
+
+### Documentation
+
+* address PR review comments ([67fc912](https://github.com/DiegoHeer/woonalert/commit/67fc9127da7252bef9d8969d0bc9c56be887eaf2))
+* start with a password, without a login server ([9bd3e66](https://github.com/DiegoHeer/woonalert/commit/9bd3e666314696288522f24478db921a905bd06a))
+
 ## [0.3.0](https://github.com/DiegoHeer/woonalert/compare/v0.2.2...v0.3.0) (2026-12-31)
 
 
