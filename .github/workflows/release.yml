@@ -1,0 +1,23 @@
+name: Release
+on:
+  push: {tags: ["v*"]}
+permissions: {contents: read, packages: write}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update && sudo apt-get install -y gettext
+      - run: uv sync --locked
+      - run: make lint
+      - run: make test
+      - run: make verify
+      - name: Publish the image that passed the checks
+        env:
+          IMAGE: ghcr.io/diegoheer/woonalert
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag woonalert:e2e "$IMAGE:${GITHUB_REF_NAME#v}"
+          docker push "$IMAGE:${GITHUB_REF_NAME#v}"
