@@ -64,5 +64,5 @@ hebt dus de back-up van vóór de nieuwe versie nodig.
 
 ## Een oudere installatie met een map `data`
 
-Staat er `./data:/data` in je bestand? Laat dat zo. Je back-up is dan een kopie van die map, gemaakt terwijl woonalert
+Staat er `./data:/data` in je bestand? Laat dat zo, anders begint woonalert met een lege database. Je back-up is dan een kopie van die map, gemaakt terwijl woonalert
 stilstaat. De map moet van gebruiker 1000 zijn.
