@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/DiegoHeer/woonalert/compare/v0.4.0...v0.5.0) (2026-12-31)
+
+
+### Features
+
+* connect the Telegram bot in the panel ([3e7d978](https://github.com/DiegoHeer/woonalert/commit/3e7d9782750b166f9e9da69f1ce3209134c529b2))
+* connect the Telegram bot in the panel ([b06cc8d](https://github.com/DiegoHeer/woonalert/commit/b06cc8df5cb1e4722ca334a2bbe4ef16cd51bef4))
+* make a secret key when the settings have none ([3e52c99](https://github.com/DiegoHeer/woonalert/commit/3e52c9917ce4ba93b27d59ed9f91c8db234215bc))
+
+
+### Bug Fixes
+
+* address PR review comments ([f86ab29](https://github.com/DiegoHeer/woonalert/commit/f86ab2972bb584c160605a12c12ed91d92af106d))
+
 ## [0.4.0](https://github.com/DiegoHeer/woonalert/compare/v0.3.0...v0.4.0) (2026-12-31)
 
 
