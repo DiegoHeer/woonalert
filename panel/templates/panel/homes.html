@@ -7,11 +7,11 @@
     <div class="field"><label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label><div class="search">{{ form.q }}<button class="btn second">Search</button></div></div>
     {% include "panel/_field.html" with field=form.person %}
     {% include "panel/_field.html" with field=form.site %}
-    <nav class="seg" aria-label="Result">
-      {% for value, name in form.fields.result.choices %}<a href="{% if value == 'sent' %}{% querystring result=value page=None %}{% else %}{% querystring result=value|default:None day=None page=None %}{% endif %}"{% if value == chosen.result|default:"" %} aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
-    </nav>
     {% if chosen.result %}<input type="hidden" name="result" value="{{ chosen.result }}">{% endif %}
     {% if chosen.day %}<input type="hidden" name="day" value="{{ chosen.day|date:'Y-m-d' }}">{% endif %}
+    <div class="seg" role="group" aria-label="Result">
+      {% for value, name in form.fields.result.choices %}<button name="result" value="{{ value }}" aria-pressed="{% if value == chosen.result|default:'' %}true{% else %}false{% endif %}">{{ name }}</button>{% endfor %}
+    </div>
   </form>
   {% if chosen.day %}<a class="chip day" href="{% querystring day=None page=None %}">Sent on {{ chosen.day|date:"D j M" }} <span aria-hidden="true">×</span><span class="hidden">Show all days</span></a>{% endif %}
   {% for home in homes %}{% include "panel/_home.html" %}{% empty %}<p class="soft">{% if filtered %}No homes with these filters.{% else %}No homes yet. The next check looks for them.{% endif %}</p>{% endfor %}

@@ -1,3 +1,4 @@
+import re
 from datetime import date
 
 from django.core.paginator import Paginator
@@ -22,7 +23,7 @@ def homes(request: HttpRequest) -> HttpResponse:
         "form": form,
         "chosen": chosen,
         "filtered": any(chosen.values()),
-        "online": found.filter(online=True).count(),
+        "online": found.not_gone().count(),
         "homes": Paginator(_with_matches(found, matches), ON_A_PAGE).get_page(request.GET.get("page")),
     }
     return render(request, "panel/homes.html", shown)
@@ -34,8 +35,8 @@ def _found(
     homes = Home.objects.order_by("-first_seen", "-pk")
     if site:
         homes = homes.filter(site=site)
-    for word in q.split():
-        homes = homes.filter(Q(address__icontains=word) | Q(place__icontains=word) | Q(municipality__icontains=word))
+    for word in map(re.escape, q.split()):  # SQLite finds "één" in "Één" only with a regular expression
+        homes = homes.filter(Q(address__iregex=word) | Q(place__iregex=word) | Q(municipality__iregex=word))
     judged = matches.filter(home=OuterRef("pk"))
     if result == "sent":
         return homes.filter(Exists(judged.filter(sent_at__date=day) if day else judged.exclude(sent_at=None)))

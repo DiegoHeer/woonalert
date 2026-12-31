@@ -73,7 +73,7 @@ class Day:
 
 def site_days(day: Day) -> list[SiteDay]:
     return [
-        SiteDay(reader, Home.objects.filter(site=code, online=True).count(), windows(code, day.date, day.now))
+        SiteDay(reader, Home.objects.filter(site=code).not_gone().count(), windows(code, day.date, day.now))
         for code, reader in READERS.items()
     ]
 

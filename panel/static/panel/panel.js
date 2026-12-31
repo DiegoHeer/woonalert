@@ -9,7 +9,10 @@ for (const button of document.querySelectorAll("[data-copy]")) {
 }
 
 for (const select of document.querySelectorAll(".filter select")) {
-  select.addEventListener("change", () => select.form.requestSubmit());
+  let byKeyboard = false; // each arrow key can be a change: the Search button is there for the keyboard
+  select.addEventListener("keydown", () => { byKeyboard = true; });
+  select.addEventListener("pointerdown", () => { byKeyboard = false; });
+  select.addEventListener("change", () => { if (!byKeyboard) select.form.requestSubmit(); });
 }
 
 for (const form of document.querySelectorAll("[data-warn]")) {

@@ -58,9 +58,11 @@ def test_filters(panel, two_people, add_home):
 
 
 @pytest.mark.parametrize(
-    ("text", "homes"), [("other", ["Other"]), ("den haag", ["Other"]), (" sent  rotterdam ", ["Sent"]), ("x", [])]
+    ("text", "homes"),
+    [("other", ["Other"]), ("den haag", ["Other"]), (" sent  rotterdam ", ["Sent"]), ("x", []), ("éÉN", ["Één"])],
 )
-def test_search_in_street_and_town(panel, two_people, text, homes):
+def test_search_in_street_and_town(panel, two_people, add_home, text, homes):
+    add_home(address="Één", place="Delft", municipality="Delft")
     assert shown(panel, q=text) == homes
 
 
@@ -122,6 +124,13 @@ def test_people_with_the_same_reason_share_a_line(panel, add_home):
     assert sentences(page)[2:] == ["Anna and Bo: The rent of €1,200 is above the maximum of €900."]
 
 
+def test_a_person_is_named_once_for_the_same_reason(panel, add_home):
+    same = [{"code": "rent", "values": {"rent": rent, "max": "900.00"}} for rent in ("1200.00", "1200.0")]
+    add_match(add_person(name="Anna"), add_home(), fits=False, reasons=same)
+    found = sentences(text_of(panel.get("/homes/")))
+    assert found[2:] == ["Anna: The rent of €1,200 is above the maximum of €900."]
+
+
 def test_one_person_is_called_by_name(panel, two_people):
     page = text_of(panel.get("/homes/", {"person": two_people[0].pk, "q": "Hidden"}))
     assert sentences(page)[0] == "Does not fit Anna." and "Bo:" not in page
@@ -151,6 +160,7 @@ def test_home_that_is_gone(panel, add_home, gone):
     add_match(add_person(name="Anna"), add_home(**gone))
     page = text_of(panel.get("/homes/"))
     assert "Fits Anna, but the home is gone." in page and "No longer online" in page
+    assert "1 home, 0 online" in page and "0 homes online" in text_of(panel.get("/"))
 
 
 def test_names_are_safe(panel, add_home):
@@ -176,6 +186,13 @@ def test_number_of_queries_does_not_grow(panel, add_home, django_assert_max_num_
             add_match(person, home, fits=False, reasons=TOO_EXPENSIVE)
     with django_assert_max_num_queries(7):
         panel.get("/homes/")
+
+
+def test_result_buttons_send_the_form_and_win_from_the_old_result(panel, two_people):
+    page = text_of(panel.get("/homes/", {"result": "sent"}))
+    old, button = '<input type="hidden" name="result" value="sent">', '<button name="result" value="hidden"'
+    assert page.index("<form class") < page.index(old) < page.index(button) < page.index("</form>", page.index(button))
+    assert shown(panel, result=["sent", "hidden"]) == ["Hidden"]
 
 
 def test_short_names_of_the_sites_in_the_filter(panel):

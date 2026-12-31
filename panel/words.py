@@ -112,8 +112,8 @@ def _per_note(notes_of: Iterable[tuple[str, list[dict[str, Any]]]]) -> list[tupl
     """Each remark once, with the names of all people that it is about."""
     names = defaultdict(list)
     for name, notes in notes_of:
-        for note in notes:
-            names[describe(Note(**note))].append(name)
+        for text in dict.fromkeys(describe(Note(**note)) for note in notes):
+            names[text].append(name)
     return [(_together(people), text) for text, people in names.items()]
 
 

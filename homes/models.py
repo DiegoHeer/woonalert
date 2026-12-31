@@ -8,6 +8,11 @@ from people.models import Person
 from sites.base import Allocation, HomeData
 
 
+class HomeQuerySet(models.QuerySet):
+    def not_gone(self) -> HomeQuerySet:
+        return self.filter(online=True).exclude(closes_at__lte=timezone.now())
+
+
 class Home(models.Model):
     site = models.CharField(max_length=30)
     external_id = models.CharField(max_length=200)
@@ -31,6 +36,8 @@ class Home(models.Model):
     first_seen = models.DateTimeField(default=timezone.now)
     last_seen = models.DateTimeField(default=timezone.now, db_index=True)
     online = models.BooleanField(default=True, db_index=True)
+
+    objects = HomeQuerySet.as_manager()
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["site", "external_id"], name="one_home_per_site_id")]
