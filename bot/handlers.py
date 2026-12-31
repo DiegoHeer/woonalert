@@ -1,4 +1,5 @@
 from collections.abc import Callable, Coroutine
+from contextlib import suppress
 from typing import Any
 
 from asgiref.sync import sync_to_async
@@ -98,7 +99,7 @@ def _resume(person: Person) -> Screen:
 def _answer_home(person: Person, match_id: str, choice: str) -> Screen:
     match = person.matches.filter(pk=match_id).select_related("home").first()
     if not match or choice not in Match.Answer.values:
-        return settings_screen(person)
+        return Screen(alert=_("This home is gone."))
     match.answer = choice
     match.save(update_fields=["answer"])
     return Screen(keyboard=home_buttons(match))
@@ -152,8 +153,11 @@ def _on_message(action: Callable[[Person, str], list[Screen]]) -> Handler:
 
 async def _on_tap(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
-    await query.answer()
     screen = await _tapped(update.effective_chat.id, query.data)
+    with suppress(BadRequest):  # Telegram refuses a late answer, but the tap still counts
+        await query.answer(screen.alert, show_alert=bool(screen.alert))
+    if screen.alert:
+        return
     try:
         if screen.text:
             await query.edit_message_text(screen.text, reply_markup=screen.keyboard, parse_mode=ParseMode.HTML)
@@ -182,7 +186,7 @@ def _join(chat_id: int, text: str) -> Person | None:
     command, _space, token = text.partition(" ")
     if command != "/start" or not token:
         return None
-    Person.objects.filter(invite_token=token, chat_id=None).update(chat_id=chat_id, invite_token=None)
+    Person.objects.filter(invite_token=token).update(chat_id=chat_id, invite_token=None)
     return _find(chat_id)
 
 

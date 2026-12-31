@@ -12,7 +12,7 @@ from homes.checking import rejudge
 from people.models import Person
 from sites.registry import READERS
 
-NUMBER = re.compile(r"€?\s*(\d{1,3}(?:[., ]\d{3})+|\d+)(?:[.,](?:\d\d|-))?")
+NUMBER = re.compile(r"€?\s*(\d{1,3}(?:[., ]\d{3})+|\d+)(?:[.,](\d\d|-))?")
 SKIP = ""
 
 Choices = list[tuple[str, str]]
@@ -22,6 +22,7 @@ Choices = list[tuple[str, str]]
 class Screen:
     text: str | None = None
     keyboard: InlineKeyboardMarkup | None = None
+    alert: str | None = None
 
 
 @dataclass(frozen=True)
@@ -153,7 +154,7 @@ def _next(person: Person, field: str) -> Screen:
     following = order[order.index(field) + 1 :] if field in order else order
     if following:
         return ask(person, following[0])
-    _save(person, setup_done=True, asking="")
+    _save(person, setup_done=True, active=True, asking="")
     rejudge(person)
     done = _("Done! 🎉 I send you a message when a home fits you. Homes that are online now come first.")
     return Screen(_lines(done, _("Change your settings with /settings."), _admin_note()))
@@ -163,7 +164,8 @@ def _toggle(person: Person, towns: set[str]) -> Screen:
     chosen = set(person.municipalities)
     chosen = chosen - towns if towns <= chosen else chosen | towns
     _save(person, municipalities=sorted(chosen))
-    return ask(person, "municipalities")
+    rejudge(person)
+    return ask(person, "municipalities", "" if chosen else _("Choose at least one town."))
 
 
 def _towns_screen(person: Person, problem: str) -> Screen:
@@ -185,7 +187,8 @@ def _read(question: Question, person: Person, raw: str) -> str | int | None:
     if raw in dict(question.choices(person)):
         return int(raw) if raw.isdigit() else raw
     if found := NUMBER.fullmatch(raw.strip()):
-        number = int(re.sub(r"\D", "", found[1]))
+        has_cents = found[2] not in (None, "-", "00")
+        number = int(re.sub(r"\D", "", found[1])) + has_cents
         return number if number in question.typed else None
     return None
 

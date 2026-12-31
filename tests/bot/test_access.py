@@ -1,5 +1,7 @@
 import pytest
+from django.core.exceptions import ImproperlyConfigured
 
+from config.env import env
 from homes.models import Match
 from people.models import Person
 from tests.bot.conftest import CHAT, Phone, add_person
@@ -81,3 +83,16 @@ def test_help_lists_the_commands(phone, person):
 
 def test_unknown_text_gets_help(phone, person):
     assert "/settings" in phone.say("hello")
+
+
+def test_new_invite_moves_a_person_to_another_chat(person, telegram):
+    token = person.invite().split("=")[1]
+    assert "settings" in Phone(telegram, chat_id=2002).say(f"/start {token}")
+    person.refresh_from_db()
+    assert person.chat_id == 2002
+
+
+def test_invite_needs_the_name_of_the_bot(invited, telegram, monkeypatch):
+    monkeypatch.setattr(env, "telegram_bot_name", "")
+    with pytest.raises(ImproperlyConfigured, match="TELEGRAM_BOT_NAME"):
+        invited.invite()

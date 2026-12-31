@@ -29,6 +29,7 @@ NOTES = [
     Note("income_not_set"),
     Note("age_not_set"),
     Note("age_unsure", LIMITS),
+    Note("age_unsure", {"min": 55, "max": None}),
     Note("special_case"),
     Note("lower_chance", {"what": "people", **LIMITS}),
     Note("priority_for", {"text": "Starters"}),

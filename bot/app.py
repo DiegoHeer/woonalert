@@ -2,6 +2,8 @@ from asgiref.sync import sync_to_async
 from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext as _
 from django.utils.translation import override
+from loguru import logger
+from telegram.error import TelegramError
 from telegram.ext import Application, ApplicationBuilder
 
 from bot.handlers import add_handlers
@@ -19,8 +21,11 @@ def build_app() -> Application:
 
 
 async def _connected(app: Application) -> None:
-    for language in (None, "nl"):
-        await app.bot.set_my_commands(await sync_to_async(_commands)(language or "en"), language_code=language)
+    try:
+        for language in (None, "nl"):
+            await app.bot.set_my_commands(await sync_to_async(_commands)(language or "en"), language_code=language)
+    except TelegramError as error:
+        logger.warning("The command menu is not set: {}", error)
     beat()  # the first heartbeat job can be a minute away
 
 

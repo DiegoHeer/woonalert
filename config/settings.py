@@ -1,4 +1,3 @@
-import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -6,6 +5,7 @@ from django.core.exceptions import ImproperlyConfigured
 from loguru import logger
 
 from config.env import env
+from config.logs import write_log
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_PATH = BASE_DIR / env.database_path
@@ -52,7 +52,8 @@ USE_TZ = True
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "formatters": {"token_free": {"()": "config.logs.TokenFreeFormatter"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "token_free"}},
     "root": {"handlers": ["console"], "level": env.log_level},
     # Telegram request URLs contain the bot token, and httpx logs every URL at INFO.
     # The scheduler logs every run of every job.
@@ -61,4 +62,4 @@ LOGGING = {
 
 logger.remove()
 # diagnose would print variable values, such as an income, in a traceback
-logger.add(sys.stderr, level=env.log_level, diagnose=False)
+logger.add(write_log, level=env.log_level, diagnose=False)

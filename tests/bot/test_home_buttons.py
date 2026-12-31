@@ -31,3 +31,19 @@ def test_today_shows_homes_sent_today_again(phone, person, add_home):
     text = phone.say("/today")
     assert "Voorbeeldstraat 1" in text and "Voorbeeldstraat 2" not in text
     assert phone.telegram.sent()[-1]["link_preview_options"] == {"is_disabled": True}
+
+
+def test_answer_for_a_deleted_home_keeps_the_message(phone, person):
+    phone.tap("answer:999:applied")
+    assert not phone.telegram.sent()
+    name, parameters = phone.telegram.calls[-1]
+    assert name == "answerCallbackQuery"
+    assert "gone" in parameters["text"]
+
+
+def test_late_tap_still_counts(phone, person, add_home, telegram):
+    match = add_match(person, add_home())
+    telegram.refused["answerCallbackQuery"] = (400, {"description": "Bad Request: query is too old"})
+    phone.tap(f"answer:{match.pk}:applied")
+    match.refresh_from_db()
+    assert match.answer == "applied"

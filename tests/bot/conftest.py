@@ -19,16 +19,17 @@ CHAT = 1001
 
 
 class FakeTelegram:
-    """Records what the bot sends. `failures` maps a chat id to (status, answer)."""
+    """Records what the bot sends. `failures` maps a chat id, and `refused` a method, to (status, answer)."""
 
     def __init__(self) -> None:
         self.calls: list[tuple[str, dict[str, Any]]] = []
         self.failures: dict[int, tuple[int, dict]] = {}
+        self.refused: dict[str, tuple[int, dict]] = {}
 
     async def do_request(self, _request, url, method, request_data=None, **_timeouts) -> tuple[int, bytes]:
         name = url.rsplit("/", 1)[-1]
         parameters = request_data.parameters if request_data else {}
-        failure = self.failures.get(parameters.get("chat_id"))
+        failure = self.refused.get(name) or self.failures.get(parameters.get("chat_id"))
         if failure:
             return failure[0], json.dumps({"ok": False} | failure[1]).encode()
         self.calls.append((name, parameters))
@@ -66,7 +67,8 @@ class Phone:
 
     @property
     def text(self) -> str:
-        return self.telegram.sent(self.chat_id)[-1].get("text", "")
+        sent = self.telegram.sent(self.chat_id)
+        return sent[-1].get("text", "") if sent else ""
 
     @property
     def buttons(self) -> dict[str, str]:

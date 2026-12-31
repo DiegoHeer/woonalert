@@ -1,5 +1,6 @@
 import secrets
 
+from django.core.exceptions import ImproperlyConfigured
 from django.db import models
 
 from config.env import env
@@ -42,7 +43,9 @@ class Person(models.Model):
         return self.name
 
     def invite(self) -> str:
-        """Make a new invite link. It works once, and older links stop working."""
+        """Make a new invite link. It works once, stops older links, and can move a person to another chat."""
+        if not env.telegram_bot_name:
+            raise ImproperlyConfigured("Set TELEGRAM_BOT_NAME")
         self.invite_token = secrets.token_urlsafe(16)
         self.save(update_fields=["invite_token"])
         return f"https://t.me/{env.telegram_bot_name}?start={self.invite_token}"

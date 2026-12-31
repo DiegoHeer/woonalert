@@ -68,7 +68,7 @@ def describe(note: Note) -> str:
         return _(UNSURE_PRIORITIES[note.values["what"]])
     if note.code in GROUPED:
         return _(TEXTS[note.code]) % {"who": _who(note)}
-    values = {name: euros(value) if name in ("rent", "max") else value for name, value in note.values.items()}
+    values = {name: euros(value) if note.code == "rent" else value for name, value in note.values.items()}
     return _(TEXTS[note.code]) % values
 
 

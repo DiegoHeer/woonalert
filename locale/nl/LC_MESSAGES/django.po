@@ -50,6 +50,9 @@ msgstr "Wil je al je gegevens wissen? Je hebt een nieuwe uitnodiging nodig om te
 msgid "Your data is erased. Goodbye!"
 msgstr "Je gegevens zijn gewist. Tot ziens!"
 
+msgid "This home is gone."
+msgstr "Deze woning is weg."
+
 msgid "waiting time"
 msgstr "inschrijfduur"
 

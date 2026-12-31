@@ -126,3 +126,30 @@ def test_settings_show_the_current_values(phone):
     assert phone.buttons["ask:people"].endswith("2")
     assert phone.buttons["ask:municipalities"].endswith("1")
     assert phone.chat_id == CHAT
+
+
+def test_changed_towns_count_without_done(phone, person, add_home):
+    add_home(municipality="Schiedam")
+    phone.tap("town:Schiedam")
+    assert Match.objects.get().fits
+
+
+def test_removing_the_last_town_warns_at_once(phone, person):
+    assert "at least one" in phone.tap("town:Rotterdam")
+
+
+def test_pause_during_setup_ends_when_the_setup_is_done(phone, newcomer):
+    phone.tap("town:Rotterdam")
+    phone.say("/pause")
+    phone.tap("ask:income")
+    phone.tap("set:income:")
+    phone.tap("set:birth_year:")
+    assert newcomer in Person.objects.ready()
+
+
+@pytest.mark.parametrize(("text", "rent"), [("959,71", 960), ("959.71", 960), ("€ 1.263,32", 1264), ("960,00", 960)])
+def test_cents_of_the_highest_rent_are_rounded_up(phone, person, text, rent):
+    phone.tap("ask:max_rent")
+    phone.say(text)
+    person.refresh_from_db()
+    assert person.max_rent == rent
