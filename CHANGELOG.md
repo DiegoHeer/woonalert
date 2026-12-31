@@ -1,5 +1,51 @@
 # Changelog
 
+## [0.2.1](https://github.com/DiegoHeer/woonalert/compare/v0.2.0...v0.2.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* stop the demo panel and remove its folder after each recording ([99ae672](https://github.com/DiegoHeer/woonalert/commit/99ae67260bea2c5ecfc7d005e3f66d30e38bb8a4))
+
+
+### Documentation
+
+* add a player for drawn animations ([2c7529d](https://github.com/DiegoHeer/woonalert/commit/2c7529d26b90d0bb59b2d26f42a6ddeae7928ffb))
+* add a player for drawn animations ([ec30da0](https://github.com/DiegoHeer/woonalert/commit/ec30da08e27434a2646d6151ab4c53aeab799e61))
+* add clips of the admin panel ([477686f](https://github.com/DiegoHeer/woonalert/commit/477686f3cd5c16692c384ee30aad5a059c755d8e))
+* add clips of the panel and the story ([8516093](https://github.com/DiegoHeer/woonalert/commit/8516093d1c75a899f72add772be1b51654c39eac))
+* add small animations to the guides ([c927213](https://github.com/DiegoHeer/woonalert/commit/c92721307bb046dab6e25cf11ec05d08bf79890e))
+* add the front page ([10a307c](https://github.com/DiegoHeer/woonalert/commit/10a307c742071c26c5965f8babe3d9526cb75a85))
+* add the front page ([721f9df](https://github.com/DiegoHeer/woonalert/commit/721f9df869a8ea35eaa0f5beb843e79242c49c88))
+* add the guides in Dutch ([abc2cfe](https://github.com/DiegoHeer/woonalert/commit/abc2cfe4b9c46d9c6d1996f679fbe8db508ca667))
+* add the guides in Dutch, and make Dutch the main language ([e20b6df](https://github.com/DiegoHeer/woonalert/commit/e20b6dfba8751599cb7307522af3552184bffc2f))
+* add the website with all guides ([b33e4a1](https://github.com/DiegoHeer/woonalert/commit/b33e4a1056913b23af8c374feed7399ae3a1666e))
+* check the start files in every guide ([53dc8ee](https://github.com/DiegoHeer/woonalert/commit/53dc8eed01e91c589afd243a7169cbe5f1b682a2))
+* compare the check times in both directions ([1824b22](https://github.com/DiegoHeer/woonalert/commit/1824b2281f1e4cb8a342688ae1ddf3c01155b67d))
+* compare the rents in the drawings with the bot ([74edc2e](https://github.com/DiegoHeer/woonalert/commit/74edc2eae92ecb2dabd87e5d0908146ef9e199d6))
+* compare the times in the drawings with the bot ([286164a](https://github.com/DiegoHeer/woonalert/commit/286164af1ff10e0de363a0c3924cdb8c0cbb6a8f))
+* compare the words in the drawings with the bot ([6430e69](https://github.com/DiegoHeer/woonalert/commit/6430e693664ff765dd7f542d01db69084beb2c9d))
+* correct the Dutch front page and compare whole texts with the bot ([5c996b5](https://github.com/DiegoHeer/woonalert/commit/5c996b5bc7dbaa07e942c8d27c7ad5babd423ba2))
+* correct the Dutch guides after review ([39999c9](https://github.com/DiegoHeer/woonalert/commit/39999c9aaee8a226a98f5751e125e5521f1eec17))
+* correct the guides after review ([b4fdcbf](https://github.com/DiegoHeer/woonalert/commit/b4fdcbf62fad2f574d8f6a0dfd1ef2cdb08f78ee))
+* draw how a home gets to your phone ([c03b011](https://github.com/DiegoHeer/woonalert/commit/c03b0117acbd66318e7dee1a16400aac7ca55459))
+* draw how a home gets to your phone ([c18c820](https://github.com/DiegoHeer/woonalert/commit/c18c820a508f5e6f73eda9ea2ff90584bad604a9))
+* draw the first picture at once, and make the focus easy to see ([8b579c3](https://github.com/DiegoHeer/woonalert/commit/8b579c3b0666192fc718d15624ab665111459707))
+* draw the setup, the rules and the day ([708433b](https://github.com/DiegoHeer/woonalert/commit/708433b09f7581832d293f70471846b9c54d4c5f))
+* fill the corners of the story clip, and say why the data folder stays ([0263866](https://github.com/DiegoHeer/woonalert/commit/0263866b0f5349fe0263024f7b2fe5ada7bdc502))
+* film the story on a dark page ([a1a150d](https://github.com/DiegoHeer/woonalert/commit/a1a150d6df94198f35b72a4125bb0059cbe1b553))
+* ignore a held space bar on the clip button ([0142827](https://github.com/DiegoHeer/woonalert/commit/0142827b1c5db005ad5ec70291052cc5ffe1d2c2))
+* link the README to the English guides ([bb949c7](https://github.com/DiegoHeer/woonalert/commit/bb949c738937350fdcdbf3a22339cd7fba4979c2))
+* publish the website, and rewrite the README ([a081c5f](https://github.com/DiegoHeer/woonalert/commit/a081c5fad958f4f0f1391f48824f95524bc7fe02))
+* rewrite the README around the story ([c8cc716](https://github.com/DiegoHeer/woonalert/commit/c8cc7165c5466641c373678981d6555cc86f6f27))
+* say who can see the data on the front page ([69d9517](https://github.com/DiegoHeer/woonalert/commit/69d95178ac7c3e959bccf62a70c89ae1cf630adf))
+* set the height of the story once ([ae9a075](https://github.com/DiegoHeer/woonalert/commit/ae9a075222b9545c302fff48917fd70bcda4647c))
+* show the clips in the guides ([6b081b3](https://github.com/DiegoHeer/woonalert/commit/6b081b3ce46f758326e0b88aa734b8f93720f17f))
+* show the drawings in the guides ([9eb6888](https://github.com/DiegoHeer/woonalert/commit/9eb688851295419b3bf8bb617014d374f0891133))
+* show the front page and the drawings in Dutch and English ([eb43c8d](https://github.com/DiegoHeer/woonalert/commit/eb43c8d8dd15979d355e4a4a2575f52b4fed40ee))
+* show the front page and the drawings in Dutch and English ([402a416](https://github.com/DiegoHeer/woonalert/commit/402a41635945db0d16da508049036acf2618b115))
+* warn that Docker ports go around ufw ([dcc8f5c](https://github.com/DiegoHeer/woonalert/commit/dcc8f5c4bc8c25b8f88474cc2ef9b2d2cb067da8))
+
 ## [0.2.0](https://github.com/DiegoHeer/woonalert/compare/v0.1.1...v0.2.0) (2026-12-31)
 
 
