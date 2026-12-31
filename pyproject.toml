@@ -2,6 +2,8 @@
 name = "woonalert"
 version = "0.1.1"
 description = "Telegram alerts for rental homes that fit you"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.14"
 dependencies = [
     "django>=6.1.4",
