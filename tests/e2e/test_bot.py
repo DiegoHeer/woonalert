@@ -19,7 +19,8 @@ def test_invite_setup_and_one_alert_per_home(app: App):
     chat.tap("set:min_bedrooms:0")
     chat.tap("set:people:1")
     chat.say("45.000")
-    assert "Klaar" in chat.say("1990")
+    assert "plekken" in chat.say("1990")
+    assert "Klaar" in chat.tap("places_done")
 
     app.manage("check_sites")
     assert wait_until(lambda: alerts(chat, "Mathenesserdijk 9") == 1, seconds=15)

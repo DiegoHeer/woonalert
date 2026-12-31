@@ -7,13 +7,15 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import override
 from loguru import logger
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, LinkPreviewOptions, Update
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, LinkPreviewOptions, Message, Update
 from telegram.constants import ParseMode
 from telegram.error import BadRequest
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes, MessageHandler, filters
 
+from bot import places
 from bot.render import home_buttons, list_messages
-from bot.setup import Screen, answer, ask, finish_towns, settings_screen, toggle_site, toggle_town
+from bot.screen import Screen
+from bot.setup import answer, ask, finish_places, finish_towns, settings_screen, toggle_site, toggle_town
 from homes.checking import save_and_judge
 from homes.models import Match
 from people.models import Person
@@ -28,21 +30,23 @@ def add_handlers(app: Application) -> None:
     for command, action in COMMANDS.items():
         app.add_handler(CommandHandler(command, _on_message(action), filters=private))
     app.add_handler(MessageHandler(private & filters.TEXT, _on_message(_typed)))
+    location = private & filters.LOCATION & filters.UpdateType.MESSAGE  # a live location sends an edit at each move
+    app.add_handler(MessageHandler(location, _on_message(_located)))
     app.add_handler(CallbackQueryHandler(_on_tap))
     app.add_error_handler(_log_error)
 
 
-def _start(person: Person, _text: str) -> list[Screen]:
+def _start(person: Person, _message: Message) -> list[Screen]:
     if not person.active:
         return [_resume(person)]
     return [settings_screen(person)]
 
 
-def _settings(person: Person, _text: str) -> list[Screen]:
+def _settings(person: Person, _message: Message) -> list[Screen]:
     return [settings_screen(person)]
 
 
-def _today(person: Person, _text: str) -> list[Screen]:
+def _today(person: Person, _message: Message) -> list[Screen]:
     midnight = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
     matches = person.matches.filter(sent_at__gte=midnight).select_related("home")
     if not matches:
@@ -50,13 +54,13 @@ def _today(person: Person, _text: str) -> list[Screen]:
     return [Screen(text) for text, _shown in list_messages(matches, _("Homes of today"))]
 
 
-def _pause(person: Person, _text: str) -> list[Screen]:
+def _pause(person: Person, _message: Message) -> list[Screen]:
     Person.objects.filter(pk=person.pk).update(active=False)
     button = InlineKeyboardButton(_("Start again"), callback_data="resume")
     return [Screen(_("Paused. I send you nothing until you start again."), InlineKeyboardMarkup([[button]]))]
 
 
-def _help(_person: Person, _text: str) -> list[Screen]:
+def _help(_person: Person, _message: Message) -> list[Screen]:
     return [
         Screen(
             _(
@@ -70,7 +74,7 @@ def _help(_person: Person, _text: str) -> list[Screen]:
     ]
 
 
-def _delete(_person: Person, _text: str) -> list[Screen]:
+def _delete(_person: Person, _message: Message) -> list[Screen]:
     buttons = [
         InlineKeyboardButton(_("Yes, erase everything"), callback_data="delete:yes"),
         InlineKeyboardButton(_("No"), callback_data="delete:no"),
@@ -78,8 +82,17 @@ def _delete(_person: Person, _text: str) -> list[Screen]:
     return [Screen(_("Do you want to erase all your data? You need a new invite to come back."), _column(buttons))]
 
 
-def _typed(person: Person, text: str) -> list[Screen]:
-    return [answer(person, person.asking, text)] if person.asking else _help(person, text)
+def _typed(person: Person, message: Message) -> list[Screen]:
+    if places.is_asking(person):
+        return [places.typed_address(person, message.text)]
+    return [answer(person, person.asking, message.text)] if person.asking else _help(person, message)
+
+
+def _located(person: Person, message: Message) -> list[Screen]:
+    if not places.is_asking_address(person):
+        return _help(person, message)
+    name = message.venue.title if message.venue else ""
+    return [places.save_location(person, message.location.latitude, message.location.longitude, name)]
 
 
 def _confirm_delete(person: Person, choice: str) -> Screen:
@@ -121,23 +134,29 @@ TAPS: dict[str, Callable[..., Screen]] = {
     "town": toggle_town,
     "towns": toggle_site,
     "towns_done": finish_towns,
+    "places": places.list_places,
+    "place_new": places.ask_address,
+    "place_pick": places.pick_address,
+    "place": places.show_place,
+    "place_remove": places.remove_place,
+    "places_done": finish_places,
     "resume": _resume,
     "delete": _confirm_delete,
     "answer": _answer_home,
 }
 
 
-def _on_message(action: Callable[[Person, str], list[Screen]]) -> Handler:
+def _on_message(action: Callable[[Person, Message], list[Screen]]) -> Handler:
     @sync_to_async
-    def screens(chat_id: int, text: str) -> list[Screen]:
-        person = _find(chat_id) or _join(chat_id, text)
+    def screens(chat_id: int, message: Message) -> list[Screen]:
+        person = _find(chat_id) or _join(chat_id, message.text or "")
         if not person:
             return [PRIVATE]
         with override(person.language):
-            return action(person, text)
+            return action(person, message)
 
     async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-        for screen in await screens(update.effective_chat.id, update.effective_message.text):
+        for screen in await screens(update.effective_chat.id, update.effective_message):
             await context.bot.send_message(
                 update.effective_chat.id,
                 screen.text,

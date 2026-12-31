@@ -65,6 +65,14 @@ class Phone:
         self._receive({"callback_query": callback | {"message": self._message("old")}})
         return self.text
 
+    def send_location(self, latitude: float, longitude: float, title: str = "") -> str:
+        self._receive({"message": self._located(latitude, longitude, title)})
+        return self.text
+
+    def move_live_location(self, latitude: float, longitude: float) -> str:
+        self._receive({"edited_message": self._located(latitude, longitude, "") | {"edit_date": 1_800_000_060}})
+        return self.text
+
     @property
     def text(self) -> str:
         sent = self.telegram.sent(self.chat_id)
@@ -83,6 +91,12 @@ class Phone:
             await app.shutdown()
 
         async_to_sync(process)()
+
+    def _located(self, latitude: float, longitude: float, title: str) -> dict:
+        location = {"latitude": latitude, "longitude": longitude}
+        venue = {"venue": {"location": location, "title": title, "address": ""}} if title else {}
+        message = {name: value for name, value in self._message("").items() if name != "text"}
+        return message | {"location": location} | venue
 
     def _user(self) -> dict:
         return {"id": self.chat_id, "is_bot": False, "first_name": "Test"}
