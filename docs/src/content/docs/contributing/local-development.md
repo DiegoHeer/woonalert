@@ -50,3 +50,10 @@ cd docs
 pnpm install
 pnpm dev
 ```
+
+The clips of the admin panel are films of the real panel, with made-up people and homes. After a change of the panel or the
+story animation, make them again. You need `img2webp` and `cwebp`, from the package `webp`:
+
+```bash
+make clips
+```
