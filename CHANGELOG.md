@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/DiegoHeer/woonalert/compare/v0.2.1...v0.2.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* centre the login and logout pages ([e9ef16b](https://github.com/DiegoHeer/woonalert/commit/e9ef16b25f12fb662a498c757f0a314a83ae0356))
+* centre the login and logout pages ([0df8971](https://github.com/DiegoHeer/woonalert/commit/0df8971b2907221a03696979b755007ae744f4b0))
+
 ## [0.2.1](https://github.com/DiegoHeer/woonalert/compare/v0.2.0...v0.2.1) (2026-12-31)
 
 
