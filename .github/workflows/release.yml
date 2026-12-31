@@ -2,9 +2,12 @@ name: Release
 on:
   push: {tags: ["v[0-9]+.[0-9]+.[0-9]+"]}
 permissions: {contents: read}
+concurrency: {group: release}
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      newest: ${{ steps.newest.outputs.tag }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {fetch-depth: 0, persist-credentials: false}
@@ -13,6 +16,8 @@ jobs:
         run: |
           test "$GITHUB_REF_NAME" = "v$(uv version --short)"
           git merge-base --is-ancestor HEAD origin/main
+      - id: newest
+        run: echo "tag=$(git tag --list 'v*' --sort=-version:refname | head -1)" >> "$GITHUB_OUTPUT"
       - run: sudo apt-get update && sudo apt-get install -y gettext
       - run: uv sync --locked
       - run: make lint
@@ -47,6 +52,7 @@ jobs:
         env:
           IMAGE: ghcr.io/diegoheer/woonalert
           TOKEN: ${{ github.token }}
+          NEWEST: ${{ needs.check.outputs.newest }}
         run: |
           version="${GITHUB_REF_NAME#v}"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
@@ -56,7 +62,9 @@ jobs:
             docker tag woonalert:e2e "$IMAGE:$version-$arch"
             docker push "$IMAGE:$version-$arch"
           done
+          tags=(-t "$IMAGE:$version")
+          # A second run of an old release must not take these tags back.
+          if [ "$GITHUB_REF_NAME" = "$NEWEST" ]; then tags+=(-t "$IMAGE:${version%.*}" -t "$IMAGE:latest"); fi
           docker buildx imagetools create \
             --annotation "index:org.opencontainers.image.source=https://github.com/DiegoHeer/woonalert" \
-            -t "$IMAGE:$version" -t "$IMAGE:${version%.*}" -t "$IMAGE:latest" \
-            "$IMAGE:$version-amd64" "$IMAGE:$version-arm64"
+            "${tags[@]}" "$IMAGE:$version-amd64" "$IMAGE:$version-arm64"

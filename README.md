@@ -24,8 +24,9 @@ Put a reverse proxy with HTTPS in front of it, such as Traefik or Caddy. No prox
 set `X-Forwarded-Proto`, else the login fails. The panel only answers on the address in `APP_URL`.
 
 The Docker volume `woonalert-data` holds the only database, so back it up. Stop the container before you copy it: a
-copy of a running database can miss the last changes. If you use a folder instead of the volume, it must belong to
-user 1000.
+copy of a running database can miss the last changes. Do you have an older
+install with a `data` folder? Keep `./data:/data` in your file, else woonalert starts with an empty database. That
+folder must belong to user 1000.
 
 | Setting | Meaning |
 |---|---|

@@ -26,6 +26,8 @@ services:
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
       # Optional: the Telegram chat that hears when a housing site fails twice in a row.
       # ADMIN_CHAT_ID: 123456789
+      # Optional: DEBUG shows more in the logs.
+      # LOG_LEVEL: DEBUG
 
 volumes:
   woonalert-data:
