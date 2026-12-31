@@ -33,11 +33,13 @@ scope mapping (een regel voor wat Authentik aan de app vertelt).
    - **Scopes**, bij de geavanceerde instellingen: vervang de standaard-mapping voor `email` door
      `Woonalert verified email`.
 4. Kies bij de bindings wie de applicatie mag gebruiken, of laat dit leeg.
-5. In `compose.yml`:
+5. Haal in `compose.yml` de `#` weg voor deze vier regels en vul ze in:
 
    ```yaml
    OIDC_SERVER_URL: https://authentik.example.com/application/o/woonalert
    OIDC_CLIENT_ID: <de client ID>
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: jij@example.com
    ```
 
    In `.env`:

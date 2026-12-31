@@ -20,11 +20,13 @@ Deze uitleg volgt de documentatie van Keycloak. Nog niemand heeft hem met de han
 5. Vul bij **Valid redirect URIs** `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/` in. Klik op
    **Save**.
 6. Open het tabblad **Credentials** en kopieer het **Client Secret**.
-7. In `compose.yml`:
+7. Haal in `compose.yml` de `#` weg voor deze vier regels en vul ze in:
 
    ```yaml
    OIDC_SERVER_URL: https://keycloak.example.com/realms/home
    OIDC_CLIENT_ID: woonalert
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: jij@example.com
    ```
 
    In `.env`:

@@ -36,6 +36,8 @@ clips/    films the panel and the story for the website and the README
 6. The panel is in English only. The chat is in English and Dutch.
 7. In the panel, yellow means one thing: a home was sent.
 8. Tests never touch the real housing sites or Telegram. `tests/e2e/` has stand-ins for both, and for the login.
+9. `OIDC_SERVER_URL` or `OIDC_CLIENT_ID` alone turns the password login off. Keep it so: else a typing error in the login
+   server settings opens the password setup.
 
 ## Conventions
 

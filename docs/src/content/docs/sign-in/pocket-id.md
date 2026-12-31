@@ -15,11 +15,13 @@ sidebar:
 3. Klik op **Create client**. Kopieer het **Client secret** meteen, want Pocket ID toont het maar één keer. Kopieer ook de
    **Client ID**.
 4. Open het tabblad **Access** en kies wie mag inloggen. Bij een nieuwe client kan het zijn dat niemand erin mag.
-5. In `compose.yml`:
+5. Haal in `compose.yml` de `#` weg voor deze vier regels en vul ze in:
 
    ```yaml
    OIDC_SERVER_URL: https://id.example.com
    OIDC_CLIENT_ID: <de client ID>
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: jij@example.com
    ```
 
    In `.env`:

@@ -23,13 +23,7 @@ You need [uv](https://docs.astral.sh/uv/), GNU gettext, and Docker for `make ver
    make dev
    ```
 
-3. Without a login server, make a login with a password. It only works in development:
-
-   ```bash
-   DEBUG=true uv run python manage.py createsuperuser
-   ```
-
-4. Open `http://localhost:8000`.
+3. Open `http://localhost:8000` and choose a password.
 
 ## Commands
 

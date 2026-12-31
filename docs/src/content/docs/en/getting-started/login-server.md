@@ -4,8 +4,11 @@ sidebar:
   order: 3
 ---
 
-The admin panel has no passwords of its own. You log in through a login server that speaks OpenID Connect (a standard
-for logging in, also called OIDC). Only you, the admin, need this. The people who get homes only use Telegram.
+A login server is optional, but we recommend it. Without one, the admin panel has one admin with a password. With one, you
+can log in with a passkey (a login without a password) and have more than one admin.
+
+Woonalert works with each login server that speaks OpenID Connect (a standard for logging in, also called OIDC). Only you,
+the admin, need this. The people who get homes only use Telegram.
 
 There is a guide for each of these:
 
@@ -25,7 +28,7 @@ Make one client (also called an app) for woonalert:
 - **Scopes:** `openid profile email`.
 - **PKCE:** woonalert always sends it, with `S256`. You can make it required.
 
-Then set these in woonalert:
+Then set these in woonalert. In `compose.yml`, remove the `#` in front of the four lines:
 
 | Setting | Value |
 |---|---|
@@ -36,6 +39,14 @@ Then set these in woonalert:
 
 To check the address, open `<OIDC_SERVER_URL>/.well-known/openid-configuration` in a browser. It must show a page full
 of settings.
+
+## From a password to a login server, and back
+
+As soon as `OIDC_SERVER_URL` or `OIDC_CLIENT_ID` has a value, the password no longer works. Run `docker compose up -d` after
+the change.
+
+Do you want to go back? Remove the values and run the command again. If you had a password, it works again. If not, the panel
+asks you to choose one.
 
 ## The e-mail address must be verified
 

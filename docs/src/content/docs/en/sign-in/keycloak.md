@@ -19,11 +19,13 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
    Click **Next**.
 5. Set **Valid redirect URIs** to `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/`. Click **Save**.
 6. Open the **Credentials** tab and copy the **Client Secret**.
-7. In `compose.yml`:
+7. In `compose.yml`, remove the `#` in front of these four lines and fill them in:
 
    ```yaml
    OIDC_SERVER_URL: https://keycloak.example.com/realms/home
    OIDC_CLIENT_ID: woonalert
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: you@example.com
    ```
 
    In `.env`:

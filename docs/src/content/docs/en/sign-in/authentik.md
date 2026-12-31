@@ -32,11 +32,13 @@ mapping (a rule for what Authentik tells the app).
    - **Signing key:** choose any key.
    - **Scopes**, under the advanced settings: replace the standard `email` mapping with `Woonalert verified email`.
 4. Under the bindings, choose who may use the application, or leave it empty.
-5. In `compose.yml`:
+5. In `compose.yml`, remove the `#` in front of these four lines and fill them in:
 
    ```yaml
    OIDC_SERVER_URL: https://authentik.example.com/application/o/woonalert
    OIDC_CLIENT_ID: <the client ID>
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: you@example.com
    ```
 
    In `.env`:

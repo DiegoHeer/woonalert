@@ -30,19 +30,21 @@ It only sends messages. It never applies for a home, never logs in to a housing 
 
 ## Quickstart
 
-You need Docker, a [Telegram bot](https://diegoheer.github.io/woonalert/en/getting-started/telegram-bot/), a
-[login server](https://diegoheer.github.io/woonalert/en/getting-started/login-server/) such as Pocket ID, and a domain with HTTPS.
-No HTTPS yet? Use the [setup with Caddy](https://diegoheer.github.io/woonalert/en/getting-started/reverse-proxy/#no-proxy-yet).
+You need Docker and a [Telegram bot](https://diegoheer.github.io/woonalert/en/getting-started/telegram-bot/).
 
 ```bash
 mkdir woonalert && cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
-# Change the values in compose.yml, and put the three secrets in .env. The top of the file says how.
+# Change the values in compose.yml, and put the two secrets in .env. The top of the file says how.
 docker compose up -d
 ```
 
-Then open the panel, add a person, and send them the invite link. The
+Then open http://localhost:8000, choose a password, add a person, and send them the invite link. The
 [full quickstart](https://diegoheer.github.io/woonalert/en/getting-started/quickstart/) explains each step.
+
+Optional: a [login server](https://diegoheer.github.io/woonalert/en/getting-started/login-server/) such as Pocket ID
+(recommended), and [HTTPS](https://diegoheer.github.io/woonalert/en/getting-started/reverse-proxy/) to open the panel from
+other devices.
 
 ## Guides
 

@@ -33,7 +33,26 @@ Lees de logs. `Telegram refused TELEGRAM_BOT_TOKEN` betekent dat het token in `.
 Het adres in de browser is niet het adres in `APP_URL`, of de proxy geeft de `Host`-header niet door. Zie
 [Reverse proxy](../getting-started/reverse-proxy.md).
 
-## De login mislukt
+## Het paneel vraagt om een setup code
+
+De code staat in de logs, totdat je een wachtwoord kiest:
+
+```bash
+docker compose logs woonalert | grep "Setup code"
+```
+
+## Je bent het wachtwoord vergeten
+
+Kies een nieuw wachtwoord met dit commando. Heet je niet `admin`? Gebruik dan je eigen naam:
+
+```bash
+docker compose exec woonalert python manage.py changepassword admin
+```
+
+**"Too many wrong tries"** betekent dat er kort na elkaar 10 foute pogingen waren, van jou of van iemand anders. Wacht vijf
+minuten.
+
+## De login via een loginserver mislukt
 
 - **"This account has no access":** het adres staat niet in `ADMIN_EMAILS`, of de loginserver zegt niet dat het bevestigd is.
   Zie [Koppel een loginserver](../getting-started/login-server.md#het-e-mailadres-moet-bevestigd-zijn).

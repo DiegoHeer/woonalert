@@ -23,13 +23,7 @@ Je hebt [uv](https://docs.astral.sh/uv/) en GNU gettext nodig, en Docker voor `m
    make dev
    ```
 
-3. Heb je geen loginserver? Maak dan een login met een wachtwoord. Dat werkt alleen tijdens het ontwikkelen:
-
-   ```bash
-   DEBUG=true uv run python manage.py createsuperuser
-   ```
-
-4. Open `http://localhost:8000`.
+3. Open `http://localhost:8000` en kies een wachtwoord.
 
 ## Commando's
 

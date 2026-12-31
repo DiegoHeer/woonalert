@@ -4,8 +4,13 @@ sidebar:
   order: 4
 ---
 
-Het beheerpaneel heeft een adres met HTTPS nodig. Daar zorgt een reverse proxy voor: een programma dat de HTTPS-verzoeken
-aanneemt en doorgeeft aan woonalert. De bot zelf heeft geen open poort nodig. Hij vraagt Telegram om nieuwe berichten.
+Dit heb je alleen nodig om het beheerpaneel op andere apparaten te openen, zoals je telefoon. Het paneel moet dan een adres
+met HTTPS hebben, anders kunnen anderen op het netwerk je wachtwoord lezen. Daar zorgt een reverse proxy voor: een programma
+dat de HTTPS-verzoeken aanneemt en doorgeeft aan woonalert. De bot zelf heeft geen open poort nodig. Hij vraagt Telegram om
+nieuwe berichten.
+
+Log je in met een wachtwoord? Dan vraagt het paneel de eerste keer om een setup code. Die staat in de logs:
+`docker compose logs woonalert`.
 
 ## Nog geen proxy
 
@@ -26,7 +31,8 @@ WOONALERT_DOMAIN=woonalert.example.com
 
 ## Je eigen proxy
 
-Gebruik `deploy/basic/compose.yml` en stuur de verzoeken naar poort `8000`. De proxy moet:
+Gebruik `deploy/basic/compose.yml` en stuur de verzoeken naar poort `8000`. Verander `APP_URL` in dat bestand in het adres
+van je proxy, zoals `https://woonalert.example.com`, en voer `docker compose up -d` uit. De proxy moet:
 
 - een eigen domein of subdomein gebruiken. Een pad zoals `https://example.com/woonalert` werkt niet.
 - de `Host`-header doorgeven. Het paneel antwoordt alleen op de naam in `APP_URL`.

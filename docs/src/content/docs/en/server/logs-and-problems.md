@@ -33,7 +33,25 @@ Read the logs. `Telegram refused TELEGRAM_BOT_TOKEN` means that the token in `.e
 The address in the browser is not the one in `APP_URL`, or the proxy does not pass on the `Host` header. See
 [Reverse proxy](../getting-started/reverse-proxy.md).
 
-## The login fails
+## The panel asks for a setup code
+
+The code is in the logs, until you choose a password:
+
+```bash
+docker compose logs woonalert | grep "Setup code"
+```
+
+## You forgot the password
+
+Choose a new one with this command. Use your own name if it is not `admin`:
+
+```bash
+docker compose exec woonalert python manage.py changepassword admin
+```
+
+**"Too many wrong tries"** means that there were 10 wrong tries in a short time, by you or by someone else. Wait five minutes.
+
+## The login through a login server fails
 
 - **"This account has no access":** the address is not in `ADMIN_EMAILS`, or the login server does not say that it is
   verified. See [Connect a login server](../getting-started/login-server.md#the-e-mail-address-must-be-verified).
