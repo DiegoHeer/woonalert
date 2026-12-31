@@ -1,0 +1,14 @@
+name: Release PR
+# Keeps one release PR open. When it is merged, this makes the tag, and release.yml publishes the image.
+on:
+  push: {branches: [main]}
+permissions: {contents: read}
+concurrency: {group: release-please}
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
+        with:
+          # Not the default token: a PR or tag made with that one starts no other workflow.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
