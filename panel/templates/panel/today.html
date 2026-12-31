@@ -41,7 +41,7 @@
     {% endfor %}
   </table>
   <p class="legend">Homes on one day <span><i class="heat-0"></i>0</span> <span><i class="heat-1"></i>1–2</span> <span><i class="heat-2"></i>3–5</span> <span><i class="heat-3"></i>6–9</span> <span><i class="heat-4"></i>10 or more</span></p>
-  {% else %}<p class="soft">Nobody can get homes yet. <a href="{% url 'people' %}">Add a person</a>, or look who did not finish the setup.</p>{% endif %}
+  {% else %}<p class="soft">Nobody can get homes yet. <a href="{% url 'new_person' %}">Add a person</a>, or <a href="{% url 'people' %}">look who did not finish the setup</a>.</p>{% endif %}
 </section>
 <section>
   <div class="head"><h2>Last homes sent</h2><a class="btn quiet" href="{% url 'homes' %}">See all homes</a></div>

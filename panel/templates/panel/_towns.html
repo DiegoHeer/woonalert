@@ -1,0 +1,6 @@
+{% for site, towns, _ in widget.optgroups %}
+  <fieldset class="towns">
+    <legend>{{ site }}</legend>
+    {% for town in towns %}<label class="chip"><input type="checkbox" name="{{ town.name }}" value="{{ town.value }}"{% if town.selected %} checked{% endif %}>{{ town.label }}</label>{% endfor %}
+  </fieldset>
+{% endfor %}

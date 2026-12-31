@@ -1,0 +1,14 @@
+{% extends "panel/base.html" %}{% load panel %}
+{% block title %}People{% endblock %}
+{% block content %}
+<section>
+  <div class="head"><h1>People</h1><a class="btn main" href="{% url 'new_person' %}">Add a person</a></div>
+  {% for person, sent in rows %}
+    <a class="person-row" href="{% url 'person' person.pk %}">
+      <div><h2>{{ person }}</h2>{% include "panel/_state.html" %}</div>
+      <p class="soft">{{ person|looks_for }}</p>
+      <p class="sent"><b class="count">{{ sent }}</b> <span class="small soft">home{{ sent|pluralize }} in 7 days</span></p>
+    </a>
+  {% empty %}<p class="soft">Nobody is here yet. Add a person, and send them the invite link.</p>{% endfor %}
+</section>
+{% endblock %}

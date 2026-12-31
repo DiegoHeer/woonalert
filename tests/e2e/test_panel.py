@@ -22,9 +22,7 @@ def test_admin_signs_in_changes_a_person_and_checks_a_site(app: App):
     assert browser.get(style[1]).status_code == browser.get(icon[1]).status_code == 200
 
     preferences = {"municipalities": ["Rotterdam"], "min_bedrooms": "0", "people": "1", "children": "0"}
-    page = browser.submit(
-        f"/old/people/person/{person}/change/", name="Panel", active="on", language="en", max_rent="1264", **preferences
-    )
+    page = browser.submit(f"/people/{person}/", name="Panel", language="en", max_rent="1264", **preferences)
     assert "got a message" in page.text
     assert "Highest rent: €1,264" in chat.received()[0]
 
