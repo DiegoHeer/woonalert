@@ -95,9 +95,11 @@ class PersonAdmin(ModelAdmin):
             transaction.on_commit(lambda: self._after_change(request, person, changed))
 
     def _after_change(self, request: HttpRequest, person: Person, changed: list[str]) -> None:
-        rejudge(person)
-        if not person.chat_id:
-            return
+        if person.chat_id:
+            self._tell(request, person, changed)
+        rejudge(person)  # last, so that new homes arrive after the message
+
+    def _tell(self, request: HttpRequest, person: Person, changed: list[str]) -> None:
         if send_text(person.chat_id, changes_text(person, changed)):
             messages.success(request, f"{person} got a message about the change.")
         else:

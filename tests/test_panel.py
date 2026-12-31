@@ -66,6 +66,13 @@ def test_people_list_shows_who_gets_no_homes(panel, changes, status):
     assert status in text_of(panel.get(PERSON))
 
 
+def test_the_person_hears_about_the_change_before_new_homes_can_arrive(telegram, save, monkeypatch):
+    sent_before_homes = []
+    monkeypatch.setattr("people.admin.rejudge", lambda person: sent_before_homes.extend(telegram.sent()))
+    save(add_person(max_rent=1200), max_rent="900")
+    assert len(sent_before_homes) == 1
+
+
 def test_saving_preferences_rejudges_and_tells_the_person_what_changed(telegram, save, add_home):
     person = add_person(max_rent=1200, language="nl")
     match = add_match(person, add_home(rent=1000))
