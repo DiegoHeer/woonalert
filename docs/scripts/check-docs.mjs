@@ -41,6 +41,11 @@ function unknownBotWords() {
     .filter((words) => !code.includes(words));
 }
 
+function wrongRents() {
+  const inCode = read("bot/setup.py").match(/for rent in \(([^)]*)\)/)[1].split(", ");
+  return inCode.filter((rent) => WORDS[`rent${rent}`]?.text !== `up to €${Number(rent).toLocaleString("en")}`);
+}
+
 function requestsToOtherServers() {
   const loaded = /<(?:script|img|iframe|source)\b[^>]*\bsrc="(?:https?:)?\/\/[^"]+"|<link\b(?=[^>]*rel="(?:stylesheet|preload|icon)")[^>]*href="https?:[^"]+"/g;
   return files("docs/dist/**/*.html").flatMap((path) => read(path).match(loaded) ?? []);
@@ -52,6 +57,7 @@ const checks = {
   "sign-in guides without the callback address": guidesWithoutCallback,
   "start files that do not exist": missingStartFiles,
   "words that the bot does not say": unknownBotWords,
+  "rents of the bot that the drawings do not have": wrongRents,
   "requests to other servers": requestsToOtherServers,
 };
 
