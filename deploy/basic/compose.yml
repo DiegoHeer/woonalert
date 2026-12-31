@@ -11,7 +11,8 @@ services:
     image: ghcr.io/diegoheer/woonalert:latest
     restart: unless-stopped
     ports:
-      # Only this computer can reach it. Is your proxy on another computer? Remove `127.0.0.1:`.
+      # Only this computer can reach it. Is your proxy on another computer?
+      # Use the private address of this computer, such as 192.168.1.10. Docker ports go around ufw.
       - "127.0.0.1:8000:8000"
     volumes:
       - woonalert-data:/data
