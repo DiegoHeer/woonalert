@@ -3,6 +3,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 from allauth.socialaccount.providers.openid_connect.views import OpenIDConnectOAuth2Adapter
 from django.contrib.auth.models import User
+from django.template.loader import render_to_string
 from django.urls import reverse
 
 from config.env import env
@@ -66,6 +67,19 @@ def test_other_people_are_refused_without_a_user(client, pocket_id, person):
     assert "no access" in answer.content.decode()
     assert client.get("/").status_code == 302
     assert not User.objects.exists()
+
+
+@pytest.mark.parametrize("page", ["panel/refused.html", "socialaccount/authentication_error.html"])
+def test_login_problems_name_no_brand(page):
+    text = render_to_string(page)
+    assert "login server" in text
+    assert "Pocket ID" not in text
+
+
+def test_callback_address_never_changes():
+    """Every install has this address in its login server."""
+    callback = reverse("openid_connect_callback", args=["pocket-id"])
+    assert callback == "/accounts/oidc/pocket-id/login/callback/"
 
 
 def test_removed_email_loses_access_at_next_login(client, monkeypatch):
