@@ -34,6 +34,10 @@ class App:
     def restart_count(self) -> int:
         return int(self._inspect("{{.RestartCount}}"))
 
+    def logs(self) -> str:
+        """Everything the app wrote, on both streams."""
+        return _run(*COMPOSE, "logs", "--no-color", "app")
+
     def wait_healthy(self, seconds: int = 60) -> bool:
         return wait_until(lambda: self._inspect("{{.State.Health.Status}}") == "healthy", seconds)
 
@@ -62,9 +66,22 @@ class Chat:
         callback = {"id": "1", "from": self._user(), "chat_instance": "1", "data": data}
         return self._act({"callback_query": callback | {"message": self._message("old")}})
 
+    def send_location(self, latitude: float, longitude: float) -> str:
+        message = self._message("") | {"location": {"latitude": latitude, "longitude": longitude}}
+        del message["text"]
+        return self._act({"message": message})
+
     def received(self) -> list[str]:
+        return [call["text"] for call in self._calls()]
+
+    def buttons(self) -> dict[str, str]:
+        """The buttons under the last message, by what they do."""
+        rows = json.loads(self._calls()[-1].get("reply_markup", "{}")).get("inline_keyboard", [])
+        return {button.get("callback_data", button.get("url")): button["text"] for row in rows for button in row}
+
+    def _calls(self) -> list[dict]:
         calls = json.load(urlopen(self.server + "calls"))
-        return [call["text"] for call in calls if call.get("chat_id") == str(self.chat_id) and "text" in call]
+        return [call for call in calls if call.get("chat_id") == str(self.chat_id) and "text" in call]
 
     def _act(self, content: dict) -> str:
         before = len(self.received())

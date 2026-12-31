@@ -17,6 +17,7 @@ services:
       DELIVERY_SECONDS: 2
       RIJNMOND_URL: http://sites:9000/rijnmond
       HAAGLANDEN_URL: http://sites:9000/haaglanden
+      ADDRESS_URL: http://sites:9000/address
     volumes: ["data:/data"]
     ports: ["127.0.0.1:18000:8000"]
   sites:
