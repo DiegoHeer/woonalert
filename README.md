@@ -19,7 +19,7 @@ as [Pocket ID](https://pocket-id.org).
 ```yaml
 services:
   woonalert:
-    image: ghcr.io/diegoheer/woonalert:1.0.0
+    image: ghcr.io/diegoheer/woonalert:0.1.0
     restart: unless-stopped
     env_file: .env
     ports: ["127.0.0.1:8000:8000"]
@@ -77,6 +77,6 @@ then create a login with `DEBUG=true uv run python manage.py createsuperuser` an
 ### Release
 
 Set the version in `pyproject.toml` and merge that to `main`. Then push the same version as a tag, such as
-`v1.0.0`. GitHub runs all checks and publishes the image.
+`v0.1.0`. GitHub runs all checks and publishes the image.
 
 The reasons behind the choices are in the [design](docs/superpowers/specs/2026-12-30-woonalert-design.md).

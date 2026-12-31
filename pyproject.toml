@@ -1,6 +1,6 @@
 [project]
 name = "woonalert"
-version = "1.0.0"
+version = "0.1.0"
 description = "Telegram alerts for rental homes that fit you"
 requires-python = ">=3.14"
 dependencies = [
