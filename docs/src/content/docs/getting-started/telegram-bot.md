@@ -24,7 +24,7 @@ and run `docker compose up -d`.
 ## Who can use the bot
 
 Everyone can find a bot in Telegram, but woonalert is private. It only talks to people with an
-[invite link](../use/invite.md). Other people get one message that says so.
+[invite link](../use/invite.mdx). Other people get one message that says so.
 
 ## One bot, one install
 
