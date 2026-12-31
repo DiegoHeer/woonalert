@@ -1,4 +1,4 @@
-.PHONY: dev test lint fmt verify deploy-files texts texts-ready
+.PHONY: dev test lint fmt verify deploy-files texts texts-ready clips
 E2E := docker compose -f tests/e2e/compose.yaml
 
 dev: texts-ready ; DEBUG=true uv run python manage.py migrate && DEBUG=true uv run honcho start
@@ -18,3 +18,6 @@ verify:
 	@$(E2E) up --build -d && uv run pytest -m e2e -v; status=$$?; \
 	[ $$status -eq 0 ] || $(E2E) logs --tail 80; \
 	$(E2E) down -v; exit $$status
+clips: # needs pnpm, and img2webp and cwebp from the webp package
+	cd docs && pnpm install --frozen-lockfile && pnpm build
+	cd clips && pnpm install --frozen-lockfile && pnpm exec playwright install chromium && node record.mjs

@@ -13,11 +13,13 @@ bot/      the chat: setup questions, alerts, planned jobs
 panel/    the admin pages, with their own CSS and no framework
 config/   settings (env.py lists them all), login, logs, health
 locale/   Dutch texts; the English texts are in the code
+docs/     the website: guides and drawn animations
+clips/    films the panel and the story for the website and the README
 ```
 
 ## Commands
 
-`make dev`, `make test`, `make lint`, `make fmt`, `make texts`, `make verify`. See the README.
+`make dev`, `make test`, `make lint`, `make fmt`, `make texts`, `make verify`, `make clips`. See the README.
 
 ## Traps
 
