@@ -16,11 +16,13 @@ function missingSettings() {
   return names.filter((name) => !INTERNAL.includes(name) && !settings.includes(`\`${name.toUpperCase()}\``));
 }
 
-function missingCheckTimes() {
+function wrongCheckTimes() {
   const line = read("homes/checking.py").match(/^CHECK_TIMES = .*$/m)[0];
   const hours = line.match(/for hour in \(([^)]*)\)/)[1].split(", ").map((hour) => `${hour}:00`);
   const others = [...line.matchAll(/time\((\d+), (\d+)\)/g)].map(([, hour, minute]) => `${hour}:${minute.padStart(2, "0")}`);
-  return [...hours, ...others].filter((time) => !guide("use/alerts").includes(time));
+  const inCode = [...hours, ...others];
+  const inGuide = guide("use/alerts").match(/eight times a day:([^.]*)\./)[1].match(/\b\d{1,2}:\d{2}\b/g);
+  return [...inCode.filter((time) => !inGuide.includes(time)), ...inGuide.filter((time) => !inCode.includes(time))];
 }
 
 const guidesWithoutCallback = () =>
@@ -38,7 +40,7 @@ function requestsToOtherServers() {
 
 const checks = {
   "settings missing in reference/settings.md": missingSettings,
-  "check times missing in use/alerts.md": missingCheckTimes,
+  "wrong check times in use/alerts.md": wrongCheckTimes,
   "sign-in guides without the callback address": guidesWithoutCallback,
   "start files that do not exist": missingStartFiles,
   "requests to other servers": requestsToOtherServers,
