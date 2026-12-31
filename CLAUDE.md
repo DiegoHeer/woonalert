@@ -1,7 +1,7 @@
 # CLAUDE.md: woonalert
 
 A Telegram bot that sends rental homes that fit, with an admin panel. One container, one SQLite file.
-[README.md](README.md) says how to run and develop it. This file holds only what the code does not show.
+[README.md](README.md) says what it is, and `docs/` how to run and develop it. This file holds only what the code does not show.
 
 ## Layout
 
@@ -19,7 +19,7 @@ clips/    films the panel and the story for the website and the README
 
 ## Commands
 
-`make dev`, `make test`, `make lint`, `make fmt`, `make texts`, `make verify`, `make clips`. See the README.
+`make dev`, `make test`, `make lint`, `make fmt`, `make texts`, `make verify`, `make clips`. See `docs/src/content/docs/contributing/local-development.md`.
 
 ## Traps
 
