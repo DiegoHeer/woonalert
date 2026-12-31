@@ -22,9 +22,6 @@ class App:
     def shell(self, code: str) -> str:
         return self.manage("shell", "--no-imports", "-c", code).strip()
 
-    def logs(self) -> str:
-        return self._compose("logs", "--no-color", self.service)
-
     def restart(self) -> None:
         self._compose("restart", self.service)
         self.wait_healthy()
@@ -42,7 +39,7 @@ class App:
 
     def logs(self) -> str:
         """Everything the app wrote, on both streams."""
-        return _run(*COMPOSE, "logs", "--no-color", "app")
+        return self._compose("logs", "--no-color", self.service)
 
     def wait_healthy(self, seconds: int = 60) -> bool:
         return wait_until(lambda: self._inspect("{{.State.Health.Status}}") == "healthy", seconds)
