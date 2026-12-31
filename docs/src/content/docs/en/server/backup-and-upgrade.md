@@ -12,12 +12,11 @@ place of the commands with `docker compose`. For an upgrade, see [below](#upgrad
 
 ## Back up
 
-The bot is away for a few seconds. Do not do this around 20:00.
+The bot is away for a few seconds. Do not do this around 20:00. On Windows, use PowerShell.
 
 ```bash
 docker compose stop woonalert
-docker run --rm -v woonalert-data:/data:ro -v "$PWD":/backup:z alpine:3.22 \
-  tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .
+docker run --rm -v woonalert-data:/data:ro -v "${PWD}:/backup:z" alpine:3.22 sh -c 'tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .'
 docker compose start woonalert
 ```
 
@@ -32,8 +31,7 @@ This replaces everything in the volume. Change the date in the command to that o
 
 ```bash
 docker compose stop woonalert
-docker run --rm -v woonalert-data:/data -v "$PWD":/backup:ro,z alpine:3.22 sh -c \
-  'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
+docker run --rm -v woonalert-data:/data -v "${PWD}:/backup:ro,z" alpine:3.22 sh -c 'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
 docker compose up -d
 ```
 
@@ -77,6 +75,13 @@ you need the backup from before the upgrade.
 
 1. Put the older version number in the `image` line of `compose.yml`.
 2. Follow [Restore](#restore) with that backup.
+
+Without `compose.yml`, do this:
+
+1. Remove the container: `docker rm -f woonalert`.
+2. Run only the second command of [Restore](#restore), with that backup.
+3. Run the line from [Upgrade without `compose.yml`](#upgrade-without-composeyml) that starts with `docker run`. Put the older
+   version number in place of `latest`.
 
 ## An older install with a `data` folder
 

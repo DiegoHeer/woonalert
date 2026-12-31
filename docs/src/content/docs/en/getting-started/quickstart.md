@@ -64,17 +64,24 @@ The bot then asks [a few questions](../use/setup.mdx), and sends the homes that 
 A file with settings is better when you want a [login server](login-server.md), an [address with HTTPS](reverse-proxy.md), or
 other [settings](../reference/settings.md). Most guides on this website use it.
 
-1. Did you use the one line? Remove its container first. Your data stays, because it is in the volume `woonalert-data`.
+1. Get the file. On Windows, type `curl.exe` in place of `curl`.
+
+   ```bash
+   mkdir woonalert
+   cd woonalert
+   curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
+   ```
+
+2. Do you have [your own proxy](reverse-proxy.md#your-own-proxy)? Put its address in `APP_URL` in the file.
+3. Did you use the one line? Remove its container. Your data stays, because it is in the volume `woonalert-data`.
 
    ```bash
    docker rm -f woonalert
    ```
 
-2. Get the file and start it:
+4. Start it:
 
    ```bash
-   mkdir woonalert && cd woonalert
-   curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
    docker compose up -d
    ```
 

@@ -13,12 +13,11 @@ Ben je met één regel begonnen, zonder `compose.yml`? Gebruik dan om een back-u
 
 ## Maak een back-up
 
-De bot is dan een paar seconden weg. Doe dit niet rond 20:00.
+De bot is dan een paar seconden weg. Doe dit niet rond 20:00. Gebruik op Windows PowerShell.
 
 ```bash
 docker compose stop woonalert
-docker run --rm -v woonalert-data:/data:ro -v "$PWD":/backup:z alpine:3.22 \
-  tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .
+docker run --rm -v woonalert-data:/data:ro -v "${PWD}:/backup:z" alpine:3.22 sh -c 'tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .'
 docker compose start woonalert
 ```
 
@@ -33,8 +32,7 @@ Dit vervangt alles in het volume. Verander de datum in het commando in die van j
 
 ```bash
 docker compose stop woonalert
-docker run --rm -v woonalert-data:/data -v "$PWD":/backup:ro,z alpine:3.22 sh -c \
-  'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
+docker run --rm -v woonalert-data:/data -v "${PWD}:/backup:ro,z" alpine:3.22 sh -c 'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
 docker compose up -d
 ```
 
@@ -79,6 +77,13 @@ hebt dus de back-up van vóór de nieuwe versie nodig.
 
 1. Zet het oudere versienummer in de regel `image` van `compose.yml`.
 2. Volg [Zet een back-up terug](#zet-een-back-up-terug) met die back-up.
+
+Zonder `compose.yml` doe je dit:
+
+1. Verwijder de container: `docker rm -f woonalert`.
+2. Voer alleen het tweede commando van [Zet een back-up terug](#zet-een-back-up-terug) uit, met die back-up.
+3. Voer de regel uit [Nieuwe versie zonder `compose.yml`](#nieuwe-versie-zonder-composeyml) uit die met `docker run` begint. Zet
+   het oudere versienummer op de plek van `latest`.
 
 ## Een oudere installatie met een map `data`
 

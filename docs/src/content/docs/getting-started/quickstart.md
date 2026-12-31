@@ -65,18 +65,25 @@ De bot stelt dan [een paar vragen](../use/setup.mdx) en stuurt de woningen die p
 Een bestand met instellingen is beter als je een [loginserver](login-server.md), een [adres met HTTPS](reverse-proxy.md) of
 andere [instellingen](../reference/settings.md) wilt. De meeste uitleg op deze website gebruikt het.
 
-1. Heb je die ene regel gebruikt? Verwijder dan eerst de container daarvan. Je gegevens blijven, want die staan in het volume
+1. Haal het bestand op. Typ op Windows `curl.exe` in plaats van `curl`.
+
+   ```bash
+   mkdir woonalert
+   cd woonalert
+   curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
+   ```
+
+2. Heb je [een eigen proxy](reverse-proxy.md#je-eigen-proxy)? Zet het adres daarvan in `APP_URL` in het bestand.
+3. Heb je die ene regel gebruikt? Verwijder dan de container daarvan. Je gegevens blijven, want die staan in het volume
    `woonalert-data`.
 
    ```bash
    docker rm -f woonalert
    ```
 
-2. Haal het bestand op en start woonalert:
+4. Start woonalert:
 
    ```bash
-   mkdir woonalert && cd woonalert
-   curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
    docker compose up -d
    ```
 

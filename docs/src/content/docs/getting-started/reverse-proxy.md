@@ -17,10 +17,12 @@ Heb je woonalert met één regel gestart? Verwijder dan eerst die container: `do
 ## Nog geen proxy
 
 Deze opzet start woonalert samen met [Caddy](https://caddyserver.com). Caddy regelt het HTTPS-certificaat voor je. Je hebt
-een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten openstaan.
+een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten openstaan. Typ op
+Windows `curl.exe` in plaats van `curl`.
 
 ```bash
-mkdir woonalert && cd woonalert
+mkdir woonalert
+cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/compose.yml
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
 ```

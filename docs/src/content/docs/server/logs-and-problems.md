@@ -12,6 +12,7 @@ De commando's op deze pagina zijn voor `compose.yml`. Heb je dat bestand niet? G
 |---|---|
 | `docker compose logs woonalert` | `docker logs woonalert` |
 | `docker compose exec woonalert …` | `docker exec -it woonalert …` |
+| Een instelling wijzigen in `compose.yml` | [Stap eerst over op `compose.yml`](../getting-started/quickstart.md#begin-met-composeyml) |
 
 ## Lees de logs
 
@@ -21,6 +22,18 @@ docker compose logs --tail 100 woonalert
 
 Wil je meer details? Zet `LOG_LEVEL: DEBUG` in `compose.yml` en voer `docker compose up -d` uit. Woonalert verbergt het
 bot-token in de logs, maar namen van woningen zijn zichtbaar. Lees de tekst voordat je hem deelt.
+
+## Bij het starten is poort 8000 of de naam bezet
+
+Een ander programma gebruikt poort 8000, of er staat nog een container van een eerdere poging. Verwijder die container en start
+met een andere poort, zoals `8001`:
+
+```bash
+docker rm -f woonalert
+docker run -d --name woonalert --restart unless-stopped -p 127.0.0.1:8001:8000 -v woonalert-data:/data ghcr.io/diegoheer/woonalert:latest
+```
+
+Open daarna `http://localhost:8001`.
 
 ## De container is niet healthy
 

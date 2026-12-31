@@ -12,6 +12,7 @@ The commands on this page are for `compose.yml`. Without that file, use these:
 |---|---|
 | `docker compose logs woonalert` | `docker logs woonalert` |
 | `docker compose exec woonalert …` | `docker exec -it woonalert …` |
+| Change a setting in `compose.yml` | [Change to `compose.yml`](../getting-started/quickstart.md#start-with-composeyml) first |
 
 ## Read the logs
 
@@ -21,6 +22,18 @@ docker compose logs --tail 100 woonalert
 
 For more detail, set `LOG_LEVEL: DEBUG` in `compose.yml` and run `docker compose up -d`. Woonalert hides the bot token in
 its logs, but names of homes are visible. Read the text before you share it.
+
+## The start says that port 8000 or the name is in use
+
+Another program uses port 8000, or an earlier try left a container. Remove that container, and start with another port, such as
+`8001`:
+
+```bash
+docker rm -f woonalert
+docker run -d --name woonalert --restart unless-stopped -p 127.0.0.1:8001:8000 -v woonalert-data:/data ghcr.io/diegoheer/woonalert:latest
+```
+
+Then open `http://localhost:8001`.
 
 ## The container is not healthy
 

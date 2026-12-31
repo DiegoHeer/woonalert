@@ -17,9 +17,11 @@ Did you start woonalert with one line? Remove that container first: `docker rm -
 
 This setup starts woonalert together with [Caddy](https://caddyserver.com), which gets the HTTPS certificate for you.
 You need a domain that points to your computer, and ports 80 and 443 open to it.
+On Windows, type `curl.exe` in place of `curl`.
 
 ```bash
-mkdir woonalert && cd woonalert
+mkdir woonalert
+cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/compose.yml
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
 ```

@@ -22,7 +22,7 @@ Met een andere bot heeft iedereen een nieuwe [uitnodiging](../use/invite.mdx) no
 
 ## Het token in een bestand
 
-Heb je instellingen liever in een bestand? Zet deze regels onder `environment` in `compose.yml`, met de gebruikersnaam van je
+Heb je instellingen liever in een bestand? Zet deze regels onder `environment` in [`compose.yml`](quickstart.md#begin-met-composeyml), met de gebruikersnaam van je
 bot zonder `@`:
 
 ```yaml
@@ -54,6 +54,6 @@ installatie op hetzelfde token werken ze allebei niet goed.
 Woonalert kan je laten weten dat een woningsite twee keer achter elkaar niet werkte, en wanneer hij het weer doet.
 
 1. Stuur een bericht naar [@userinfobot](https://t.me/userinfobot) of een bot die daarop lijkt. Je krijgt je chatnummer.
-2. Zet dat nummer in `ADMIN_CHAT_ID` in `compose.yml`.
+2. Zet dat nummer in `ADMIN_CHAT_ID` in [`compose.yml`](quickstart.md#begin-met-composeyml).
 3. Stuur één bericht naar je eigen bot. Anders mag hij jou niet schrijven.
 4. Voer `docker compose up -d` uit.
