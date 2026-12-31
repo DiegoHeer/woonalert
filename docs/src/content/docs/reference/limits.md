@@ -12,6 +12,7 @@ Dit doet woonalert niet:
 - **Het kan een woning missen.** Een site kan uitvallen of veranderen, en een woning kan tussen twee controles komen en weer
   verdwijnen.
 - **Het leest niet alles.** Regels die het niet begrijpt, krijg je als waarschuwing. Lees de pagina van de woning.
+- **Het kent de reistijd niet.** De afstand tot een belangrijke plek is een rechte lijn.
 - **Het werkt alleen in Telegram.** Er zijn geen e-mails en er is geen app.
 - **Er is één soort beheerder.** Elke beheerder kan alles zien en wijzigen.
 - **Het draait één keer.** Eén database, één container. Je kunt er geen twee naast elkaar draaien.

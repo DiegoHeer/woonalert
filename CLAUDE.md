@@ -26,7 +26,7 @@ clips/    films the panel and the story for the website and the README
 1. `provider_id` stays `pocket-id` for every login server. It is in the callback address, so a change breaks the
    login of each install.
 2. The bot and the web server are two processes on one SQLite file. Change what a person
-   wants (towns, rent, household) only through `save_and_judge`, else the bot can send a home that fitted only the
+   wants (towns, rent, household, places) only through `save_and_judge` or `judging_after`, else the bot can send a home that fitted only the
    old settings.
 3. A value that a site does not give is `None`, never a guess. For the town, rent and bedrooms,
    the person then gets a warning to check it.
