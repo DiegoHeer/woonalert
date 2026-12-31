@@ -2,6 +2,7 @@
 
 from html import escape
 
+from django.db import transaction
 from django.utils.translation import gettext as _
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
@@ -76,6 +77,8 @@ def pick_address(person: Person, kind: str, id: str) -> Screen:
 
 
 def save_location(person: Person, latitude: float, longitude: float, name: str) -> Screen:
+    if not is_asking_address(person):
+        return list_places(person, _("First tap what it is."))
     return _save(person, person.asking.removeprefix(ADDRESS), name, latitude, longitude)
 
 
@@ -84,11 +87,10 @@ def show_place(person: Person, pk: str) -> Screen:
     title = next((_title(place, number) for place, number in person.numbered_places() if place.pk == int(pk)), None)
     if not title:
         return list_places(person)
-    buttons = [
-        _button(_("Remove place"), f"place_remove:{pk}"),
-        _button(_("Add another"), LIST),
-        _button(_("Done"), "places_done"),
-    ]
+    buttons = [_button(_("Remove place"), f"place_remove:{pk}")]
+    if person.places.count() < MOST_PLACES:
+        buttons.append(_button(_("Add another"), LIST))
+    buttons.append(_button(_("Done"), "places_done"))
     return Screen(escape(title), InlineKeyboardMarkup(rows(buttons, 2)))
 
 
@@ -97,6 +99,7 @@ def remove_place(person: Person, pk: str) -> Screen:
     return list_places(person)
 
 
+@transaction.atomic
 def _save(person: Person, kind: str, name: str, latitude: float, longitude: float) -> Screen:
     if kind not in Place.Kind.values:
         return list_places(person)

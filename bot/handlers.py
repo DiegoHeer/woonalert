@@ -13,6 +13,7 @@ from telegram.error import BadRequest
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes, MessageHandler, filters
 
 from bot import places
+from bot.jobs import in_background
 from bot.render import home_buttons, list_messages
 from bot.screen import Screen
 from bot.setup import answer, ask, finish_places, finish_towns, settings_screen, toggle_site, toggle_town
@@ -22,6 +23,7 @@ from people.models import Person
 
 PRIVATE = Screen("This bot is private. You need an invite link. / Deze bot is privé. Je hebt een uitnodiging nodig.")
 
+Threads = Callable[[Callable[..., Any]], Callable[..., Any]]
 Handler = Callable[[Update, ContextTypes.DEFAULT_TYPE], Coroutine[Any, Any, None]]
 
 
@@ -29,10 +31,11 @@ def add_handlers(app: Application) -> None:
     private = filters.ChatType.PRIVATE
     for command, action in COMMANDS.items():
         app.add_handler(CommandHandler(command, _on_message(action), filters=private))
-    app.add_handler(MessageHandler(private & filters.TEXT, _on_message(_typed)))
+    app.add_handler(MessageHandler(private & filters.TEXT, _on_text))
     location = private & filters.LOCATION & filters.UpdateType.MESSAGE  # a live location sends an edit at each move
     app.add_handler(MessageHandler(location, _on_message(_located)))
-    app.add_handler(CallbackQueryHandler(_on_tap))
+    app.add_handler(CallbackQueryHandler(_on_tap(in_background), pattern="^place_pick:", block=False))
+    app.add_handler(CallbackQueryHandler(_on_tap(sync_to_async)))
     app.add_error_handler(_log_error)
 
 
@@ -89,7 +92,7 @@ def _typed(person: Person, message: Message) -> list[Screen]:
 
 
 def _located(person: Person, message: Message) -> list[Screen]:
-    if not places.is_asking_address(person):
+    if not places.is_asking(person):
         return _help(person, message)
     name = message.venue.title if message.venue else ""
     return [places.save_location(person, message.location.latitude, message.location.longitude, name)]
@@ -146,8 +149,7 @@ TAPS: dict[str, Callable[..., Screen]] = {
 }
 
 
-def _on_message(action: Callable[[Person, Message], list[Screen]]) -> Handler:
-    @sync_to_async
+def _on_message(action: Callable[[Person, Message], list[Screen]], in_thread: Threads = sync_to_async) -> Handler:
     def screens(chat_id: int, message: Message) -> list[Screen]:
         person = _find(chat_id) or _join(chat_id, message.text or "")
         if not person:
@@ -156,7 +158,7 @@ def _on_message(action: Callable[[Person, Message], list[Screen]]) -> Handler:
             return action(person, message)
 
     async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-        for screen in await screens(update.effective_chat.id, update.effective_message):
+        for screen in await in_thread(screens)(update.effective_chat.id, update.effective_message):
             await context.bot.send_message(
                 update.effective_chat.id,
                 screen.text,
@@ -168,24 +170,39 @@ def _on_message(action: Callable[[Person, Message], list[Screen]]) -> Handler:
     return handle
 
 
-async def _on_tap(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> None:
-    query = update.callback_query
-    screen = await _tapped(update.effective_chat.id, query.data)
-    with suppress(BadRequest):  # Telegram refuses a late answer, but the tap still counts
-        await query.answer(screen.alert, show_alert=bool(screen.alert))
-    if screen.alert:
-        return
-    try:
-        if screen.text:
-            await query.edit_message_text(screen.text, reply_markup=screen.keyboard, parse_mode=ParseMode.HTML)
-        else:
-            await query.edit_message_reply_markup(screen.keyboard)
-    except BadRequest as error:
-        if "not modified" not in str(error):
-            raise
+async def _on_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """An address search can be slow, so only the person who asked waits for it."""
+    if await sync_to_async(_wants_search)(update.effective_chat.id):
+        context.application.create_task(_on_message(_typed, in_background)(update, context), update)
+    else:
+        await _on_message(_typed)(update, context)
 
 
-@sync_to_async
+def _wants_search(chat_id: int) -> bool:
+    person = _find(chat_id)
+    return person is not None and places.is_asking_address(person)
+
+
+def _on_tap(in_thread: Threads) -> Handler:
+    async def handle(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> None:
+        query = update.callback_query
+        screen = await in_thread(_tapped)(update.effective_chat.id, query.data)
+        with suppress(BadRequest):  # Telegram refuses a late answer, but the tap still counts
+            await query.answer(screen.alert, show_alert=bool(screen.alert))
+        if screen.alert:
+            return
+        try:
+            if screen.text:
+                await query.edit_message_text(screen.text, reply_markup=screen.keyboard, parse_mode=ParseMode.HTML)
+            else:
+                await query.edit_message_reply_markup(screen.keyboard)
+        except BadRequest as error:
+            if "not modified" not in str(error):
+                raise
+
+    return handle
+
+
 def _tapped(chat_id: int, data: str) -> Screen:
     person = _find(chat_id)
     if not person:

@@ -84,6 +84,9 @@ msgstr "Opnieuw proberen"
 msgid "Which one is right?"
 msgstr "Welke klopt?"
 
+msgid "First tap what it is."
+msgstr "Tik eerst aan wat het is."
+
 msgid "Remove place"
 msgstr "Plek verwijderen"
 

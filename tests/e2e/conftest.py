@@ -63,8 +63,7 @@ class Chat:
         return self._act({"message": self._message(text) | {"entities": entities}})
 
     def tap(self, data: str) -> str:
-        callback = {"id": "1", "from": self._user(), "chat_instance": "1", "data": data}
-        return self._act({"callback_query": callback | {"message": self._message("old")}})
+        return self._act(self._tapped(data))
 
     def send_location(self, latitude: float, longitude: float) -> str:
         message = self._message("") | {"location": {"latitude": latitude, "longitude": longitude}}
@@ -83,10 +82,23 @@ class Chat:
         calls = json.load(urlopen(self.server + "calls"))
         return [call for call in calls if call.get("chat_id") == str(self.chat_id) and "text" in call]
 
-    def _act(self, content: dict) -> str:
-        before = len(self.received())
+    def say_without_waiting(self, text: str) -> None:
+        self._push({"message": self._message(text)})
+
+    def tap_without_waiting(self, data: str) -> None:
+        self._push(self._tapped(data))
+
+    def _tapped(self, data: str) -> dict:
+        callback = {"id": "1", "from": self._user(), "chat_instance": "1", "data": data}
+        return {"callback_query": callback | {"message": self._message("old")}}
+
+    def _push(self, content: dict) -> None:
         update = json.dumps({"update_id": next(self.numbers)} | content).encode()
         urlopen(Request(self.server + "update", data=update))
+
+    def _act(self, content: dict) -> str:
+        before = len(self.received())
+        self._push(content)
         assert wait_until(lambda: len(self.received()) > before, seconds=15)
         return self.received()[-1]
 

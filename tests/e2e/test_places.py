@@ -63,6 +63,23 @@ def test_search_problems_do_not_stop_the_chat(app: App):
     assert "💼 Work: Location" in chat.send_location(51.92272076, 4.47920127)
 
 
+def test_a_slow_search_does_not_keep_others_waiting(app: App):
+    (slow, _), (quick, _) = joined(app, 7107), joined(app, 7108)
+    slow.tap("place_new:work")
+    slow.say_without_waiting("traag")
+    assert "/settings" in quick.say("/help")
+    assert "Which one is right?" not in slow.received()
+    assert wait_until(lambda: "Which one is right?" in slow.received(), seconds=15)
+
+
+def test_many_quick_taps_save_one_place(app: App):
+    chat, person = joined(app, 7109)
+    for _ in range(6):
+        chat.tap_without_waiting("place_pick:work:adr-2b8ff43ab15e2797010d826e22b3ff80")
+    assert wait_until(lambda: len(chat.received()) == 6, seconds=15)
+    assert app.shell(f"from people.models import Place; print(Place.objects.filter(person_id={person}).count())") == "1"
+
+
 def test_admin_sees_the_places_and_they_survive_a_restart(app: App):
     chat, person = joined(app, 7104)
     add_work(chat)

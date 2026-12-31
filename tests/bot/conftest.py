@@ -1,3 +1,4 @@
+import asyncio
 import json
 from collections.abc import Callable
 from decimal import Decimal
@@ -5,7 +6,7 @@ from itertools import count
 from typing import Any
 
 import pytest
-from asgiref.sync import async_to_sync
+from asgiref.sync import async_to_sync, sync_to_async
 from telegram import Update
 from telegram.request import HTTPXRequest
 
@@ -88,6 +89,7 @@ class Phone:
             app = build_app()
             await app.initialize()
             await app.process_update(Update.de_json({"update_id": next(self.numbers)} | content, app.bot))
+            await asyncio.gather(*asyncio.all_tasks() - {asyncio.current_task()})  # what runs without blocking
             await app.shutdown()
 
         async_to_sync(process)()
@@ -109,6 +111,7 @@ class Phone:
 @pytest.fixture
 def telegram(monkeypatch) -> FakeTelegram:
     fake = FakeTelegram()
+    monkeypatch.setattr("bot.handlers.in_background", sync_to_async)  # another thread cannot see the test database
     monkeypatch.setattr(env, "telegram_bot_token", "1:test")
     monkeypatch.setattr(env, "telegram_bot_name", "test_bot")
     monkeypatch.setattr(

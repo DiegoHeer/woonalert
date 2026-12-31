@@ -9,7 +9,7 @@ from bot.render import describe, distances, home_message, list_messages
 from homes.models import Match
 from homes.rules import Note
 from sites.base import Allocation
-from tests.bot.conftest import add_place
+from tests.bot.conftest import add_match, add_place
 
 NEAR = {"latitude": 51.91374023, "longitude": 4.43329391}
 FAR = {"latitude": 51.84334913, "longitude": 4.31420062}
@@ -148,7 +148,7 @@ def test_distance_in_dutch(person, add_home):
         assert distances(Match(person=person, home=add_home(**NEAR))) == "💼 Werk 3,3 km"
 
 
-@pytest.mark.parametrize(("exact", "shown"), [(14.36, "14 km"), (9.94, "9.9 km"), (9.96, "10 km")])
+@pytest.mark.parametrize(("exact", "shown"), [(14.36, "14 km"), (14.9, "15 km"), (9.94, "9.9 km"), (9.96, "10 km")])
 def test_far_distances_have_no_decimals(person, add_home, monkeypatch, exact, shown):
     monkeypatch.setattr("bot.render.kilometres", lambda *_points: exact)
     add_place(person)
@@ -175,6 +175,14 @@ def test_list_shows_the_distance_of_each_home(person, add_home):
     add_place(person)
     match = Match(person=person, home=add_home(**NEAR), fits=True)
     assert list_messages([match], "Homes")[0][0].splitlines()[-1] == "💼 Work 3.3 km"
+
+
+def test_a_list_asks_the_places_once(person, add_home, django_assert_num_queries):
+    add_place(person)
+    for _ in range(3):
+        add_match(person, add_home(**NEAR))
+    with django_assert_num_queries(2):  # the homes, and the places
+        list_messages(person.matches.select_related("home"), "Homes")
 
 
 def test_long_list_with_five_places_is_split_too(person, add_home):

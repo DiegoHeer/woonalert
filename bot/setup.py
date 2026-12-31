@@ -130,6 +130,8 @@ def finish_towns(person: Person) -> Screen:
 def finish_places(person: Person) -> Screen:
     if person.setup_done or not is_asking(person):
         return settings_screen(person)
+    if not person.municipalities:
+        return ask(person, "municipalities", _("Choose at least one town."))
     save_and_judge(person, setup_done=True, active=True, asking="")
     done = _("Done! 🎉 I send you a message when a home fits you. Homes that are online now come first.")
     return Screen(lines(done, _("Change your settings with /settings."), _admin_note()))

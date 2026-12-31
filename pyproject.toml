@@ -31,7 +31,11 @@ python_files = ["test_*.py"]
 testpaths = ["tests"]
 addopts = "-m 'not e2e'"
 env = ["DEBUG=true"]
-filterwarnings = ["ignore::telegram.warnings.PTBDeprecationWarning", "ignore:No directory at:UserWarning"]
+filterwarnings = [
+    "ignore::telegram.warnings.PTBDeprecationWarning",
+    "ignore:No directory at:UserWarning",
+    "ignore:Tasks created via:telegram.warnings.PTBUserWarning",
+]
 markers = ["e2e: runs against the real Docker image (make verify)"]
 
 [dependency-groups]

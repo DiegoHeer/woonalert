@@ -192,3 +192,25 @@ def test_text_after_the_place_is_saved_is_no_address(phone, person, addresses):
 
 def test_wrong_kind_shows_the_list(phone, person):
     assert "important" in phone.tap("place_new:moon")
+
+
+def test_no_add_button_when_five_places_are_saved(phone, person):
+    places = [add_place(person, "school") for _ in range(5)]
+    phone.tap(f"place:{places[0].pk}")
+    assert "places" not in phone.buttons
+    phone.tap(f"place_remove:{places[1].pk}")
+    phone.tap(f"place:{places[0].pk}")
+    assert "places" in phone.buttons
+
+
+def test_setup_without_a_town_does_not_end(phone):
+    person = add_person(setup_done=False, asking="places", municipalities=[])
+    assert "at least one town" in phone.tap("places_done")
+    assert not Person.objects.get(pk=person.pk).setup_done
+
+
+def test_location_before_the_kind_says_to_tap_a_kind(phone):
+    person = add_person(setup_done=False, asking="places")
+    assert "First tap what it is" in phone.send_location(*SCHOOL)
+    assert "place_new:work" in phone.buttons
+    assert not person.places.exists()

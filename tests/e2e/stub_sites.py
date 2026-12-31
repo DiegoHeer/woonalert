@@ -1,6 +1,7 @@
 """Serves the saved site answers and one address, so end-to-end tests never touch the real services."""
 
 import json
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -37,8 +38,10 @@ def rijnmond(question: dict) -> dict:
 
 
 def addresses(question: dict[str, list[str]]) -> tuple[dict, int]:
-    """`storing` is Dutch for a breakdown, and `niets` for nothing."""
+    """`storing` is Dutch for a breakdown, `niets` for nothing, and `traag` for slow."""
     text = question.get("q", [""])[0]
+    if "traag" in text:
+        time.sleep(3)
     if "storing" in text:
         return {}, 500
     return {"response": {"docs": [] if "niets" in text else [COOLSINGEL]}}, 200

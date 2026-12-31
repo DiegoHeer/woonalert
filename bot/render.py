@@ -3,6 +3,7 @@ from decimal import Decimal
 from html import escape
 from typing import Any
 
+from django.db.models import prefetch_related_objects
 from django.utils import timezone
 from django.utils.formats import date_format, number_format
 from django.utils.translation import gettext as _
@@ -106,6 +107,8 @@ def home_buttons(match: Match) -> InlineKeyboardMarkup:
 def list_messages(matches: Iterable[Match], title: str) -> list[tuple[str, list[Match]]]:
     """Put many homes in as few messages as Telegram allows."""
     messages: list[tuple[str, list[Match]]] = []
+    matches = list(matches)
+    prefetch_related_objects(matches, "person__places")
     for match in matches:
         line = _list_line(match)
         if not messages or len(messages[-1][0]) + len(line) + 2 > MAX_MESSAGE:
@@ -137,8 +140,8 @@ def distances(match: Match) -> str:
 
 
 def _kilometres(distance: float) -> str:
-    rounded = round(distance, 1)
-    return _("%(distance)s km") % {"distance": number_format(rounded, decimal_pos=1 if rounded < 10 else 0)}
+    decimals = 1 if round(distance, 1) < 10 else 0
+    return _("%(distance)s km") % {"distance": number_format(round(distance, decimals), decimal_pos=decimals)}
 
 
 def _list_line(match: Match) -> str:
