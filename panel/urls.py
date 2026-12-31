@@ -1,6 +1,6 @@
 from django.urls import path
 
-from panel import homes, people, views
+from panel import homes, people, telegram, views
 
 urlpatterns = [
     path("", views.today, name="today"),
@@ -12,6 +12,7 @@ urlpatterns = [
     path("people/<int:pk>/invite/", people.invite, name="invite"),
     path("people/<int:pk>/delete/", people.delete_person, name="delete_person"),
     path("homes/", homes.homes, name="homes"),
+    path("telegram/", telegram.telegram, name="telegram"),
     path("logout/", views.log_out, name="log_out"),
     path("logged-out/", views.logged_out, name="logged_out"),
 ]

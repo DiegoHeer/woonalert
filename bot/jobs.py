@@ -10,6 +10,7 @@ from loguru import logger
 from telegram import Bot
 from telegram.ext import Application, ContextTypes
 
+from bot.account import account
 from bot.delivery import deliver
 from bot.notify import try_to_send
 from config.env import env
@@ -32,6 +33,7 @@ def schedule(app: Application) -> None:
             app.job_queue.run_daily(job, at, name=job.__name__, job_kwargs=ON_TIME)
 
     app.job_queue.run_repeating(heartbeat, 60, first=1, job_kwargs=ON_TIME)
+    app.job_queue.run_repeating(restart_on_new_token, 5, first=5, job_kwargs=ON_TIME)
     app.job_queue.run_repeating(deliver_homes, env.delivery_seconds, first=1, job_kwargs=ON_TIME)
     daily(check_sites, *CHECK_TIMES)
     daily(repeat_evening_check, *REPEAT_TIMES)
@@ -41,6 +43,13 @@ def schedule(app: Application) -> None:
 
 async def heartbeat(_context: ContextTypes.DEFAULT_TYPE) -> None:
     beat()
+
+
+async def restart_on_new_token(context: ContextTypes.DEFAULT_TYPE) -> None:
+    """The runbot command sees the new token, and starts again."""
+    now = await sync_to_async(account)()
+    if now and now.token != context.bot.token:
+        context.application.stop_running()
 
 
 async def deliver_homes(context: ContextTypes.DEFAULT_TYPE) -> None:

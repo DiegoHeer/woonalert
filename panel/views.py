@@ -4,6 +4,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
+from bot.account import account
 from homes.checking import run_check
 from homes.overview import person_weeks, week_days
 from panel.today import Day, last_homes_sent, site_days, status_lines, title
@@ -11,6 +12,8 @@ from sites.registry import READERS
 
 
 def today(request: HttpRequest) -> HttpResponse:
+    if account() is None:
+        return redirect("telegram")
     day = Day.chosen(request.GET.get("day", ""))
     sites = site_days(day)
     shown = {

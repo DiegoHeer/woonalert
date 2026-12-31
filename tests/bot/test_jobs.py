@@ -28,7 +28,7 @@ AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 
 def run_job(job) -> None:
     async def run() -> None:
-        app = build_app()
+        app = build_app("1:test")
         await app.initialize()
         await job(SimpleNamespace(bot=app.bot))
         await app.shutdown()
@@ -57,7 +57,7 @@ def checks(monkeypatch) -> dict[str, bool]:
 
 
 def test_check_times(telegram):
-    app = build_app()
+    app = build_app("1:test")
     jobs.schedule(app)
     times = {
         (str(field[5]), str(field[6]))
@@ -123,7 +123,7 @@ def test_old_homes_are_deleted(telegram, add_home):
 
 def start_bot() -> None:
     async def start() -> None:
-        app = build_app()
+        app = build_app("1:test")
         await app.initialize()
         await app.post_init(app)
         await app.shutdown()

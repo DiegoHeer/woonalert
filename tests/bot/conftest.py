@@ -86,7 +86,7 @@ class Phone:
 
     def _receive(self, content: dict) -> None:
         async def process() -> None:
-            app = build_app()
+            app = build_app("1:test")
             await app.initialize()
             await app.process_update(Update.de_json({"update_id": next(self.numbers)} | content, app.bot))
             await asyncio.gather(*asyncio.all_tasks() - {asyncio.current_task()})  # what runs without blocking

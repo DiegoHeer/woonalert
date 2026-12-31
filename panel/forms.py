@@ -81,6 +81,10 @@ class PersonForm(forms.ModelForm):
         return numbers[0], numbers[-1]
 
 
+class TokenForm(forms.Form):
+    token = forms.CharField(label="Token", widget=forms.TextInput({"autocomplete": "off", "spellcheck": "false"}))
+
+
 class NewPersonForm(forms.ModelForm):
     class Meta:
         model = Person

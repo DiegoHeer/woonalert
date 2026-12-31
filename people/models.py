@@ -5,7 +5,7 @@ from itertools import count
 from django.core.exceptions import ImproperlyConfigured
 from django.db import models
 
-from config.env import env
+from bot.account import account
 from homes.distance import Point
 from homes.rules import PlaceLimit, Preferences
 
@@ -49,11 +49,14 @@ class Person(models.Model):
 
     def invite(self) -> str:
         """Make a new invite link. It works once, stops older links, and can move a person to another chat."""
-        if not env.telegram_bot_name:
+        bot = account()
+        if bot is None:
+            raise ImproperlyConfigured("connect your Telegram bot first")
+        if not bot.name:
             raise ImproperlyConfigured("Set TELEGRAM_BOT_NAME")
         self.invite_token = secrets.token_urlsafe(16)
         self.save(update_fields=["invite_token"])
-        return f"https://t.me/{env.telegram_bot_name}?start={self.invite_token}"
+        return f"https://t.me/{bot.name}?start={self.invite_token}"
 
     def numbered_places(self) -> list[tuple[Place, int | None]]:
         """Each place, with a number when the person has more places of that kind."""

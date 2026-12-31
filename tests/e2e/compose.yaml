@@ -20,17 +20,14 @@ services:
       ADDRESS_URL: http://sites:9000/address
     volumes: ["data:/data"]
     ports: ["127.0.0.1:18000:8000"]
-  # An install without a login server. It has its own Telegram, else the two bots take each other's messages.
+  # A new install: no login server, no secret key and no bot token. It has its own Telegram, else the two bots take each other's messages.
   password-app:
     image: woonalert:e2e
     pull_policy: never
     depends_on: [app]
     restart: unless-stopped
     environment:
-      DJANGO_SECRET_KEY: e2e-only
       TELEGRAM_API_URL: http://telegram-2:9001
-      TELEGRAM_BOT_TOKEN: "1:e2e"
-      TELEGRAM_BOT_NAME: e2e_bot
       APP_URL: http://panel.test:18003
       RIJNMOND_URL: http://sites:9000/rijnmond
       HAAGLANDEN_URL: http://sites:9000/haaglanden
