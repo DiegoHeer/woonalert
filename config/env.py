@@ -21,5 +21,10 @@ class Env(BaseSettings):
     rijnmond_url: str = "https://housing.mesh-router.embracecloud.nl/graphql"
     haaglanden_url: str = "https://woonnethaaglanden-aanbodapi.zig365.nl/api/v1/actueel-aanbod"
 
+    @property
+    def uses_login_server(self) -> bool:
+        """One setting is enough, so a half-filled login server never opens the password setup."""
+        return bool(self.oidc_server_url or self.oidc_client_id)
+
 
 env = Env()
