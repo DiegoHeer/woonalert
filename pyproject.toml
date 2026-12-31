@@ -1,6 +1,6 @@
 [project]
 name = "woonalert"
-version = "0.3.0"
+version = "0.4.0"
 description = "Telegram alerts for rental homes that fit you"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
