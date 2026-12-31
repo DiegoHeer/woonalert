@@ -11,7 +11,7 @@ Nobody can use the bot without an invite. You make invites in the admin panel.
 3. Press **Save and make invite link**.
 4. Press **Copy** and send the link to the person. You see it only now.
 
-The person opens the link in Telegram and presses **Start**. The bot then asks [a few questions](setup.md).
+The person opens the link in Telegram and presses **Start**. The bot then asks [a few questions](setup.mdx).
 
 ## Good to know
 
