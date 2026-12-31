@@ -6,7 +6,7 @@ from threading import Event, Thread
 import pytest
 from django.utils import timezone
 
-from homes.checking import delete_old_homes, failures_in_a_row, one_at_a_time, rejudge, run_check
+from homes.checking import delete_old_homes, failures_in_a_row, one_at_a_time, rejudge, run_check, save_and_judge
 from homes.models import Home, Match, SiteCheck
 from people.models import Person
 from sites.base import Allocation, Found, HomeData, SiteError, SiteReader
@@ -278,3 +278,13 @@ def test_checks_of_one_site_wait_for_each_other(settings, tmp_path):
         assert started["other"].wait(5)
         assert not started["fake"].wait(0.3)
     assert started["fake"].wait(5)
+
+
+def test_a_change_is_not_saved_when_its_homes_cannot_be_judged(person, monkeypatch):
+    def crash(*_args) -> None:
+        raise RuntimeError
+
+    monkeypatch.setattr("homes.checking._judge", crash)
+    with pytest.raises(RuntimeError):
+        save_and_judge(person, max_rent=500)
+    assert Person.objects.get().max_rent != 500

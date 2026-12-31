@@ -14,7 +14,7 @@ from telegram.ext import Application, CallbackQueryHandler, CommandHandler, Cont
 
 from bot.render import home_buttons, list_messages
 from bot.setup import Screen, answer, ask, finish_towns, settings_screen, toggle_site, toggle_town
-from homes.checking import rejudge
+from homes.checking import save_and_judge
 from homes.models import Match
 from people.models import Person
 
@@ -90,9 +90,7 @@ def _confirm_delete(person: Person, choice: str) -> Screen:
 
 
 def _resume(person: Person) -> Screen:
-    person.active = True
-    person.save(update_fields=["active"])
-    rejudge(person)
+    save_and_judge(person, active=True)
     return settings_screen(person)
 
 
