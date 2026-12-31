@@ -379,3 +379,10 @@ def test_place_of_another_person_is_not_deleted(telegram, panel):
     person, place = add_person(1), add_place(add_person(2))
     assert panel.post(f"/people/{person.pk}/places/{place.pk}/delete/").status_code == 404
     assert place.person.places.exists() and not telegram.sent()
+
+
+@pytest.mark.parametrize(("limit", "words"), [(5, True), (None, False)])
+def test_question_before_deleting_speaks_of_a_limit_only_when_there_is_one(panel, limit, words):
+    person = add_person()
+    page = f"/people/{person.pk}/places/{add_place(person, limit=limit).pk}/delete/"
+    assert ("limit" in text_of(panel.get(page))) == words

@@ -80,7 +80,7 @@ def delete_place(request: HttpRequest, pk: int, place_pk: int) -> HttpResponse:
     if not place:
         raise Http404
     if request.method != "POST":
-        shown = {"page": "people", "person": person, "place": place_text(place, number)}
+        shown = {"page": "people", "person": person, "place": place, "text": place_text(place, number)}
         return render(request, "panel/delete_place.html", shown)
     _tell(request, person, place_removed_text(person, place, number))
     with judging_after(person):

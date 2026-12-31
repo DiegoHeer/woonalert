@@ -192,8 +192,8 @@ summary { width: fit-content; padding-block: 8px; color: var(--leaf); font-weigh
 .narrow .actions { display: flex; }
 .invite { display: grid; gap: 10px; }
 .invite div { display: flex; gap: 10px; }
-.actions-card { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; }
-.actions-card > p { grid-column: 1 / -1; }
+.actions-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
+.actions-card > p { flex-basis: 100%; }
 .actions-card .danger { border-color: currentcolor; }
 .actions-card, .invite, .edit, .save { width: 100%; max-width: 800px; }
 .edit > form { display: grid; gap: 36px; }
@@ -237,7 +237,6 @@ summary { width: fit-content; padding-block: 8px; color: var(--leaf); font-weigh
   .photo { height: 76px; }
   .person-row { grid-template-columns: 1fr auto; gap: 8px 14px; }
   .person-row > p:first-of-type { grid-column: 1 / -1; grid-row: 2; }
-  .actions-card { grid-template-columns: minmax(0, 1fr); }
   .save { margin-bottom: -34px; }
   .save p { flex-basis: 100%; }
 }
