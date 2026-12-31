@@ -23,18 +23,6 @@ def short_site_name(code: str) -> str:
     return site_name(code).removeprefix("Woonnet ")
 
 
-def in_words(notes: list[dict[str, Any]]) -> str:
-    return " · ".join(describe(Note(**note)) for note in notes)
-
-
-def result(match: Match) -> str:
-    if match.sent_at:
-        return _sent(match)
-    if match.fits:
-        return "Not sent: the home is gone" if match.home.gone else "Not sent yet"
-    return "Hidden: " + in_words(match.reasons)
-
-
 def sent_to(matches: Iterable[Match]) -> list[tuple[str, str]]:
     """The names of the people, for each moment that the home was sent."""
     names = defaultdict(list)

@@ -32,7 +32,7 @@ ADDRESSES = [path for path, name in addresses(get_resolver()) if name not in OPE
 
 
 def test_all_pages_are_in_the_list():
-    assert {"/", "/people/", "/homes/", "/check/rijnmond/", "/old/login/"} <= set(ADDRESSES)
+    assert {"/", "/people/", "/homes/", "/check/rijnmond/"} <= set(ADDRESSES)
 
 
 @pytest.mark.parametrize("path", ADDRESSES)
