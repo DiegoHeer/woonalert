@@ -16,6 +16,7 @@ All times are Dutch time.
 
 - a picture, the address and the town
 - the basic rent, the number of bedrooms, and how the home is given away, such as by lottery
+- how far it is from your [important places](setup.mdx#important-places), if you added them
 - the last moment to react, if the bot knows it. If not, look at the housing site
 - ✅ "Fits your settings", or ⚠️ with what you must check yourself
 - ℹ️ when other people go first

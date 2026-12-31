@@ -12,6 +12,7 @@ For each person:
 
 - the name that the admin gave, the language and the number of the Telegram chat
 - the settings: towns, highest rent, bedrooms, household, children, income and birth year
+- the important places: what it is, the address or the name, and the point on the map
 - the homes that were compared with these settings, and the answers "I applied" and "Not for me"
 
 For each admin: the details that the login server sends, such as the e-mail address, name, user name, picture address and
@@ -24,11 +25,13 @@ safe.
 
 ## Who can see it
 
-- **Every admin** can see and change all settings of each person, income and birth year included. The bot says so during
-  the setup.
+- **Every admin** can see and change all settings of each person, income and birth year included. They can also see the
+  important places. The bot says so during the setup.
 - **Telegram** carries the messages. Chats with bots have no end-to-end encryption, so Telegram can read them.
 - **The housing sites** see that your computer asks for the list of homes. They do not see for whom.
   The panel loads the pictures of homes from them, so they also see the IP address of an admin who opens the panel.
+- **PDOK**, the map service of the Dutch government, gets the address that a person types for an important place. It sees
+  that your computer asks, and not for whom. A location that a person sends does not go to PDOK.
 
 The pictures in the messages come from the housing sites, through Telegram.
 

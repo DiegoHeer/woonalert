@@ -143,8 +143,8 @@ def settings_screen(person: Person) -> Screen:
         InlineKeyboardButton(f"{question.label}: {_current(person, field)}", callback_data=f"ask:{field}")
         for field, question in QUESTIONS.items()
     ]
-    places = f"{_('Important places')}: {person.places.count()}"
-    buttons.append(InlineKeyboardButton(places, callback_data="places"))
+    places = _("Important places")
+    buttons.append(InlineKeyboardButton(f"{places}: {person.places.count()}", callback_data="places"))
     text = _("These are your settings. Tap one to change it.")
     return Screen(lines(text, _admin_note()), InlineKeyboardMarkup(rows(buttons, 1)))
 

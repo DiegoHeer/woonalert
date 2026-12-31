@@ -16,6 +16,7 @@ Alle tijden zijn Nederlandse tijd.
 
 - een foto, het adres en de plaats
 - de kale huur, het aantal slaapkamers en hoe de woning wordt toegewezen, bijvoorbeeld door loting
+- hoe ver het is van je [belangrijke plekken](setup.mdx#belangrijke-plekken), als je die hebt toegevoegd
 - het laatste moment om te reageren, als de bot dat weet. Zo niet, kijk dan op de woningsite
 - ✅ "Past bij je instellingen", of ⚠️ met wat je zelf moet controleren
 - ℹ️ als andere mensen voorgaan

@@ -16,6 +16,8 @@
 
 - **Only homes that fit.** Each person sets their towns, highest rent, household, income and age in the chat, in English or
   Dutch. [Shown or hidden](https://diegoheer.github.io/woonalert/en/reference/shown-or-hidden/)
+- **How far is it?** Add your work, a school or another place, and each message shows the distance.
+  [Important places](https://diegoheer.github.io/woonalert/en/use/setup/#important-places)
 - **Eight checks a day.** The last one is just after 20:00, when the DirectKans homes appear.
   [The messages](https://diegoheer.github.io/woonalert/en/use/alerts/)
 - **Honest about doubt.** When the bot is not sure, you get the home with a warning.
