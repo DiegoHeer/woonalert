@@ -1,0 +1,3 @@
+{$WOONALERT_DOMAIN} {
+	reverse_proxy woonalert:8000
+}
