@@ -123,6 +123,14 @@ def test_rules_that_come_with_the_list_are_updated(site, person):
     assert not Match.objects.get().fits
 
 
+def test_next_check_adds_the_position_to_a_stored_home(site):
+    run_check("fake")
+    site.homes = [replace(HOME, latitude=51.9, longitude=4.4)]
+    run_check("fake")
+    home = Home.objects.get()
+    assert (home.latitude, home.longitude) == (51.9, 4.4)
+
+
 def test_missing_home_goes_offline_and_can_return(site, person):
     run_check("fake")
     site.homes = [OTHER]

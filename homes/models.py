@@ -32,6 +32,8 @@ class Home(models.Model):
     published_at = models.DateTimeField(null=True)
     closes_at = models.DateTimeField(null=True)
     photo_url = models.URLField(max_length=500, null=True)
+    latitude = models.FloatField(null=True)
+    longitude = models.FloatField(null=True)
 
     first_seen = models.DateTimeField(default=timezone.now)
     last_seen = models.DateTimeField(default=timezone.now, db_index=True)

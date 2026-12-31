@@ -16,6 +16,7 @@ from sites.base import (
     SiteReader,
     if_readable,
     parse_rows,
+    position,
     reading_answer,
     rent_or_unknown,
     request_json,
@@ -25,6 +26,7 @@ HOME_URL = "https://www.woonnetrijnmond.nl/nl-NL/aanbod/advertentie/"
 AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 PAGE_SIZE = 100
 MAX_PAGES = 20
+NICE_TO_HAVE = {"photos", "geoPosition"}
 UNKNOWN_CONDITION: Rule = {"name": "Onbekende voorwaarde"}
 
 HOMES_QUERY = """
@@ -37,7 +39,7 @@ query($first: Int, $after: String, $filter: HousingWherePublicationFilterInput) 
         unit {
           slug { value } basicRent { exact } numberOfBedrooms { exact } suitability
           photos(size: PRESENTATION) { edges { node { url } } }
-          location { addressLine1 addressLine2 }
+          location { addressLine1 addressLine2 geoPosition { latitude longitude } }
         }
       } }
     }
@@ -144,7 +146,7 @@ class Rijnmond(SiteReader):
             client, "POST", env.rijnmond_url, headers=headers, json={"query": query, "variables": variables}
         )
         with reading_answer():
-            errors = [error for error in answer.get("errors") or [] if "photos" not in (error.get("path") or [])]
+            errors = [error for error in answer.get("errors") or [] if NICE_TO_HAVE.isdisjoint(error.get("path") or [])]
             if errors:
                 raise SiteError(f"GraphQL: {errors[0].get('message')}")
             return answer["data"]
@@ -152,6 +154,7 @@ class Rijnmond(SiteReader):
     def _parse(self, row: dict) -> HomeData:
         unit = row["unit"]
         place = unit["location"]["addressLine2"]
+        point = unit["location"].get("geoPosition")
         group = unit["suitability"] or "NONE"
         allocation = ALLOCATIONS.get(row["allocationProcess"]["name"], Allocation.OTHER)
         published_at = datetime.fromisoformat(row["startTime"])
@@ -168,6 +171,7 @@ class Rijnmond(SiteReader):
             published_at=published_at,
             closes_at=_directkans_end(published_at) if allocation is Allocation.DIRECT_KANS else None,
             photo_url=if_readable(lambda: unit["photos"]["edges"][0]["node"]["url"]),
+            **position(lambda: (point["latitude"], point["longitude"])),
             **GROUPS.get(group, {"other_groups": (group.lower(),)}),
         )
 

@@ -24,7 +24,11 @@
                 "location": {
                   "addressLine1": "Ganzenhoek 30",
                   "addressLine2": "Spijkenisse",
-                  "addressLine3": "De Hoek, De Hoek-3, Spijkenisse"
+                  "addressLine3": "De Hoek, De Hoek-3, Spijkenisse",
+                  "geoPosition": {
+                    "latitude": 51.84334913,
+                    "longitude": 4.31420062
+                  }
                 },
                 "numberOfBedrooms": {
                   "exact": 3
@@ -259,7 +263,11 @@
                 "location": {
                   "addressLine1": "Mathenesserdijk 9",
                   "addressLine2": "Rotterdam",
-                  "addressLine3": "Delfshaven, Spangen, Rotterdam"
+                  "addressLine3": "Delfshaven, Spangen, Rotterdam",
+                  "geoPosition": {
+                    "latitude": 51.91374023,
+                    "longitude": 4.43329391
+                  }
                 },
                 "numberOfBedrooms": {
                   "exact": 0

@@ -694,7 +694,9 @@
           "type": "JPG",
           "uri": "/portal/uploads/dwelling/pictures/second.JPG"
         }
-      ]
+      ],
+      "latitude": 52.073,
+      "longitude": 4.404
     },
     {
       "id": 268697,
