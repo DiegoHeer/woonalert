@@ -1,0 +1,308 @@
+---
+import { WORDS } from "../../motion/bot-words";
+import Phone, { type Message } from "../motion/Phone.astro";
+import Player from "../motion/Player.astro";
+import { HOMES } from "./homes";
+
+const messages: Message[] = [
+  {
+    at: 0,
+    lines: [WORDS.towns.text],
+    keys: [
+      { words: "Delft", tap: 1.5, box: true },
+      { words: "Rijswijk", tap: 2.3, box: true },
+      { words: "Rotterdam", box: true },
+      { words: "Schiedam", box: true },
+      { words: WORDS.townsDone, tap: 3.1, wide: true },
+    ],
+  },
+  {
+    at: 3.4,
+    lines: [WORDS.rent.text],
+    keys: [{ words: WORDS.rent741 }, { words: WORDS.rent960, tap: 4.6 }, { words: WORDS.rent1264 }, { words: WORDS.noMaximum }],
+  },
+  { at: 5.1, lines: [WORDS.ready.text] },
+  {
+    at: 13.6,
+    picture: true,
+    lines: [
+      "🏠 <b>Voorbeeldstraat 12, Delft</b>",
+      `${WORDS.basicRent.text} · ${WORDS.bedrooms.text} · ${WORDS.lottery.text}`,
+      `✅ ${WORDS.fits.text}`,
+    ],
+    keys: [{ words: WORDS.open, tap: 16.6, wide: true }, { words: WORDS.applied }, { words: WORDS.notForMe }],
+  },
+];
+const steps = [
+  { label: "Say what you want", from: 0, show: 5 },
+  { label: "The bot checks two sites", from: 6, show: 10.6 },
+  { label: "What does not fit goes dark", from: 10.7, show: 12.7 },
+  { label: "You get the home that fits", from: 12.8, show: 15.6 },
+];
+---
+
+<Player name="story" seconds={20} still={15.6} steps={steps}>
+  <div class="frame" data-frame>
+    <div class="stage" data-stage>
+      <div class="sky"></div>
+      <div class="sky day" data-day></div>
+      <div class="ground"></div>
+      <div class="clock"><b data-clock>8:00</b><span data-says>You set it up once</span></div>
+      <div class="site rijnmond" data-site>Woonnet<small>Rijnmond</small></div>
+      <div class="site haaglanden" data-site>Woonnet<small>Haaglanden</small></div>
+      <div class="choices" data-choices>
+        <span>Your choices</span>
+        <p><b data-choice="1.5">Delft</b><b data-choice="2.3">Rijswijk</b></p>
+        <p><b data-choice="4.6">{WORDS.rent960.text}</b></p>
+      </div>
+      {HOMES.map((home, i) => (
+        <div class="home" data-home hidden>
+          <svg viewBox="0 0 78 92">
+            <path class="wall" d={i % 2 ? "M6 92V34L39 6l33 28v58z" : "M6 92V22h16V8h34v14h16v70z"}></path>
+            <rect class="window" x="27" y="42" width="24" height="26" rx="2"></rect>
+          </svg>
+          <p><b>{home.town}</b>{home.rent}<strong class:list={{ fits: !home.reason }}>{home.reason ?? "Fits you"}</strong></p>
+        </div>
+      ))}
+      <Phone messages={messages}>
+        <div class="sheet" data-sheet>
+          <small>The housing site</small>
+          <h3>Voorbeeldstraat 12, Delft</h3>
+          <p>You log in and react here yourself. The bot never does that for you.</p>
+        </div>
+      </Phone>
+      <div class="dot" data-dot></div>
+    </div>
+  </div>
+  <p slot="text">
+    You choose towns and a highest rent in a chat, here Delft and Rijswijk, up to €960. At 20:01 the bot checks two housing
+    sites. Homes in another town, homes that cost too much and homes for other people are left out. One home in Delft fits.
+    You get it on your phone, with a button that opens the housing site.
+  </p>
+</Player>
+
+<script>
+  import { startStory } from "./story";
+  for (const root of document.querySelectorAll<HTMLElement>('[data-motion="story"]')) startStory(root);
+</script>
+
+<style>
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #0a2a20;
+  }
+  :global(.motion:not([data-ready])) .frame {
+    aspect-ratio: 5 / 3;
+  }
+  .stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    transform-origin: 0 0;
+    color: #fff;
+    font: 16px/1.35 Figtree, system-ui, sans-serif;
+  }
+  .stage p,
+  .stage h3 {
+    margin: 0;
+  }
+  .sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#071a14, #0e3b2c 72%);
+  }
+  .day {
+    background: linear-gradient(#256f57, #7fb89c 72%);
+  }
+  .ground {
+    position: absolute;
+    inset: 422px 0 0;
+    background: #0a2a20;
+  }
+  .clock {
+    position: absolute;
+    top: 34px;
+    left: 40px;
+  }
+  .clock b {
+    display: block;
+    font: 600 68px/1 Gabarito, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .site {
+    position: absolute;
+    top: 44px;
+    width: 160px;
+    padding: 12px 0;
+    border-radius: 11px;
+    background: #fff;
+    color: #10231c;
+    font-weight: 700;
+    text-align: center;
+  }
+  .site small {
+    display: block;
+    color: #50665d;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .rijnmond {
+    left: 290px;
+  }
+  .haaglanden {
+    left: 466px;
+  }
+  .choices {
+    position: absolute;
+    top: 196px;
+    left: 40px;
+    font-size: 20px;
+  }
+  .choices p {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .choices b {
+    padding: 9px 18px;
+    border-radius: 24px;
+    background: #fff;
+    color: #10231c;
+    font: 600 26px/1.2 Gabarito, sans-serif;
+  }
+  .home {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 84px;
+  }
+  .home[hidden] {
+    display: none;
+  }
+  .home svg {
+    display: block;
+    width: 78px;
+    height: 92px;
+    margin: auto;
+    filter: drop-shadow(0 0 calc(var(--lit, 0) * 22px) rgb(255 197 61 / calc(var(--lit, 0) * 0.75)));
+  }
+  .wall {
+    fill: color-mix(in srgb, #1b4a39 calc(var(--dark, 0) * 100%), #e9f2ed);
+  }
+  .window {
+    fill: color-mix(in srgb, #ffc53d calc(var(--lit, 0) * 100%), color-mix(in srgb, #0f3024 calc(var(--dark, 0) * 100%), #5d7f71));
+  }
+  .home p {
+    margin: 10px -12px 0;
+    opacity: var(--landed, 0);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .home p b,
+  .home strong {
+    display: block;
+  }
+  .home strong {
+    opacity: var(--dark, 0);
+    color: #ffb4a8;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .home strong.fits {
+    opacity: var(--lit, 0);
+    color: #ffc53d;
+  }
+  .stage :global(.phone) {
+    top: 24px;
+    left: 672px;
+    width: 292px;
+    height: 552px;
+  }
+  .sheet {
+    position: absolute;
+    z-index: 4;
+    inset: auto 0 0;
+    height: 216px;
+    padding: 18px 18px 0;
+    border-radius: 18px 18px 0 0;
+    background: #fff;
+    box-shadow: 0 -8px 30px #0005;
+    transform: translateY(110%);
+  }
+  .sheet h3 {
+    margin: 4px 0 8px;
+    color: inherit;
+    font: 600 21px/1.2 Gabarito, sans-serif;
+  }
+  .dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    margin: -9px;
+    border-radius: 50%;
+    background: #ffc53d;
+    box-shadow: 0 0 26px 9px #ffc53d99;
+    opacity: 0;
+  }
+
+  .narrow .ground {
+    top: 264px;
+  }
+  .narrow .clock {
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+  }
+  .narrow .clock b {
+    font-size: 40px;
+  }
+  .narrow .site {
+    top: 66px;
+    width: 148px;
+    padding: 6px 0;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .narrow .site small {
+    font-size: 14px;
+  }
+  .narrow .rijnmond {
+    left: 16px;
+  }
+  .narrow .haaglanden {
+    left: 176px;
+  }
+  .narrow .choices {
+    top: 142px;
+    left: 16px;
+    font-size: 16px;
+  }
+  .narrow .choices p {
+    margin-top: 8px;
+  }
+  .narrow .choices b {
+    padding: 6px 14px;
+    font-size: 19px;
+  }
+  .narrow .home p {
+    margin-inline: -4px;
+    font-size: 14px;
+  }
+  .narrow .home strong {
+    font-size: 13.5px;
+    letter-spacing: -0.02em;
+  }
+  .stage.narrow :global(.phone) {
+    top: 346px;
+    left: 24px;
+    height: 500px;
+  }
+</style>
