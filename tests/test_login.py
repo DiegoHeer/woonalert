@@ -26,7 +26,7 @@ def pocket_id(monkeypatch) -> dict:
 
 
 def sign_in(client):
-    to_provider = client.get("/login/?next=/people/person/", follow=False)
+    to_provider = client.get("/login/?next=/people/new/", follow=False)
     to_provider = client.get(to_provider.url)
     question = parse_qs(urlsplit(to_provider.url).query)
     assert question["code_challenge_method"] == ["S256"]
@@ -42,7 +42,7 @@ def test_anonymous_goes_to_pocket_id(client):
 
 def test_listed_email_becomes_admin(client, pocket_id):
     pocket_id["email"] = ADMIN.upper()
-    assert sign_in(client).url == "/people/person/"
+    assert sign_in(client).url == "/people/new/"
     assert client.get("/").status_code == 200
     assert User.objects.get().is_superuser
 

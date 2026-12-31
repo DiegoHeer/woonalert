@@ -1,0 +1,15 @@
+{% extends "panel/base.html" %}
+{% block title %}Add a person{% endblock %}
+{% block content %}
+<div class="narrow">
+  <a class="back" href="{% url 'people' %}">‹ People</a>
+  <h1>Add a person</h1>
+  <p class="soft">You get a link to send to this person. The bot asks the other questions in the chat.</p>
+  <form method="post" data-warn>
+    {% csrf_token %}
+    {% include "panel/_field.html" with field=form.name %}
+    {% include "panel/_field.html" with field=form.language %}
+    <button class="btn main">Save and make invite link</button>
+  </form>
+</div>
+{% endblock %}

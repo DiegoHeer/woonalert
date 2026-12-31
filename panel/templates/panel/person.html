@@ -1,0 +1,58 @@
+{% extends "panel/base.html" %}{% load panel %}
+{% block title %}{{ person }}{% endblock %}
+{% block content %}
+<div>
+  <a class="back" href="{% url 'people' %}">‹ People</a>
+  <h1>{{ person }}</h1>
+  <p class="soft">{{ person|looks_for }}</p>
+</div>
+{% if link %}
+  <div class="note invite">
+    <label for="link"><b>Send this link to {{ person }}.</b> It works once. You see it only now.</label>
+    <div><input id="link" value="{{ link }}" readonly><button type="button" class="btn main" data-copy="link" hidden>Copy</button></div>
+  </div>
+{% endif %}
+{% if form.errors %}<p class="note bad" role="alert">Nothing is saved yet. Look at the red text below.</p>{% endif %}
+<div class="edit">
+  <form method="post" id="person" data-warn>
+    {% csrf_token %}
+    <section>{% include "panel/_field.html" with field=form.name %}</section>
+    <section><h2>Where</h2>{{ form.municipalities }}{{ form.municipalities.errors }}</section>
+    <section><h2>The home</h2>
+      <div class="pair">{% include "panel/_field.html" with field=form.max_rent %}{% include "panel/_field.html" with field=form.min_bedrooms %}</div>
+    </section>
+    <section><h2>Who will live there</h2>
+      <div class="pair">{% include "panel/_field.html" with field=form.people %}{% include "panel/_field.html" with field=form.children %}{% include "panel/_field.html" with field=form.income %}{% include "panel/_field.html" with field=form.birth_year %}</div>
+    </section>
+    <section><h2>Messages</h2>
+      <div class="pair">{% include "panel/_field.html" with field=form.language %}<label class="tick">{{ form.directkans_reminder }} DirectKans reminder at 19:55</label></div>
+    </section>
+  </form>
+  <aside>
+    <section class="note">
+      {% include "panel/_state.html" %}
+      <p class="small">{{ sent }} home{{ sent|pluralize }} in the last 7 days.</p>
+      {% if person.setup_done %}
+        <form method="post" action="{% url 'set_active' person.pk %}">{% csrf_token %}
+          {% if person.active %}<button class="btn second" name="active" value="0">Pause</button>{% else %}<button class="btn second" name="active" value="1">Resume</button>{% endif %}
+        </form>
+      {% endif %}
+    </section>
+    <section>
+      <h3>Invite link</h3>
+      <p class="small soft">{% if person.chat_id %}{{ person }} is connected. Make a new link only for a new Telegram account.{% else %}{{ person }} needs a link to start.{% endif %} An older link stops working.</p>
+      <form method="post" action="{% url 'invite' person.pk %}">{% csrf_token %}<button class="btn second">Make a new link</button></form>
+    </section>
+    <section>
+      <h3>Remove {{ person }}</h3>
+      <p class="small soft">This also deletes the answers and the list of sent homes.</p>
+      <a class="btn danger" href="{% url 'delete_person' person.pk %}">Delete {{ person }}</a>
+    </section>
+  </aside>
+</div>
+<div class="save">
+  {% if person.chat_id %}<p class="small soft">{{ person }} gets a Telegram message about the change.</p>{% endif %}
+  <a class="btn quiet" href="{% url 'people' %}">Cancel</a>
+  <button class="btn main" form="person">Save changes</button>
+</div>
+{% endblock %}
