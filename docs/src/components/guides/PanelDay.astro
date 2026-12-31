@@ -1,4 +1,5 @@
 ---
+import { langOf } from "../../language";
 import { CHECK_TIMES } from "../../motion/bot-words";
 import Guide from "./Guide.astro";
 
@@ -17,22 +18,44 @@ const windowOf = (site: (typeof sites)[number], time: string) => {
   const state = site.other[time] ?? "good";
   return { state, sign: SIGNS[state as keyof typeof SIGNS] ?? "" };
 };
+const sent = {
+  nl: (count: number) => (count === 1 ? "Geel: er is 1 woning gestuurd" : `Geel: er zijn ${count} woningen gestuurd`),
+  en: (count: number) => (count === 1 ? "Yellow: 1 home was sent" : `Yellow: ${count} homes were sent`),
+}[langOf(Astro.url)];
+const t = {
+  nl: {
+    coming: "Alleen een rand: komt nog",
+    good: "Leeg: goed gecontroleerd, niets nieuws",
+    missed: "Een streepje: geen controle",
+    failed: "Rood: de controle mislukte",
+    steps: ["De ochtend", "Geen controle", "Mislukt", "De avond"],
+    text: "In de loop van de dag vullen de vensters van elke site zich. Een leeg venster is een goede controle zonder iets nieuws. Een geel venster toont hoeveel woningen er zijn gestuurd. Een streepje betekent dat er geen controle was. Een rood venster betekent dat de controle mislukte.",
+  },
+  en: {
+    coming: "Still to come: only a line around it",
+    good: "Empty: a good check, nothing new",
+    missed: "A dash: no check ran",
+    failed: "Red: the check failed",
+    steps: ["The morning", "No check ran", "A failed check", "The evening"],
+    text: "During the day, the windows of each site fill up. An empty window is a good check with nothing new. A yellow window shows how many homes were sent. A dash means that no check ran. A red window means that the check failed.",
+  },
+}[langOf(Astro.url)];
 const says = [
-  { text: "Still to come: only a line around it", from: 0 },
-  { text: "Empty: a good check, nothing new", from: at("8:00") },
-  { text: "Yellow: 2 homes were sent", from: at("10:00") },
-  { text: "Empty: a good check, nothing new", from: at("12:00") },
-  { text: "A dash: no check ran", from: at("14:00") },
-  { text: "Red: the check failed", from: at("16:00") },
-  { text: "Yellow: 1 home was sent", from: at("18:00") },
-  { text: "Empty: a good check, nothing new", from: at("19:50") },
-  { text: "Yellow: 3 homes were sent", from: at("20:01") },
+  { text: t.coming, from: 0 },
+  { text: t.good, from: at("8:00") },
+  { text: sent(2), from: at("10:00") },
+  { text: t.good, from: at("12:00") },
+  { text: t.missed, from: at("14:00") },
+  { text: t.failed, from: at("16:00") },
+  { text: sent(1), from: at("18:00") },
+  { text: t.good, from: at("19:50") },
+  { text: sent(3), from: at("20:01") },
 ];
 const steps = [
-  { label: "The morning", from: 0, show: at("10:00") + 1 },
-  { label: "No check ran", from: at("14:00"), show: at("14:00") + 1 },
-  { label: "A failed check", from: at("16:00"), show: at("16:00") + 1 },
-  { label: "The evening", from: at("18:00"), show: at("20:01") + 1 },
+  { label: t.steps[0], from: 0, show: at("10:00") + 1 },
+  { label: t.steps[1], from: at("14:00"), show: at("14:00") + 1 },
+  { label: t.steps[2], from: at("16:00"), show: at("16:00") + 1 },
+  { label: t.steps[3], from: at("18:00"), show: at("20:01") + 1 },
 ];
 const end = at("20:01") + 4;
 ---
@@ -52,10 +75,7 @@ const end = at("20:01") + 4;
       </div>
     </div>
   ))}
-  <p slot="text">
-    During the day, the windows of each site fill up. An empty window is a good check with nothing new. A yellow window shows how many
-    homes were sent. A dash means that no check ran. A red window means that the check failed.
-  </p>
+  <p slot="text">{t.text}</p>
 </Guide>
 
 <style>

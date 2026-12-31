@@ -1,39 +1,71 @@
-// The words of the bot. scripts/check-docs.mjs fails the build when the code of the bot no longer has them.
-// Where the bot fills in a value, `code` is the text in the code.
-export interface Words {
-  text: string;
-  code?: string;
-}
+// The words of the bot. scripts/check-docs.mjs fails the build when the bot no longer says them.
+type Lang = "nl" | "en";
+type Values = Record<string, string | number>;
 
-/** The same check compares these with the planned checks of the bot. */
+/** The same check compares these with the bot. */
 export const CHECK_TIMES = ["8:00", "10:00", "12:00", "14:00", "16:00", "18:00", "19:50", "20:01"];
+export const RENTS = [741, 960, 1264];
 
 export const WORDS = {
-  language: { text: "Which language do you want? / Welke taal wil je?" },
-  towns: { text: "In which municipalities do you want to live? Tap all that are OK." },
-  townsDone: { text: "Done" },
-  rent: { text: "What is the highest basic rent you want to pay each month?" },
-  rent741: { text: "up to €741", code: "up to %(rent)s" },
-  rent960: { text: "up to €960", code: "up to %(rent)s" },
-  rent1264: { text: "up to €1,264", code: "up to %(rent)s" },
-  noMaximum: { text: "No maximum" },
-  minBedrooms: { text: "How many bedrooms do you need at least?" },
-  studio: { text: "Studio is OK" },
-  people: { text: "How many people will live in the home, you included?" },
-  children: { text: "How many of them are children under 18?" },
-  income: { text: "What is your gross income per year, together with your partner?" },
-  birthYear: { text: "In which year were you born? Type it, for example 1990." },
-  skip: { text: "Skip" },
-  ready: { text: "Done! 🎉 I send you a message when a home fits you." },
-  basicRent: { text: "€812 basic rent", code: "%(rent)s basic rent" },
-  bedrooms: { text: "2 bedrooms", code: "%(count)s bedrooms" },
-  lottery: { text: "lottery" },
-  fits: { text: "Fits your settings" },
-  open: { text: "Open home" },
-  applied: { text: "I applied" },
-  notForMe: { text: "Not for me" },
-  whyTown: { text: "Rotterdam is not one of the chosen towns.", code: "%(place)s is not one of the chosen towns." },
-  whyRent: { text: "The rent of €1,050 is above the maximum of €900.", code: "The rent of %(rent)s is above the maximum of %(max)s." },
-  whyRent960: { text: "The rent of €1,050 is above the maximum of €960.", code: "The rent of %(rent)s is above the maximum of %(max)s." },
-  unknownRent: { text: "The site does not give the basic rent." },
-} satisfies Record<string, Words>;
+  language: { en: "Which language do you want? / Welke taal wil je?", nl: "Welke taal wil je? / Which language do you want?" },
+  towns: {
+    en: "In which municipalities do you want to live? Tap all that are OK.",
+    nl: "In welke gemeenten wil je wonen? Tik op alle gemeenten die goed zijn.",
+  },
+  townsDone: { en: "Done", nl: "Klaar" },
+  rent: {
+    en: "What is the highest basic rent you want to pay each month?",
+    nl: "Wat is de hoogste kale huur die je per maand wilt betalen?",
+  },
+  upTo: { en: "up to %(rent)s", nl: "tot %(rent)s" },
+  noMaximum: { en: "No maximum", nl: "Geen maximum" },
+  minBedrooms: { en: "How many bedrooms do you need at least?", nl: "Hoeveel slaapkamers heb je minstens nodig?" },
+  studio: { en: "Studio is OK", nl: "Studio is goed" },
+  people: {
+    en: "How many people will live in the home, you included?",
+    nl: "Met hoeveel personen ga je er wonen, jij meegeteld?",
+  },
+  children: { en: "How many of them are children under 18?", nl: "Hoeveel daarvan zijn kinderen onder 18?" },
+  income: {
+    en: "What is your gross income per year, together with your partner?",
+    nl: "Wat is je bruto inkomen per jaar, samen met je partner?",
+  },
+  birthYear: {
+    en: "In which year were you born? Type it, for example 1990.",
+    nl: "In welk jaar ben je geboren? Typ het, bijvoorbeeld 1990.",
+  },
+  skip: { en: "Skip", nl: "Overslaan" },
+  ready: {
+    en: "Done! 🎉 I send you a message when a home fits you.",
+    nl: "Klaar! 🎉 Ik stuur je een bericht als een woning bij je past.",
+  },
+  labelLanguage: { en: "Language", nl: "Taal" },
+  labelTowns: { en: "Towns", nl: "Gemeenten" },
+  labelRent: { en: "Highest rent", nl: "Hoogste huur" },
+  labelBedrooms: { en: "Fewest bedrooms", nl: "Minste slaapkamers" },
+  labelPeople: { en: "People", nl: "Personen" },
+  labelChildren: { en: "Children under 18", nl: "Kinderen onder 18" },
+  labelIncome: { en: "Income", nl: "Inkomen" },
+  labelBirthYear: { en: "Birth year", nl: "Geboortejaar" },
+  basicRent: { en: "%(rent)s basic rent", nl: "%(rent)s kale huur" },
+  bedrooms: { en: "%(count)s bedrooms", nl: "%(count)s slaapkamers" },
+  lottery: { en: "lottery", nl: "loting" },
+  fits: { en: "Fits your settings", nl: "Past bij je instellingen" },
+  open: { en: "Open home", nl: "Open woning" },
+  applied: { en: "I applied", nl: "Ik heb gereageerd" },
+  notForMe: { en: "Not for me", nl: "Niets voor mij" },
+  whyTown: { en: "%(place)s is not one of the chosen towns.", nl: "%(place)s is niet een van de gekozen gemeenten." },
+  whyRent: {
+    en: "The rent of %(rent)s is above the maximum of %(max)s.",
+    nl: "De huur van %(rent)s is hoger dan het maximum van %(max)s.",
+  },
+  unknownRent: { en: "The site does not give the basic rent.", nl: "De site geeft geen kale huur." },
+} satisfies Record<string, Record<Lang, string>>;
+
+export const botWords =
+  (lang: Lang) =>
+  (name: keyof typeof WORDS, values: Values = {}) =>
+    WORDS[name][lang].replace(/%\((\w+)\)s/g, (_, key) => String(values[key]));
+
+export const euros = (lang: Lang) => (amount: number) =>
+  lang === "nl" ? `€ ${amount.toLocaleString("nl-NL")}` : `€${amount.toLocaleString("en")}`;

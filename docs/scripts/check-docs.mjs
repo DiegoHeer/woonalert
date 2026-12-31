@@ -1,7 +1,7 @@
 // Fails the build when a guide no longer says what the code does.
 import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { CHECK_TIMES, WORDS } from "../src/motion/bot-words.ts";
+import { CHECK_TIMES, RENTS, WORDS } from "../src/motion/bot-words.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(root + path, "utf8");
@@ -44,9 +44,13 @@ const missingStartFiles = () =>
 
 function unknownBotWords() {
   const code = files("{bot,homes,panel}/**/*.py").map(read).join("\n");
-  return Object.values(WORDS)
-    .map(({ text, code: inCode }) => inCode ?? text)
-    .filter((words) => !code.includes(words));
+  const translations = read("locale/nl/LC_MESSAGES/django.po").split("\n\n").map((entry) => entry.split(/^msgstr/m));
+  const inDutch = ({ en, nl }) =>
+    translations.some(([english, ...dutch]) => english.includes(en) && dutch.join("").includes(nl));
+  return Object.values(WORDS).flatMap((words) => [
+    ...(code.includes(words.en) ? [] : [words.en]),
+    ...(inDutch(words) ? [] : [words.nl]),
+  ]);
 }
 
 function guidesInOneLanguage() {
@@ -57,7 +61,7 @@ function guidesInOneLanguage() {
 
 function wrongRents() {
   const inCode = read("bot/setup.py").match(/for rent in \(([^)]*)\)/)[1].split(", ");
-  return inCode.filter((rent) => WORDS[`rent${rent}`]?.text !== `up to €${Number(rent).toLocaleString("en")}`);
+  return differences(inCode.map(Number), RENTS);
 }
 
 function requestsToOtherServers() {

@@ -1,48 +1,79 @@
 ---
-import { WORDS } from "../../motion/bot-words";
+import { langOf } from "../../language";
+import { botWords, euros } from "../../motion/bot-words";
 import Phone, { type Message } from "../motion/Phone.astro";
 import Guide from "./Guide.astro";
 
+const lang = langOf(Astro.url);
+const say = botWords(lang);
+const euro = euros(lang);
+const t = {
+  nl: {
+    steps: ["Plaats en huur", "Slaapkamers", "De mensen", "Klaar"],
+    skipped: "Overgeslagen",
+    text: "De bot vraagt een voor een naar de taal, de gemeenten, de hoogste huur, het minste aantal slaapkamers, de personen, de kinderen, het inkomen en het geboortejaar. Je tikt op een antwoord. Het inkomen en het geboortejaar kun je overslaan.",
+  },
+  en: {
+    steps: ["Town and rent", "Bedrooms", "The people", "Ready"],
+    skipped: "Skipped",
+    text: "The bot asks for a language, towns, the highest rent, the fewest bedrooms, the people, the children, the income and the birth year, one after the other. You tap an answer. You can skip the income and the birth year.",
+  },
+}[lang];
+const languages = [
+  { words: "English", tap: lang === "en" ? 1.2 : undefined },
+  { words: "Nederlands", tap: lang === "nl" ? 1.2 : undefined },
+];
+const upToEight = ["1", "2", "3", "4", "5", "6", "7", "8"].map((words) => ({ words, tap: words === "2" ? 10.2 : undefined }));
+
 const messages: Message[] = [
-  { at: 0, lines: [WORDS.language.text], keys: [{ words: "English", tap: 1.2 }, { words: "Nederlands" }] },
+  { at: 0, lines: [say("language")], keys: languages },
   {
     at: 1.7,
-    lines: [WORDS.towns.text],
+    lines: [say("towns")],
     keys: [
       { words: "Delft", tap: 2.9, box: true },
       { words: "Rijswijk", tap: 3.7, box: true },
       { words: "Rotterdam", box: true },
       { words: "Schiedam", box: true },
-      { words: WORDS.townsDone, tap: 4.5, wide: true },
+      { words: say("townsDone"), tap: 4.5, wide: true },
     ],
   },
   {
     at: 5,
-    lines: [WORDS.rent.text],
-    keys: [{ words: WORDS.rent741 }, { words: WORDS.rent960, tap: 6.4 }, { words: WORDS.rent1264 }, { words: WORDS.noMaximum }],
+    lines: [say("rent")],
+    keys: [
+      { words: say("upTo", { rent: euro(741) }) },
+      { words: say("upTo", { rent: euro(960) }), tap: 6.4 },
+      { words: say("upTo", { rent: euro(1264) }) },
+      { words: say("noMaximum") },
+    ],
   },
-  { at: 6.9, lines: [WORDS.minBedrooms.text], keys: [{ words: WORDS.studio }, { words: "1" }, { words: "2", tap: 8.3 }, { words: "3" }, { words: "4" }] },
-  { at: 8.8, lines: [WORDS.people.text], keys: ["1", "2", "3", "4", "5", "6", "7", "8"].map((words) => ({ words, tap: words === "2" ? 10.2 : undefined })) },
-  { at: 10.7, lines: [WORDS.children.text], keys: [{ words: "0", tap: 12.1 }, { words: "1" }] },
-  { at: 12.6, lines: [WORDS.income.text], keys: [{ words: WORDS.skip, tap: 14.4 }] },
-  { at: 14.9, lines: [WORDS.birthYear.text], keys: [{ words: WORDS.skip, tap: 16.6 }] },
-  { at: 17.1, lines: [WORDS.ready.text] },
+  {
+    at: 6.9,
+    lines: [say("minBedrooms")],
+    keys: [{ words: say("studio") }, { words: "1" }, { words: "2", tap: 8.3 }, { words: "3" }, { words: "4" }],
+  },
+  { at: 8.8, lines: [say("people")], keys: upToEight },
+  { at: 10.7, lines: [say("children")], keys: [{ words: "0", tap: 12.1 }, { words: "1" }] },
+  { at: 12.6, lines: [say("income")], keys: [{ words: say("skip"), tap: 14.4 }] },
+  { at: 14.9, lines: [say("birthYear")], keys: [{ words: say("skip"), tap: 16.6 }] },
+  { at: 17.1, lines: [say("ready")] },
 ];
 const answers = [
-  { label: "Language", value: "English", at: 1.3 },
-  { label: "Towns", value: "Delft, Rijswijk", at: 4.6 },
-  { label: "Highest rent", value: "€960", at: 6.5 },
-  { label: "Fewest bedrooms", value: "2", at: 8.4 },
-  { label: "People", value: "2", at: 10.3 },
-  { label: "Children under 18", value: "0", at: 12.2 },
-  { label: "Income", value: "Skipped", at: 14.5 },
-  { label: "Birth year", value: "Skipped", at: 16.7 },
+  { label: say("labelLanguage"), value: { nl: "Nederlands", en: "English" }[lang], at: 1.3 },
+  { label: say("labelTowns"), value: "Delft, Rijswijk", at: 4.6 },
+  { label: say("labelRent"), value: euro(960), at: 6.5 },
+  { label: say("labelBedrooms"), value: "2", at: 8.4 },
+  { label: say("labelPeople"), value: "2", at: 10.3 },
+  { label: say("labelChildren"), value: "0", at: 12.2 },
+  { label: say("labelIncome"), value: t.skipped, at: 14.5 },
+  { label: say("labelBirthYear"), value: t.skipped, at: 16.7 },
 ];
 const steps = [
-  { label: "Town and rent", from: 0, show: 6.8 },
-  { label: "Bedrooms", from: 6.9, show: 8.7 },
-  { label: "The people", from: 8.8, show: 17 },
-  { label: "Ready", from: 17.1, show: 19 },
+  { label: t.steps[0], from: 0, show: 6.8 },
+  { label: t.steps[1], from: 6.9, show: 8.7 },
+  { label: t.steps[2], from: 8.8, show: 17 },
+  { label: t.steps[3], from: 17.1, show: 19 },
 ];
 ---
 
@@ -53,10 +84,7 @@ const steps = [
       {answers.map(({ label, value, at }) => <div><dt>{label}</dt><dd data-in={at}>{value}</dd></div>)}
     </dl>
   </div>
-  <p slot="text">
-    The bot asks for a language, towns, the highest rent, the fewest bedrooms, the people, the children, the income and the birth
-    year, one after the other. You tap an answer. You can skip the income and the birth year.
-  </p>
+  <p slot="text">{t.text}</p>
 </Guide>
 
 <style>

@@ -35,7 +35,7 @@ export function attachPlayer(root: HTMLElement, render: (time: number) => void):
   function setPlaying(next: boolean) {
     const starts = next && !playing;
     playing = next;
-    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.textContent = (playing ? toggle.dataset.pause : toggle.dataset.play)!;
     if (starts && visible) start();
   }
 

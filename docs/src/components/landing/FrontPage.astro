@@ -1,0 +1,196 @@
+---
+import { base, home, langOf } from "../../language";
+import Landing from "../../layouts/Landing.astro";
+import Story from "../story/Story.astro";
+import Reasons from "./Reasons.astro";
+
+const REPO = "https://github.com/DiegoHeer/woonalert";
+const lang = langOf(Astro.url);
+const guide = (path: string) => `${home(lang)}${path}/`;
+const t = {
+  nl: {
+    title: "Woonalert: huurwoningen die bij je passen, in Telegram",
+    description:
+      "Een Telegram-bot die je een bericht stuurt als er bij Woonnet Rijnmond of Woonnet Haaglanden een huurwoning komt die bij je past. Gratis, open source en op je eigen computer.",
+    main: "Hoofdmenu",
+    guides: "Uitleg",
+    otherLanguage: "English",
+    heading: "De woning die bij je past, op je telefoon",
+    intro:
+      "Woonalert houdt Woonnet Rijnmond en Woonnet Haaglanden in de gaten. Past er een huurwoning bij je? Dan stuurt de Telegram-bot hem naar je toe.",
+    setUp: "Aan de slag",
+    see: "Bekijk hoe het werkt",
+    how: "Hoe het werkt",
+    own: "Draai je eigen woonalert",
+    ownText:
+      "Je hebt een computer nodig die altijd aanstaat, Docker, een Telegram-bot, een domein en een loginserver. De uitleg neemt je stap voor stap mee.",
+    quickstart: "Open de uitleg",
+    links: {
+      "getting-started/telegram-bot": "Maak een Telegram-bot",
+      "getting-started/login-server": "Koppel een loginserver",
+      "getting-started/reverse-proxy": "Regel een adres met HTTPS",
+      "reference/privacy": "Wat het bewaart, en wie het kan zien",
+      "reference/limits": "Wat het niet doet",
+    },
+    free: "Gratis en open source, met de",
+    licence: "AGPL-3.0-licentie",
+    notMadeBy: "Niet gemaakt door, en niet verbonden met, Woonnet Rijnmond, Woonnet Haaglanden of Telegram.",
+  },
+  en: {
+    title: "Woonalert: rental homes that fit you, in Telegram",
+    description:
+      "A Telegram bot that tells you when a rental home that fits you appears at Woonnet Rijnmond or Woonnet Haaglanden. Free, open source, and on your own computer.",
+    main: "Main",
+    guides: "Guides",
+    otherLanguage: "Nederlands",
+    heading: "The home that fits you, sent to your phone",
+    intro: "Woonalert watches Woonnet Rijnmond and Woonnet Haaglanden. When a rental home fits you, its Telegram bot sends it.",
+    setUp: "Set it up",
+    see: "See how it works",
+    how: "How it works",
+    own: "Run your own",
+    ownText:
+      "You need a computer that is always on, Docker, a Telegram bot, a domain and a login server. The quickstart takes you through all of it.",
+    quickstart: "Open the quickstart",
+    links: {
+      "getting-started/telegram-bot": "Make a Telegram bot",
+      "getting-started/login-server": "Connect a login server",
+      "getting-started/reverse-proxy": "Get an address with HTTPS",
+      "reference/privacy": "What it stores, and who can see it",
+      "reference/limits": "What it does not do",
+    },
+    free: "Free and open source, with the",
+    licence: "AGPL-3.0 licence",
+    notMadeBy: "Not made by, and not linked with, Woonnet Rijnmond, Woonnet Haaglanden or Telegram.",
+  },
+}[lang];
+const otherLang = lang === "nl" ? "en" : "nl";
+---
+
+<Landing title={t.title} description={t.description}>
+  <header>
+    <nav class="wide" aria-label={t.main}>
+      <a class="logo" href={home(lang)}><img src={`${base}favicon.svg`} alt="" width="36" height="36" />Woonalert</a>
+      <a href={guide("getting-started/quickstart")}>{t.guides}</a>
+      <a class="repo" href={REPO}>GitHub</a>
+      <a class="language" href={home(otherLang)} hreflang={otherLang} lang={otherLang}>{t.otherLanguage}</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wide hero">
+      <h1>{t.heading}</h1>
+      <p>{t.intro}</p>
+      <div class="actions">
+        <a class="btn main" href={guide("getting-started/quickstart")}>{t.setUp}</a>
+        <a class="btn" href="#how">{t.see}</a>
+      </div>
+    </section>
+    <section class="wide" id="how" aria-label={t.how}><Story /></section>
+    <Reasons />
+    <section class="install">
+      <div class="wide">
+        <div>
+          <h2>{t.own}</h2>
+          <p>{t.ownText}</p>
+          <a class="btn main" href={guide("getting-started/quickstart")}>{t.quickstart}</a>
+        </div>
+        <ul>
+          {Object.entries(t.links).map(([path, label]) => <li><a href={guide(path)}>{label}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wide">
+    <p>{t.free} <a href={`${REPO}/blob/main/LICENSE`}>{t.licence}</a>. {t.notMadeBy}</p>
+  </footer>
+</Landing>
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 8px 24px;
+    padding-block: 16px;
+  }
+  nav a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--leaf);
+  }
+  .language {
+    color: var(--leaf);
+  }
+  .logo {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 11px;
+    font: 600 21px Gabarito, Figtree, system-ui, sans-serif;
+  }
+  .hero {
+    padding-block: clamp(24px, 4vw, 44px) clamp(28px, 4vw, 40px);
+  }
+  h1 {
+    max-width: 20ch;
+    font-size: clamp(36px, 5.6vw, 58px);
+    letter-spacing: -0.015em;
+  }
+  .hero p {
+    max-width: 54ch;
+    margin-top: 18px;
+    color: var(--soft);
+    font-size: 19px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  #how {
+    scroll-margin-top: 16px;
+  }
+  .install {
+    background: var(--mist);
+  }
+  .install > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px clamp(24px, 6vw, 72px);
+    padding-block: clamp(44px, 7vw, 72px);
+  }
+  .install h2 {
+    font-size: clamp(26px, 3.4vw, 34px);
+  }
+  .install p {
+    margin: 12px 0 22px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: block;
+    padding: 11px 0;
+    font-weight: 600;
+  }
+  footer {
+    padding-block: 32px 44px;
+    color: var(--soft);
+    font-size: 15px;
+  }
+  @media (max-width: 480px) {
+    .repo {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .install > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,16 +1,22 @@
 ---
+import { base, langOf } from "../../language";
+
 interface Props {
   name: string;
   alt: string;
 }
 
 const { name, alt } = Astro.props;
-const path = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/clips/${name}`;
+const path = `${base}clips/${name}`;
+const t = {
+  nl: { play: "Speel het filmpje af", stop: "Stop het filmpje" },
+  en: { play: "Play the clip", stop: "Stop the clip" },
+}[langOf(Astro.url)];
 ---
 
 <div class="clip not-content" data-clip={`${path}.webp`} data-still={`${path}-still.webp`}>
   <img src={`${path}-still.webp`} {alt} width="1000" height="640" loading="lazy" />
-  <a href={`${path}.webp`} role="button">Play the clip</a>
+  <a href={`${path}.webp`} role="button" data-play={t.play} data-stop={t.stop}>{t.play}</a>
 </div>
 
 <script>
@@ -20,7 +26,7 @@ const path = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/clips/${name}`;
     const toggle = () => {
       const plays = clip.toggleAttribute("data-plays");
       picture.src = plays ? clip.dataset.clip! : clip.dataset.still!;
-      button.textContent = plays ? "Stop the clip" : "Play the clip";
+      button.textContent = (plays ? button.dataset.stop : button.dataset.play)!;
     };
     button.addEventListener("click", (event) => {
       event.preventDefault();

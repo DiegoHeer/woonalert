@@ -11,13 +11,7 @@ const NARROW_MOST = 440;
 const HOME = { width: 84, top: 60, windowX: 42, windowY: 58 };
 const FIRST = { clock: 8 * 60, check: 20 * 60 + 1 };
 const AT = { clock: 6, sites: 8, homes: 8.5, judge: 10.7, light: 12.8, travel: 13.05, arrive: 13.65, site: 16.9 };
-const SAYS: [from: number, text: string][] = [
-  [0, "You set it up once"],
-  [AT.clock, "The bot waits"],
-  [AT.sites, "Checking both sites"],
-  [AT.judge, "Comparing with your choices"],
-  [AT.light, "One home fits"],
-];
+const SAYS_FROM = [0, AT.clock, AT.sites, AT.judge, AT.light];
 
 export function startStory(root: HTMLElement): void {
   const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
@@ -27,6 +21,7 @@ export function startStory(root: HTMLElement): void {
   const sites = [...root.querySelectorAll<HTMLElement>("[data-site]")];
   const choiceRows = [...root.querySelectorAll<HTMLElement>("[data-choice]")];
   const homes = [...root.querySelectorAll<HTMLElement>("[data-home]")];
+  const texts: string[] = JSON.parse(says.dataset.says!);
   const drawChat = createChat(phone);
   let layout = WIDE;
 
@@ -47,7 +42,7 @@ export function startStory(root: HTMLElement): void {
     const minutes = Math.round(mix(FIRST.clock, FIRST.check, turned));
     clock.textContent = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
     day.style.opacity = String(1 - turned);
-    says.textContent = SAYS.findLast(([from]) => time >= from)![1];
+    says.textContent = texts[SAYS_FROM.findLastIndex((from) => time >= from)];
     sites.forEach((site, i) => {
       site.style.transform = `scale(${1 + 0.08 * pulse(progress(time, AT.sites + i * 0.25, 0.9))})`;
     });
