@@ -1,7 +1,7 @@
 // Fails the build when a guide no longer says what the code does.
 import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { WORDS } from "../src/motion/bot-words.ts";
+import { CHECK_TIMES, WORDS } from "../src/motion/bot-words.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(root + path, "utf8");
@@ -23,8 +23,13 @@ function wrongCheckTimes() {
   const others = [...line.matchAll(/time\((\d+), (\d+)\)/g)].map(([, hour, minute]) => `${hour}:${minute.padStart(2, "0")}`);
   const inCode = [...hours, ...others];
   const inGuide = guide("use/alerts").match(/eight times a day:([^.]*)\./)[1].match(/\b\d{1,2}:\d{2}\b/g);
-  return [...inCode.filter((time) => !inGuide.includes(time)), ...inGuide.filter((time) => !inCode.includes(time))];
+  return [...differences(inCode, inGuide), ...differences(inCode, CHECK_TIMES)];
 }
+
+const differences = (left, right) => [
+  ...left.filter((one) => !right.includes(one)),
+  ...right.filter((one) => !left.includes(one)),
+];
 
 const guidesWithoutCallback = () =>
   files("docs/src/content/docs/sign-in/*.md").filter((path) => !read(path).includes(CALLBACK));
@@ -53,7 +58,7 @@ function requestsToOtherServers() {
 
 const checks = {
   "settings missing in reference/settings.md": missingSettings,
-  "wrong check times in use/alerts.md": wrongCheckTimes,
+  "wrong check times in use/alerts.md or bot-words.ts": wrongCheckTimes,
   "sign-in guides without the callback address": guidesWithoutCallback,
   "start files that do not exist": missingStartFiles,
   "words that the bot does not say": unknownBotWords,
