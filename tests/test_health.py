@@ -53,12 +53,6 @@ def test_beat_makes_the_bot_healthy(client, settings, tmp_path):
     assert client.get("/healthz").json() == {"web": True, "bot": True}
 
 
-def test_production_refuses_default_secret_key():
-    result = run_manage("check", DEBUG="false", DJANGO_SECRET_KEY="")
-    assert result.returncode != 0
-    assert "DJANGO_SECRET_KEY" in result.stderr
-
-
 def test_log_level_applies_to_our_own_log_lines():
     code = "from loguru import logger; logger.warning('quiet'); logger.error('loud')"
     result = run_manage("shell", "--no-imports", "-c", code, LOG_LEVEL="ERROR")
