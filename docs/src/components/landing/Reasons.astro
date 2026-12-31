@@ -2,6 +2,7 @@
 import { WORDS } from "../../motion/bot-words";
 
 const checks = ["8:00", "10:00", "12:00", "14:00", "16:00", "18:00", "19:50", "20:01"];
+const privacy = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/reference/privacy/`;
 const sent: Record<string, number> = { "10:00": 2, "20:01": 1 };
 ---
 
@@ -36,10 +37,10 @@ const sent: Record<string, number> = { "10:00": 2, "20:01": 1 };
   </div>
   <div class="row">
     <div>
-      <h2>Your data stays with you</h2>
+      <h2>You run it yourself</h2>
       <p>
-        You run it on your own computer, for yourself, family or friends. The panel shows what was found, what was sent, and why a
-        home was hidden. The bot never asks for the password of a housing site.
+        It runs on your own computer, for you, your family or friends. The panel shows what was found, what was sent, and why a
+        home was hidden. The bot never asks for the password of a housing site. <a href={privacy}>What it stores, and who can see it</a>
       </p>
     </div>
     <div class="shot why">
