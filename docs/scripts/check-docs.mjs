@@ -1,6 +1,7 @@
 // Fails the build when a guide no longer says what the code does.
 import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { WORDS } from "../src/motion/bot-words.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(root + path, "utf8");
@@ -33,6 +34,13 @@ const missingStartFiles = () =>
     .flatMap((path) => [...read(path).matchAll(/woonalert\/main\/(\S+)/g)].map((match) => match[1]))
     .filter((path) => files(path).length === 0);
 
+function unknownBotWords() {
+  const code = files("{bot,homes,panel}/**/*.py").map(read).join("\n");
+  return Object.values(WORDS)
+    .map(({ text, code: inCode }) => inCode ?? text)
+    .filter((words) => !code.includes(words));
+}
+
 function requestsToOtherServers() {
   const loaded = /<(?:script|img|iframe|source)\b[^>]*\bsrc="(?:https?:)?\/\/[^"]+"|<link\b(?=[^>]*rel="(?:stylesheet|preload|icon)")[^>]*href="https?:[^"]+"/g;
   return files("docs/dist/**/*.html").flatMap((path) => read(path).match(loaded) ?? []);
@@ -43,6 +51,7 @@ const checks = {
   "wrong check times in use/alerts.md": wrongCheckTimes,
   "sign-in guides without the callback address": guidesWithoutCallback,
   "start files that do not exist": missingStartFiles,
+  "words that the bot does not say": unknownBotWords,
   "requests to other servers": requestsToOtherServers,
 };
 
