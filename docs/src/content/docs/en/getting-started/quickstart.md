@@ -29,29 +29,10 @@ mkdir woonalert && cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
 ```
 
-Do you have a domain, but no reverse proxy yet? Use the [setup with Caddy](reverse-proxy.md#no-proxy-yet) instead.
+Do you have a domain, but no reverse proxy yet? Use the [setup with Caddy](reverse-proxy.md#no-proxy-yet) instead. Do you have
+[your own proxy](reverse-proxy.md#your-own-proxy)? Put its address in `APP_URL` in `compose.yml`. Else you change nothing.
 
-## 2. Fill in the values
-
-Open `compose.yml` and change these:
-
-| Setting | What to fill in |
-|---|---|
-| `TELEGRAM_BOT_NAME` | The user name of your bot, without `@` |
-| `APP_URL` | Leave it as it is, or fill in the address of the panel if you have [your own proxy](reverse-proxy.md#your-own-proxy) |
-
-## 3. Fill in the secrets
-
-Make a file with the name `.env` next to `compose.yml`:
-
-```bash
-DJANGO_SECRET_KEY='a long random text'
-TELEGRAM_BOT_TOKEN='the token from @BotFather'
-```
-
-This command makes a good random text: `openssl rand -hex 32`. Never share this file.
-
-## 4. Start it
+## 2. Start it
 
 ```bash
 docker compose up -d
@@ -61,20 +42,26 @@ docker compose ps
 After about half a minute, the second command shows `healthy`. If not, see
 [Logs and problems](../server/logs-and-problems.md).
 
-## 5. Choose a password
+## 3. Choose a password
 
-1. Open the address from `APP_URL`, such as `http://localhost:8000`.
+1. Open `http://localhost:8000`, or the address of your proxy.
 2. Choose a password of at least 10 characters.
 3. Does the page ask for a setup code? It is in the logs: `docker compose logs woonalert`. The page only asks for it when
    `APP_URL` is not `localhost`, so that a stranger cannot be faster than you.
 
 Do you use a login server? Then you do not see this page, and you log in there.
 
-## 6. Invite the first person
+## 4. Connect your bot
 
-1. Open the panel.
-2. Open **People** and press **Add a person**.
-3. Fill in a name, and press **Save and make invite link**.
-4. Send the link to that person, or open it yourself on your phone.
+1. [Make a Telegram bot](telegram-bot.md). BotFather gives you a token.
+2. Paste the token in the panel and press **Connect**.
+
+Woonalert checks the token with Telegram. The bot starts a few seconds later.
+
+## 5. Invite the first person
+
+1. Open **People** and press **Add a person**.
+2. Fill in a name, and press **Save and make invite link**.
+3. Send the link to that person, or open it yourself on your phone.
 
 The bot then asks [a few questions](../use/setup.mdx), and sends the homes that fit.

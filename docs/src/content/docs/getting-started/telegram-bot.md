@@ -11,15 +11,33 @@ Elke installatie van woonalert heeft een eigen bot. Die maak je in Telegram, met
 3. Kies een gebruikersnaam. Die moet eindigen op `bot`, zoals `mijn_woningen_bot`.
 4. BotFather stuurt een token. Dat is het wachtwoord van je bot.
 
-Zet de waarden in je installatie:
-
-- de gebruikersnaam, zonder `@`, in `TELEGRAM_BOT_NAME` in `compose.yml`
-- het token in `TELEGRAM_BOT_TOKEN` in `.env`
+Plak het token in het beheerpaneel, op de pagina **Bot**. Na een nieuwe installatie opent het paneel deze pagina vanzelf.
 
 :::caution
-Iedereen met het token kan zich voordoen als je bot. Is het uitgelekt? Stuur `/revoke` naar BotFather, zet het nieuwe
-token in `.env` en voer `docker compose up -d` uit.
+Iedereen met het token kan zich voordoen als je bot. Is het uitgelekt? Stuur `/revoke` naar BotFather en plak het nieuwe
+token op de pagina **Bot**.
 :::
+
+Met een andere bot heeft iedereen een nieuwe [uitnodiging](../use/invite.mdx) nodig. Hun instellingen blijven staan.
+
+## Het token in een bestand
+
+Heb je instellingen liever in een bestand? Zet deze regels onder `environment` in `compose.yml`, met de gebruikersnaam van je
+bot zonder `@`:
+
+```yaml
+TELEGRAM_BOT_NAME: mijn_woningen_bot
+TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
+```
+
+En zet het token in `.env`:
+
+```bash
+TELEGRAM_BOT_TOKEN='het token van @BotFather'
+```
+
+Deze waarden gaan voor op het paneel, en de pagina **Bot** staat dan niet in het menu. Heb je een nieuw token? Verander het in
+`.env` en voer `docker compose up -d` uit.
 
 ## Wie de bot kan gebruiken
 

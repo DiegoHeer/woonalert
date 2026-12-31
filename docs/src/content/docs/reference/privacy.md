@@ -19,9 +19,13 @@ Van elke beheerder: de gegevens die de loginserver stuurt, zoals het e-mailadres
 foto en de groepen. Zonder loginserver: de naam en een hash van het wachtwoord. Een hash is een onleesbare vorm die niemand kan
 terugrekenen naar het wachtwoord.
 
+Van de bot: de naam en het token, als je het token in het paneel plakte. De bot heeft het echte token nodig, dus het staat
+leesbaar in de database.
+
 Van elke woning: wat de woningsite openbaar toont.
 
-Alles staat in één databasebestand in het Docker-volume. Het bestand is niet versleuteld. Zorg dus dat je computer en je
+Alles staat in één databasebestand in het Docker-volume. Daarnaast staat `secret_key`, de sleutel die de logins beschermt. De
+bestanden zijn niet versleuteld. Zorg dus dat je computer en je
 back-ups veilig zijn.
 
 ## Wie het kan zien

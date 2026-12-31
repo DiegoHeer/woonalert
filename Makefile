@@ -9,7 +9,7 @@ texts: ; DEBUG=true uv run python manage.py makemessages -l nl --no-location --n
 texts-ready: ; @DEBUG=true uv run python manage.py compilemessages -i .venv -v0
 deploy-files:
 	@for file in deploy/*/compose.yml; do \
-	DJANGO_SECRET_KEY=x TELEGRAM_BOT_TOKEN=x WOONALERT_DOMAIN=example.com \
+	WOONALERT_DOMAIN=example.com \
 	docker compose -f $$file config -q || exit 1; done
 	docker run --rm -e WOONALERT_DOMAIN=example.com -v "$(CURDIR)/deploy/caddy:/etc/caddy:ro,z" caddy:2 \
 	caddy validate --config /etc/caddy/Caddyfile

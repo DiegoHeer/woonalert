@@ -15,7 +15,8 @@ bot-token in de logs, maar namen van woningen zijn zichtbaar. Lees de tekst voor
 
 ## De container is niet healthy
 
-Woonalert is `healthy` als het paneel en de bot allebei werken. Het adres `/healthz` vertelt welk deel een probleem heeft:
+Woonalert is `healthy` als het paneel en de bot allebei draaien. Een bot die op een token wacht, telt ook mee: het paneel
+vraagt er dan om. Het adres `/healthz` vertelt welk deel een probleem heeft:
 
 ```bash
 docker compose exec woonalert python -c "import httpx; print(httpx.get('http://localhost:8000/healthz').text)"
@@ -27,6 +28,11 @@ docker compose exec woonalert python -c "import httpx; print(httpx.get('http://l
 
 Lees de logs. `Telegram refused TELEGRAM_BOT_TOKEN` betekent dat het token in `.env` niet klopt. Verbeter het en voer
 `docker compose up -d` uit.
+
+## De bot antwoordt niet
+
+Staat er in het paneel dat Telegram het token weigerde ("Telegram refused the token")? Dan is het token niet meer geldig. Kopieer het token van
+@BotFather en plak het op de pagina **Bot** in het paneel. De bot start dan vanzelf opnieuw.
 
 ## Het paneel toont "Bad Request (400)"
 

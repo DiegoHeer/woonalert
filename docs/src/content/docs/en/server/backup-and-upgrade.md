@@ -20,8 +20,8 @@ docker compose start woonalert
 
 Do not copy the database while woonalert runs: the copy can miss the last changes.
 
-Keep `compose.yml` and `.env` with the backup. The backup holds personal data, such as incomes, so keep it in a safe
-place.
+Keep `compose.yml`, and `.env` if you have one, with the backup. The backup holds personal data, such as incomes, the token of
+your bot and the secret key of the logins. So keep it in a safe place.
 
 ## Restore
 
@@ -46,6 +46,9 @@ docker compose up -d
    ```
 
 4. After about half a minute, `docker compose ps` must show `healthy`.
+
+Keep your own `compose.yml`. You do not need the newest start file. Do you want it? Then first copy your own values, such as
+`TELEGRAM_BOT_NAME`, `TELEGRAM_BOT_TOKEN` and the login server, because the new file does not have them.
 
 `latest` in `compose.yml` always gets the newest version. To choose the moment yourself, use a version number from the
 release notes instead, without the `v`:

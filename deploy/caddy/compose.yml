@@ -2,12 +2,10 @@
 # Before you start:
 #   1. Point a DNS record (A or AAAA) for your woonalert domain at this computer.
 #   2. Open ports 80 and 443 to this computer.
-# Copy this file and the Caddyfile into a new folder and change the values under `environment`.
-# Put the secrets in a `.env` file next to this file, in single quotes:
-#   DJANGO_SECRET_KEY='<a long random text, for example from: openssl rand -hex 32>'
-#   TELEGRAM_BOT_TOKEN='<the token from @BotFather>'
+# Copy this file and the Caddyfile into a new folder.
+# Put your domain in a `.env` file next to this file:
 #   WOONALERT_DOMAIN=woonalert.example.com
-# Then run `docker compose up -d`, open the panel and choose a password. The data lives in the Docker volume `woonalert-data`.
+# Then run `docker compose up -d`, open the panel, choose a password and connect your Telegram bot. The data lives in the Docker volume `woonalert-data`.
 
 services:
   woonalert:
@@ -17,9 +15,6 @@ services:
       - woonalert-data:/data
     environment:
       APP_URL: https://${WOONALERT_DOMAIN:?set WOONALERT_DOMAIN in .env}
-      TELEGRAM_BOT_NAME: your_bot
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
       # Optional, but recommended: log in through a login server instead of with a password.
       # Put OIDC_CLIENT_SECRET='<the client secret from your login server>' in .env too.
       # OIDC_SERVER_URL: https://login.example.com

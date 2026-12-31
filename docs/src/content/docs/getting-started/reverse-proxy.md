@@ -23,11 +23,13 @@ curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/ca
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
 ```
 
-Volg daarna [Snel beginnen](quickstart.md) vanaf stap 2. Er is één verschil: zet je domein in `.env`, niet in `APP_URL`.
+Maak daarnaast een bestand met de naam `.env`, met je domein:
 
 ```bash
 WOONALERT_DOMAIN=woonalert.example.com
 ```
+
+Volg daarna [Snel beginnen](quickstart.md) vanaf stap 2, en open je domein in plaats van `localhost`.
 
 ## Je eigen proxy
 
