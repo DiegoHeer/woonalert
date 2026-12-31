@@ -4,18 +4,18 @@ sidebar:
   order: 3
 ---
 
-This guide connects woonalert to [Authentik](https://goauthentik.io). It uses `https://authentik.example.com` for
-Authentik and `https://woonalert.example.com` for woonalert.
+Zo koppel je woonalert aan [Authentik](https://goauthentik.io). In deze uitleg is `https://authentik.example.com` het adres
+van Authentik en `https://woonalert.example.com` dat van woonalert.
 
 :::note
-This guide follows the documentation of Authentik. Nobody has tested it by hand with woonalert yet. Does a step not work?
-Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
+Deze uitleg volgt de documentatie van Authentik. Niemand heeft hem nog met de hand getest met woonalert. Werkt een stap
+niet? [Open dan een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
-Authentik does not mark e-mail addresses as verified by default, and woonalert needs that. So you first make a scope
-mapping (a rule for what Authentik tells the app).
+Authentik markeert e-mailadressen standaard niet als bevestigd, en woonalert heeft dat wel nodig. Daarom maak je eerst een
+scope mapping (een regel voor wat Authentik aan de app vertelt).
 
-1. In the admin interface, open **Customization → Property Mappings** and create a **Scope Mapping**:
+1. Open in de beheeromgeving **Customization → Property Mappings** en maak een **Scope Mapping**:
    - **Name:** `Woonalert verified email`
    - **Scope name:** `email`
    - **Expression:**
@@ -24,32 +24,33 @@ mapping (a rule for what Authentik tells the app).
      return {"email": request.user.email, "email_verified": True}
      ```
 
-2. Open **Applications → Applications** and create an application with a new provider. Name it `Woonalert`, with the
-   slug `woonalert`.
-3. Choose **OAuth2/OpenID Connect**, and set:
-   - **Client type:** Confidential. Copy the **Client ID** and the **Client Secret**.
-   - **Redirect URIs:** matching mode **Strict**, with `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/`
-   - **Signing key:** choose any key.
-   - **Scopes**, under the advanced settings: replace the standard `email` mapping with `Woonalert verified email`.
-4. Under the bindings, choose who may use the application, or leave it empty.
+2. Open **Applications → Applications** en maak een applicatie met een nieuwe provider. Noem hem `Woonalert`, met de slug
+   `woonalert`.
+3. Kies **OAuth2/OpenID Connect** en stel in:
+   - **Client type:** Confidential. Kopieer de **Client ID** en het **Client Secret**.
+   - **Redirect URIs:** kies **Strict**, met `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/`
+   - **Signing key:** kies een sleutel. Het maakt niet uit welke.
+   - **Scopes**, bij de geavanceerde instellingen: vervang de standaard-mapping voor `email` door
+     `Woonalert verified email`.
+4. Kies bij de bindings wie de applicatie mag gebruiken, of laat dit leeg.
 5. In `compose.yml`:
 
    ```yaml
    OIDC_SERVER_URL: https://authentik.example.com/application/o/woonalert
-   OIDC_CLIENT_ID: <the client ID>
+   OIDC_CLIENT_ID: <de client ID>
    ```
 
    In `.env`:
 
    ```bash
-   OIDC_CLIENT_SECRET='<the client secret>'
+   OIDC_CLIENT_SECRET='<het client secret>'
    ```
 
-   Then run `docker compose up -d`.
+   Voer daarna `docker compose up -d` uit.
 
-   Leave out the `/` at the end of the address.
+   Laat de `/` aan het einde van het adres weg.
 
-## E-mail address
+## E-mailadres
 
-The mapping says that every address is verified. So check in the Authentik system settings that **Allow users to change
-email** is off. With it on, any user can become your admin.
+De mapping zegt dat elk adres bevestigd is. Controleer daarom in de systeeminstellingen van Authentik dat **Allow users to
+change email** uit staat. Staat het aan, dan kan elke gebruiker jouw beheerder worden.

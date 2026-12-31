@@ -1,15 +1,15 @@
 ---
-title: Back up and upgrade
+title: Back-up en nieuwe versie
 sidebar:
   order: 1
 ---
 
-Everything is in one place: the Docker volume `woonalert-data`. It holds the database with the people, their settings and
-the homes. Run the commands on this page in the folder with your `compose.yml`.
+Alles staat op één plek: het Docker-volume `woonalert-data`. Daarin zit de database met de mensen, hun instellingen en de
+woningen. Voer de commando's op deze pagina uit in de map met je `compose.yml`.
 
-## Back up
+## Maak een back-up
 
-The bot is away for a few seconds. Do not do this around 20:00.
+De bot is dan een paar seconden weg. Doe dit niet rond 20:00.
 
 ```bash
 docker compose stop woonalert
@@ -18,14 +18,14 @@ docker run --rm -v woonalert-data:/data:ro -v "$PWD":/backup:z alpine:3.22 \
 docker compose start woonalert
 ```
 
-Do not copy the database while woonalert runs: the copy can miss the last changes.
+Kopieer de database niet terwijl woonalert draait: de laatste wijzigingen kunnen dan ontbreken.
 
-Keep `compose.yml` and `.env` with the backup. The backup holds personal data, such as incomes, so keep it in a safe
-place.
+Bewaar `compose.yml` en `.env` bij de back-up. In de back-up staan persoonlijke gegevens, zoals inkomens. Bewaar hem dus op
+een veilige plek.
 
-## Restore
+## Zet een back-up terug
 
-This replaces everything in the volume. Change the date in the command to that of your backup.
+Dit vervangt alles in het volume. Verander de datum in het commando in die van je back-up.
 
 ```bash
 docker compose stop woonalert
@@ -34,35 +34,35 @@ docker run --rm -v woonalert-data:/data -v "$PWD":/backup:ro,z alpine:3.22 sh -c
 docker compose up -d
 ```
 
-## Upgrade
+## Ga naar een nieuwe versie
 
-1. Read the [release notes](https://github.com/DiegoHeer/woonalert/releases).
-2. Make a backup.
-3. Get the new version and start it:
+1. Lees wat er nieuw is bij de [releases](https://github.com/DiegoHeer/woonalert/releases).
+2. Maak een back-up.
+3. Haal de nieuwe versie op en start hem:
 
    ```bash
    docker compose pull
    docker compose up -d
    ```
 
-4. After about half a minute, `docker compose ps` must show `healthy`.
+4. Na ongeveer een halve minuut moet `docker compose ps` `healthy` tonen.
 
-`latest` in `compose.yml` always gets the newest version. To choose the moment yourself, use a version number from the
-release notes instead, without the `v`:
+Met `latest` in `compose.yml` krijg je altijd de nieuwste versie. Wil je zelf het moment kiezen? Gebruik dan een
+versienummer van de releases, zonder de `v`:
 
 ```yaml
 image: ghcr.io/diegoheer/woonalert:0.2.0
 ```
 
-## Go back to an older version
+## Ga terug naar een oudere versie
 
-Woonalert changes its database to the new version by itself. An older version may not understand the changed database, so
-you need the backup from before the upgrade.
+Woonalert past zijn database zelf aan de nieuwe versie aan. Een oudere versie begrijpt die database misschien niet meer. Je
+hebt dus de back-up van vóór de nieuwe versie nodig.
 
-1. Put the older version number in the `image` line of `compose.yml`.
-2. Follow [Restore](#restore) with that backup.
+1. Zet het oudere versienummer in de regel `image` van `compose.yml`.
+2. Volg [Zet een back-up terug](#zet-een-back-up-terug) met die back-up.
 
-## An older install with a `data` folder
+## Een oudere installatie met een map `data`
 
-Does your file say `./data:/data`? Keep it that way. Your backup is then a copy of that folder, made while woonalert is
-stopped. The folder must belong to user 1000.
+Staat er `./data:/data` in je bestand? Laat dat zo. Je back-up is dan een kopie van die map, gemaakt terwijl woonalert stil
+staat. De map moet van gebruiker 1000 zijn.

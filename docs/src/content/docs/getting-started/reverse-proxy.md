@@ -4,13 +4,13 @@ sidebar:
   order: 4
 ---
 
-The admin panel needs an address with HTTPS. A reverse proxy gives you that: a program that takes the HTTPS requests and
-passes them on to woonalert. The bot itself needs no open port. It asks Telegram for new messages.
+Het beheerpaneel heeft een adres met HTTPS nodig. Daar zorgt een reverse proxy voor: een programma dat de HTTPS-verzoeken
+aanneemt en doorgeeft aan woonalert. De bot zelf heeft geen open poort nodig. Hij vraagt Telegram om nieuwe berichten.
 
-## No proxy yet
+## Nog geen proxy
 
-This setup starts woonalert together with [Caddy](https://caddyserver.com), which gets the HTTPS certificate for you.
-You need a domain that points to your computer, and ports 80 and 443 open to it.
+Deze opzet start woonalert samen met [Caddy](https://caddyserver.com). Caddy regelt het HTTPS-certificaat voor je. Je hebt
+een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten open staan.
 
 ```bash
 mkdir woonalert && cd woonalert
@@ -18,25 +18,25 @@ curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/ca
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
 ```
 
-Follow the [Quickstart](quickstart.md) from step 2. There is one difference: put your domain in `.env`, not in `APP_URL`.
+Volg daarna [Snel beginnen](quickstart.md) vanaf stap 2. Er is één verschil: zet je domein in `.env`, niet in `APP_URL`.
 
 ```bash
 WOONALERT_DOMAIN=woonalert.example.com
 ```
 
-## Your own proxy
+## Je eigen proxy
 
-Use `deploy/basic/compose.yml`, and send the requests to port `8000`. The proxy must:
+Gebruik `deploy/basic/compose.yml` en stuur de verzoeken naar poort `8000`. De proxy moet:
 
-- use its own domain or subdomain. A path such as `https://example.com/woonalert` does not work.
-- pass on the `Host` header. The panel only answers to the name in `APP_URL`.
-- set the `X-Forwarded-Proto` header to `https`. Else the login fails.
+- een eigen domein of subdomein gebruiken. Een pad zoals `https://example.com/woonalert` werkt niet.
+- de `Host`-header doorgeven. Het paneel antwoordt alleen op de naam in `APP_URL`.
+- de header `X-Forwarded-Proto` op `https` zetten. Anders mislukt de login.
 
-The file lets only the same computer reach port `8000`. Is your proxy on another computer? Put the private
-address of the woonalert computer in the `ports` line, such as `"192.168.1.10:8000:8000"`.
+Met dit bestand kan alleen dezelfde computer bij poort `8000`. Staat je proxy op een andere computer? Zet dan het
+privéadres van de woonalert-computer in de regel `ports`, zoals `"192.168.1.10:8000:8000"`.
 
 :::caution
-Do not leave the address out. Docker then opens the port to everyone, and a firewall such as ufw does not stop that.
+Laat het adres niet weg. Docker zet de poort dan open voor iedereen, en een firewall zoals ufw houdt dat niet tegen.
 :::
 
 ### Caddy
@@ -49,7 +49,7 @@ woonalert.example.com {
 
 ### Traefik
 
-Remove the `ports` lines, put woonalert in the network of Traefik, and add labels:
+Haal de `ports`-regels weg, zet woonalert in het netwerk van Traefik en voeg labels toe:
 
 ```yaml
 services:

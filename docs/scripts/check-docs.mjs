@@ -6,15 +6,16 @@ import { CHECK_TIMES, WORDS } from "../src/motion/bot-words.ts";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(root + path, "utf8");
 const files = (pattern) => globSync(pattern, { cwd: root });
-const guide = (path) => read(`docs/src/content/docs/${path}.md`);
+const DOCS = "docs/src/content/docs/";
+const inBothLanguages = (path) => [`${DOCS}${path}.md`, `${DOCS}en/${path}.md`].map(read);
 
 const INTERNAL = ["debug", "database_path", "telegram_api_url", "delivery_seconds", "rijnmond_url", "haaglanden_url"];
 const CALLBACK = "/accounts/oidc/pocket-id/login/callback/";
 
 function missingSettings() {
   const names = [...read("config/env.py").matchAll(/^ {4}(\w+): /gm)].map((match) => match[1]);
-  const settings = guide("reference/settings");
-  return names.filter((name) => !INTERNAL.includes(name) && !settings.includes(`\`${name.toUpperCase()}\``));
+  const wanted = names.filter((name) => !INTERNAL.includes(name)).map((name) => `\`${name.toUpperCase()}\``);
+  return inBothLanguages("reference/settings").flatMap((guide) => wanted.filter((name) => !guide.includes(name)));
 }
 
 function wrongCheckTimes() {
@@ -22,8 +23,10 @@ function wrongCheckTimes() {
   const hours = line.match(/for hour in \(([^)]*)\)/)[1].split(", ").map((hour) => `${hour}:00`);
   const others = [...line.matchAll(/time\((\d+), (\d+)\)/g)].map(([, hour, minute]) => `${hour}:${minute.padStart(2, "0")}`);
   const inCode = [...hours, ...others];
-  const inGuide = guide("use/alerts").match(/eight times a day:([^.]*)\./)[1].match(/\b\d{1,2}:\d{2}\b/g);
-  return [...differences(inCode, inGuide), ...differences(inCode, CHECK_TIMES)];
+  const inGuides = inBothLanguages("use/alerts").map(
+    (guide) => guide.match(/(?:eight times a day|acht keer per dag)[^:]*:([^.]*)\./)[1].match(/\b\d{1,2}:\d{2}\b/g),
+  );
+  return [...inGuides, CHECK_TIMES].flatMap((times) => differences(inCode, times));
 }
 
 const differences = (left, right) => [
@@ -32,10 +35,10 @@ const differences = (left, right) => [
 ];
 
 const guidesWithoutCallback = () =>
-  files("docs/src/content/docs/sign-in/*.md").filter((path) => !read(path).includes(CALLBACK));
+  files(`${DOCS}**/sign-in/*.md`).filter((path) => !read(path).includes(CALLBACK));
 
 const missingStartFiles = () =>
-  files("docs/src/content/docs/**/*.{md,mdx}")
+  files(`${DOCS}**/*.{md,mdx}`)
     .flatMap((path) => [...read(path).matchAll(/woonalert\/main\/(\S+)/g)].map((match) => match[1]))
     .filter((path) => files(path).length === 0);
 
@@ -44,6 +47,12 @@ function unknownBotWords() {
   return Object.values(WORDS)
     .map(({ text, code: inCode }) => inCode ?? text)
     .filter((words) => !code.includes(words));
+}
+
+function guidesInOneLanguage() {
+  const all = files(`${DOCS}**/*.{md,mdx}`).map((path) => path.slice(DOCS.length));
+  const english = all.filter((path) => path.startsWith("en/")).map((path) => path.slice(3));
+  return differences(all.filter((path) => !path.startsWith("en/")), english);
 }
 
 function wrongRents() {
@@ -61,6 +70,7 @@ const checks = {
   "wrong check times in use/alerts.md or bot-words.ts": wrongCheckTimes,
   "sign-in guides without the callback address": guidesWithoutCallback,
   "start files that do not exist": missingStartFiles,
+  "guides in one language only": guidesInOneLanguage,
   "words that the bot does not say": unknownBotWords,
   "rents of the bot that the drawings do not have": wrongRents,
   "requests to other servers": requestsToOtherServers,

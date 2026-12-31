@@ -1,29 +1,29 @@
 ---
-title: Local development
+title: Zelf ontwikkelen
 sidebar:
   order: 1
 ---
 
-Woonalert takes no code pull requests yet. This page is for people who want to change their own copy. See
-[CONTRIBUTING.md](https://github.com/DiegoHeer/woonalert/blob/main/CONTRIBUTING.md) for bugs and ideas.
+Woonalert neemt nog geen pull requests met code aan. Deze pagina is voor mensen die hun eigen kopie willen aanpassen. Zie
+[CONTRIBUTING.md](https://github.com/DiegoHeer/woonalert/blob/main/CONTRIBUTING.md) voor fouten en ideeën.
 
-You need [uv](https://docs.astral.sh/uv/), GNU gettext, and Docker for `make verify`.
+Je hebt [uv](https://docs.astral.sh/uv/) en GNU gettext nodig, en Docker voor `make verify`.
 
-1. Make a second [Telegram bot](../getting-started/telegram-bot.md) for tests. Put its name and token in `.env`:
+1. Maak een tweede [Telegram-bot](../getting-started/telegram-bot.md) om mee te testen. Zet de naam en het token in `.env`:
 
    ```bash
-   TELEGRAM_BOT_NAME=my_test_bot
-   TELEGRAM_BOT_TOKEN='the token of the test bot'
+   TELEGRAM_BOT_NAME=mijn_test_bot
+   TELEGRAM_BOT_TOKEN='het token van de testbot'
    ```
 
-2. Start the panel and the bot:
+2. Start het paneel en de bot:
 
    ```bash
    uv sync
    make dev
    ```
 
-3. Without a login server, make a login with a password. It only works in development:
+3. Heb je geen loginserver? Maak dan een login met een wachtwoord. Dat werkt alleen tijdens het ontwikkelen:
 
    ```bash
    DEBUG=true uv run python manage.py createsuperuser
@@ -31,19 +31,19 @@ You need [uv](https://docs.astral.sh/uv/), GNU gettext, and Docker for `make ver
 
 4. Open `http://localhost:8000`.
 
-## Commands
+## Commando's
 
-| Command | What it does |
+| Commando | Wat het doet |
 |---|---|
-| `make test` | The unit tests |
-| `make lint` | The style checks |
-| `make fmt` | Fix the style |
-| `make texts` | Collect new texts for the Dutch translation in `locale/nl` |
-| `make verify` | Build the image and test the running container, with stand-ins for Telegram and the housing sites |
+| `make test` | De unittests |
+| `make lint` | De stijlcontroles |
+| `make fmt` | Verbeter de stijl |
+| `make texts` | Verzamel nieuwe teksten voor de Nederlandse vertaling in `locale/nl` |
+| `make verify` | Bouw de image en test de draaiende container, met nagemaakte versies van Telegram en de woningsites |
 
-## This website
+## Deze website
 
-It is in `docs/`, and needs Node 24 and pnpm:
+Die staat in `docs/`, en heeft Node 24 en pnpm nodig:
 
 ```bash
 cd docs
@@ -51,8 +51,10 @@ pnpm install
 pnpm dev
 ```
 
-The clips of the admin panel are films of the real panel, with made-up people and homes. After a change of the panel or the
-story animation, make them again. You need `img2webp` and `cwebp`, from the package `webp`:
+De Nederlandse pagina's staan in `src/content/docs/`, de Engelse in `src/content/docs/en/`. Elke pagina bestaat in beide talen.
+
+De filmpjes van het beheerpaneel tonen het echte paneel, met verzonnen mensen en woningen. Heb je het paneel of de animatie op de
+voorpagina veranderd? Maak de filmpjes dan opnieuw. Je hebt `img2webp` en `cwebp` nodig, uit het pakket `webp`:
 
 ```bash
 make clips

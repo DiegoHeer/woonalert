@@ -4,21 +4,22 @@ sidebar:
   order: 4
 ---
 
-This guide connects woonalert to [Keycloak](https://www.keycloak.org). It uses `https://keycloak.example.com` for
-Keycloak, a realm with the name `home`, and `https://woonalert.example.com` for woonalert.
+Zo koppel je woonalert aan [Keycloak](https://www.keycloak.org). In deze uitleg is `https://keycloak.example.com` het adres
+van Keycloak, met een realm die `home` heet, en `https://woonalert.example.com` dat van woonalert.
 
 :::note
-This guide follows the documentation of Keycloak. Nobody has tested it by hand with woonalert yet. Does a step not work?
-Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
+Deze uitleg volgt de documentatie van Keycloak. Niemand heeft hem nog met de hand getest met woonalert. Werkt een stap niet?
+[Open dan een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
-1. In the admin console, choose your realm.
-2. Open **Clients** and click **Create client**.
-3. Keep **Client type** OpenID Connect. Set **Client ID** to `woonalert`. Click **Next**.
-4. Turn on **Client authentication**. Keep only **Standard flow**. Turn on **Require PKCE** with the method `S256`.
-   Click **Next**.
-5. Set **Valid redirect URIs** to `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/`. Click **Save**.
-6. Open the **Credentials** tab and copy the **Client Secret**.
+1. Kies je realm in de beheeromgeving.
+2. Open **Clients** en klik op **Create client**.
+3. Laat **Client type** op OpenID Connect staan. Vul bij **Client ID** `woonalert` in. Klik op **Next**.
+4. Zet **Client authentication** aan. Laat alleen **Standard flow** aan. Zet **Require PKCE** aan met de methode `S256`. Klik
+   op **Next**.
+5. Vul bij **Valid redirect URIs** `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/` in. Klik op
+   **Save**.
+6. Open het tabblad **Credentials** en kopieer het **Client Secret**.
 7. In `compose.yml`:
 
    ```yaml
@@ -29,14 +30,15 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
    In `.env`:
 
    ```bash
-   OIDC_CLIENT_SECRET='<the client secret>'
+   OIDC_CLIENT_SECRET='<het client secret>'
    ```
 
-   Then run `docker compose up -d`.
+   Voer daarna `docker compose up -d` uit.
 
-## E-mail address
+## E-mailadres
 
-Your user needs an e-mail address with **Email verified** turned on. You find it under **Users**.
+Je gebruiker heeft een e-mailadres nodig waarbij **Email verified** aan staat. Dat vind je onder **Users**.
 
-People can change their own address in Keycloak by default. To stop that, open **Realm settings → User profile**, click
-`email`, and clear **User** under **Who can edit?**. Also keep **User registration** off under **Realm settings → Login**.
+Mensen kunnen in Keycloak standaard hun eigen adres wijzigen. Wil je dat niet? Open **Realm settings → User profile**, klik
+op `email` en haal het vinkje weg bij **User** onder **Who can edit?**. Laat ook **User registration** uit staan onder
+**Realm settings → Login**.

@@ -1,58 +1,58 @@
 ---
-title: Logs and problems
+title: Logs en problemen
 sidebar:
   order: 2
 ---
 
-## Read the logs
+## Lees de logs
 
 ```bash
 docker compose logs --tail 100 woonalert
 ```
 
-For more detail, set `LOG_LEVEL: DEBUG` in `compose.yml` and run `docker compose up -d`. Woonalert hides the bot token in
-its logs, but names of homes are visible. Read the text before you share it.
+Wil je meer details? Zet `LOG_LEVEL: DEBUG` in `compose.yml` en voer `docker compose up -d` uit. Woonalert verbergt het
+bot-token in de logs, maar namen van woningen zijn zichtbaar. Lees de tekst voordat je hem deelt.
 
-## The container is not healthy
+## De container is niet healthy
 
-Woonalert is `healthy` when both the panel and the bot work. The address `/healthz` tells which part has a problem:
+Woonalert is `healthy` als het paneel en de bot allebei werken. Het adres `/healthz` vertelt welk deel een probleem heeft:
 
 ```bash
 docker compose exec woonalert python -c "import httpx; print(httpx.get('http://localhost:8000/healthz').text)"
 ```
 
-`"bot": false` means that the bot did not show a sign of life for five minutes. The usual cause is no internet.
+`"bot": false` betekent dat de bot vijf minuten geen teken van leven gaf. Meestal is er dan geen internet.
 
-## The container keeps restarting
+## De container start steeds opnieuw
 
-Read the logs. `Telegram refused TELEGRAM_BOT_TOKEN` means that the token in `.env` is wrong. Correct it and run
-`docker compose up -d`.
+Lees de logs. `Telegram refused TELEGRAM_BOT_TOKEN` betekent dat het token in `.env` niet klopt. Verbeter het en voer
+`docker compose up -d` uit.
 
-## The panel shows "Bad Request (400)"
+## Het paneel toont "Bad Request (400)"
 
-The address in the browser is not the one in `APP_URL`, or the proxy does not pass on the `Host` header. See
+Het adres in de browser is niet het adres in `APP_URL`, of de proxy geeft de `Host`-header niet door. Zie
 [Reverse proxy](../getting-started/reverse-proxy.md).
 
-## The login fails
+## De login mislukt
 
-- **"This account has no access":** the address is not in `ADMIN_EMAILS`, or the login server does not say that it is
-  verified. See [Connect a login server](../getting-started/login-server.md#the-e-mail-address-must-be-verified).
-- **The login server refuses the callback address:** compare it letter by letter with
-  `<APP_URL>/accounts/oidc/pocket-id/login/callback/`. If it starts with `http://`, the proxy does not set
-  `X-Forwarded-Proto`.
-- **An error before you see the login server:** the container cannot reach `OIDC_SERVER_URL`. Your browser can reach it,
-  but the container must reach it too.
+- **"This account has no access":** het adres staat niet in `ADMIN_EMAILS`, of de loginserver zegt niet dat het bevestigd is.
+  Zie [Koppel een loginserver](../getting-started/login-server.md#het-e-mailadres-moet-bevestigd-zijn).
+- **De loginserver weigert het callback-adres:** vergelijk het letter voor letter met
+  `<APP_URL>/accounts/oidc/pocket-id/login/callback/`. Begint het met `http://`? Dan zet de proxy `X-Forwarded-Proto` niet.
+- **Een fout voordat je de loginserver ziet:** de container kan `OIDC_SERVER_URL` niet bereiken. Je browser kan dat misschien
+  wel, maar de container moet het ook kunnen.
 
-## A person gets no homes
+## Iemand krijgt geen woningen
 
-1. Open **People**. The state must be **Gets homes**.
-2. Open **Today**. The checks must be good. Press **Check now** to try one.
-3. Open **Homes** and choose the person. **Why not?** tells why a home was hidden.
+1. Open **People**. De status moet **Gets homes** zijn.
+2. Open **Today**. De controles moeten goed zijn. Klik op **Check now** om er een te proberen.
+3. Open **Homes** en kies de persoon. Bij **Why not?** staat waarom een woning verborgen bleef.
 
-If the state is **Paused** and nobody pressed pause, the person blocked the bot in Telegram. They must unblock it and send
-`/start`.
+Is de status **Paused** en heeft niemand op pauze gezet? Dan heeft de persoon de bot geblokkeerd in Telegram. Die moet de
+blokkade opheffen en `/start` sturen.
 
-## A housing site fails
+## Een woningsite werkt niet
 
-A site can be away for a short time, and the next check tries again. Does it fail all day? The site may have changed.
-Look for a newer version, or [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
+Een site kan even weg zijn. De volgende controle probeert het opnieuw. Mislukt het de hele dag? Dan is de site misschien
+veranderd. Kijk of er een nieuwere versie is, of
+[open een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
