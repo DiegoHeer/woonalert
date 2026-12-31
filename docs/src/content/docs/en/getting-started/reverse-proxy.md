@@ -30,7 +30,8 @@ WOONALERT_DOMAIN=woonalert.example.com
 
 ## Your own proxy
 
-Use `deploy/basic/compose.yml`, and send the requests to port `8000`. The proxy must:
+Use `deploy/basic/compose.yml`, and send the requests to port `8000`. Change `APP_URL` in that file to the address of your
+proxy, such as `https://woonalert.example.com`, and run `docker compose up -d`. The proxy must:
 
 - use its own domain or subdomain. A path such as `https://example.com/woonalert` does not work.
 - pass on the `Host` header. The panel only answers to the name in `APP_URL`.

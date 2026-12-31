@@ -31,7 +31,8 @@ WOONALERT_DOMAIN=woonalert.example.com
 
 ## Je eigen proxy
 
-Gebruik `deploy/basic/compose.yml` en stuur de verzoeken naar poort `8000`. De proxy moet:
+Gebruik `deploy/basic/compose.yml` en stuur de verzoeken naar poort `8000`. Verander `APP_URL` in dat bestand in het adres
+van je proxy, zoals `https://woonalert.example.com`, en voer `docker compose up -d` uit. De proxy moet:
 
 - een eigen domein of subdomein gebruiken. Een pad zoals `https://example.com/woonalert` werkt niet.
 - de `Host`-header doorgeven. Het paneel antwoordt alleen op de naam in `APP_URL`.

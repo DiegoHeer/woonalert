@@ -15,11 +15,13 @@ for Pocket ID and `https://woonalert.example.com` for woonalert.
 3. Click **Create client**. Copy the **Client secret** now, because Pocket ID shows it only once. Also copy the
    **Client ID**.
 4. Open the **Access** tab, and choose who may sign in. A new client can let no one in.
-5. In `compose.yml`:
+5. In `compose.yml`, remove the `#` in front of these four lines and fill them in:
 
    ```yaml
    OIDC_SERVER_URL: https://id.example.com
    OIDC_CLIENT_ID: <the client ID>
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: you@example.com
    ```
 
    In `.env`:

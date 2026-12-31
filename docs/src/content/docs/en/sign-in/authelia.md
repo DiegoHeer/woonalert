@@ -46,11 +46,13 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
    Keep `client_secret_post`. Woonalert sends the secret that way.
 
 4. Restart Authelia.
-5. In `compose.yml`:
+5. In `compose.yml`, remove the `#` in front of these four lines and fill them in:
 
    ```yaml
    OIDC_SERVER_URL: https://auth.example.com
    OIDC_CLIENT_ID: woonalert
+   OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+   ADMIN_EMAILS: you@example.com
    ```
 
    In `.env`:
