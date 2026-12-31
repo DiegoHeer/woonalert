@@ -32,13 +32,26 @@ jobs:
       - run: uv sync --locked
       - run: make verify
 
+  docs:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: docs}}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with: {package_json_file: docs/package.json}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: {node-version: 24, cache: pnpm, cache-dependency-path: docs/pnpm-lock.yaml}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
   # The only check that main needs. Keep its name when you change the other jobs.
   verify:
     if: always()
-    needs: [check, image]
+    needs: [check, image, docs]
     runs-on: ubuntu-latest
     steps:
       - name: Every job passed, and none was skipped
-        run: test "$RESULTS" = "success success"
+        run: test "$RESULTS" = "success success success"
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}

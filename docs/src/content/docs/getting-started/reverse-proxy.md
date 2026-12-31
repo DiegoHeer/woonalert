@@ -1,0 +1,80 @@
+---
+title: Reverse proxy
+sidebar:
+  order: 4
+---
+
+The admin panel needs an address with HTTPS. A reverse proxy gives you that: a program that takes the HTTPS requests and
+passes them on to woonalert. The bot itself needs no open port. It asks Telegram for new messages.
+
+## No proxy yet
+
+This setup starts woonalert together with [Caddy](https://caddyserver.com), which gets the HTTPS certificate for you.
+You need a domain that points to your computer, and ports 80 and 443 open to it.
+
+```bash
+mkdir woonalert && cd woonalert
+curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/compose.yml
+curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
+```
+
+Follow the [Quickstart](quickstart.md) from step 2. There is one difference: put your domain in `.env`, not in `APP_URL`.
+
+```bash
+WOONALERT_DOMAIN=woonalert.example.com
+```
+
+## Your own proxy
+
+Use `deploy/basic/compose.yml`, and send the requests to port `8000`. The proxy must:
+
+- use its own domain or subdomain. A path such as `https://example.com/woonalert` does not work.
+- pass on the `Host` header. The panel only answers to the name in `APP_URL`.
+- set the `X-Forwarded-Proto` header to `https`. Else the login fails.
+
+The file lets only the same computer reach port `8000`. Is your proxy on another computer? Put the private
+address of the woonalert computer in the `ports` line, such as `"192.168.1.10:8000:8000"`.
+
+:::caution
+Do not leave the address out. Docker then opens the port to everyone, and a firewall such as ufw does not stop that.
+:::
+
+### Caddy
+
+```text
+woonalert.example.com {
+	reverse_proxy localhost:8000
+}
+```
+
+### Traefik
+
+Remove the `ports` lines, put woonalert in the network of Traefik, and add labels:
+
+```yaml
+services:
+  woonalert:
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.woonalert.rule=Host(`woonalert.example.com`)
+      - traefik.http.routers.woonalert.entrypoints=websecure
+      - traefik.http.routers.woonalert.tls.certresolver=letsencrypt
+      - traefik.http.services.woonalert.loadbalancer.server.port=8000
+```
+
+### nginx
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name woonalert.example.com;
+    ssl_certificate     /etc/ssl/woonalert.example.com/fullchain.pem;
+    ssl_certificate_key /etc/ssl/woonalert.example.com/privkey.pem;
+
+    location / {
+        proxy_pass http://localhost:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```

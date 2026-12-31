@@ -1,0 +1,22 @@
+@font-face { font-family: Figtree; src: url(../fonts/figtree-latin-ext.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+100-2AF, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: Figtree; src: url(../fonts/figtree-latin.woff2) format("woff2"); font-weight: 300 900; font-display: swap; unicode-range: U+20-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2026, U+2039-203A, U+20AC, U+2122; }
+@font-face { font-family: Gabarito; src: url(../fonts/gabarito-latin-ext.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+100-2AF, U+300-36F, U+1E00-1EFF; }
+@font-face { font-family: Gabarito; src: url(../fonts/gabarito-latin.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+20-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2026, U+2039-203A, U+20AC, U+2122; }
+
+/* The colours of the admin panel (panel/static/panel/panel.css). Yellow (--lamp) means one thing: a home was found. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3f7f5, #0a1612);
+  --surface: light-dark(#fff, #12231c);
+  --line: light-dark(#d3dfd9, #284036);
+  --ink: light-dark(#10231c, #e9f2ed);
+  --soft: light-dark(#50665d, #9db4aa);
+  --leaf: light-dark(#17664c, #6fd3ab);
+  --on-leaf: light-dark(#fff, #062017);
+  --mist: light-dark(#e0eee7, #1b382d);
+  --brick: light-dark(#b2352a, #ff9b8e);
+  --lamp: #ffc53d;
+  --bottle: #0e3b2c;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
