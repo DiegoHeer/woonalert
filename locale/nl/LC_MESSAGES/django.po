@@ -116,15 +116,15 @@ msgstr "Altijd tonen"
 msgid "How many kilometres away is still OK? This is a straight line, so the trip is longer. Tap or type a number."
 msgstr "Hoeveel kilometer ver is nog goed? Dit is een rechte lijn, dus de reis is langer. Tik op een getal of typ er een."
 
-msgid "Choose a whole number from 1 to 100."
-msgstr "Kies een heel getal van 1 tot en met 100."
-
 #, python-format
 msgid "You can save %(count)s places. Remove one first."
 msgstr "Je kunt %(count)s plekken bewaren. Verwijder er eerst een."
 
 msgid "Location"
 msgstr "Locatie"
+
+msgid "Choose a whole number from 1 to 100."
+msgstr "Kies een heel getal van 1 tot en met 100."
 
 msgid "I cannot search for addresses now. Send a location, or try again later."
 msgstr "Ik kan nu geen adressen zoeken. Stuur een locatie, of probeer het later opnieuw."

@@ -28,8 +28,8 @@ clips/    films the panel and the story for the website and the README
 2. The bot and the web server are two processes on one SQLite file. Change what a person
    wants (towns, rent, household, places) only through `save_and_judge` or `judging_after`, else the bot can send a home that fitted only the
    old settings.
-3. A value that a site does not give is `None`, never a guess. For the town, rent and bedrooms,
-   the person then gets a warning to check it.
+3. A value that a site does not give is `None`, never a guess. For the town, rent and bedrooms, and for the position
+   when a place has a limit, the person then gets a warning to check it.
 4. Telegram addresses contain the bot token. Keep `httpx` logs at WARNING, and `diagnose=False` in the logger:
    a traceback could show an income.
 5. After a change of a text, run `make texts` and translate it in `locale/nl`. The `.mo` files are not in git.

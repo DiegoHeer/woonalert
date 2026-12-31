@@ -318,3 +318,18 @@ def test_the_bot_cannot_send_homes_between_a_change_and_its_judging(phone, addre
     )
     phone.tap(tap.format(pk=place.pk))
     assert judged == [(True, True)]
+
+
+def test_back_leaves_the_limit_question_without_a_change(phone, person):
+    place = add_place(person, limit=7)
+    phone.tap(f"place_far:{place.pk}")
+    assert phone.buttons[f"place:{place.pk}"] == "Back"
+    assert "further than 7 km" in phone.tap(f"place:{place.pk}")
+
+
+def test_a_location_does_not_end_the_limit_question(phone, person):
+    place = add_place(person)
+    phone.tap(f"place_far:{place.pk}")
+    assert "1 to 100" in phone.send_location(*SCHOOL)
+    phone.say("3")
+    assert person.places.get().limit == 3

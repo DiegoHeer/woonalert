@@ -12,7 +12,7 @@ Van elke persoon:
 
 - de naam die de beheerder gaf, de taal en het nummer van de Telegram-chat
 - de instellingen: gemeenten, hoogste huur, slaapkamers, huishouden, kinderen, inkomen en geboortejaar
-- de belangrijke plekken: wat het is, het adres of de naam, en het punt op de kaart
+- de belangrijke plekken: wat het is, het adres of de naam, het punt op de kaart en de grens
 - de woningen die met deze instellingen zijn vergeleken, en de antwoorden "Ik heb gereageerd" en "Niets voor mij"
 
 Van elke beheerder: de gegevens die de loginserver stuurt, zoals het e-mailadres, de naam, de gebruikersnaam, het adres van de

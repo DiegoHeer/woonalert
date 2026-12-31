@@ -88,6 +88,8 @@ def pick_address(person: Person, kind: str, id: str) -> Screen:
 
 
 def save_location(person: Person, latitude: float, longitude: float, name: str) -> Screen:
+    if person.asking.startswith(LIMIT):
+        return ask_limit(person, person.asking.removeprefix(LIMIT), _which_limits())
     if not is_asking_address(person):
         return list_places(person, _("First tap what it is."))
     return _save(person, person.asking.removeprefix(ADDRESS), name, latitude, longitude)
@@ -121,14 +123,15 @@ def ask_limit(person: Person, pk: str, problem: str = "") -> Screen:
     text = _(
         "How many kilometres away is still OK? This is a straight line, so the trip is longer. Tap or type a number."
     )
-    return Screen(lines(problem, escape(found[1]), text), InlineKeyboardMarkup(rows(buttons, 3)))
+    keyboard = [*rows(buttons, 3), [_button(_("Back"), f"place:{pk}")]]
+    return Screen(lines(problem, escape(found[1]), text), InlineKeyboardMarkup(keyboard))
 
 
 def set_limit(person: Person, pk: str, raw: str) -> Screen:
     typed_number = KILOMETRES.fullmatch(raw.strip())
     limit = int(typed_number[1]) if typed_number else None
     if raw and limit not in LIMITS:
-        return ask_limit(person, pk, _("Choose a whole number from 1 to 100."))
+        return ask_limit(person, pk, _which_limits())
     with judging_after(person):
         person.places.filter(pk=pk).update(limit=limit)
     return show_place(person, pk)
@@ -171,6 +174,10 @@ def _find(person: Person, pk: str) -> tuple[Place, str] | None:
 
 def _title(place: Place, number: int | None) -> str:
     return f"{PLACE_ICONS[place.kind]} {place_name(place.kind, number)}: {place.address or _('Location')}"
+
+
+def _which_limits() -> str:
+    return _("Choose a whole number from 1 to 100.")
 
 
 def _no_search() -> str:
