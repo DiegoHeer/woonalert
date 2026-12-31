@@ -1,6 +1,7 @@
 import pytest
 from django.contrib.auth.models import User
 from django.core.cache import cache
+from django.core.exceptions import ImproperlyConfigured
 
 from config import login
 from config.env import env
@@ -120,10 +121,20 @@ def test_a_weak_password_is_no_wrong_try(client):
     assert client.post("/setup/", FORM).url == "/"
 
 
-@pytest.mark.parametrize("setting", ["oidc_client_id", "oidc_server_url"])
-def test_a_login_server_turns_passwords_off(client, admin, monkeypatch, setting):
-    monkeypatch.setattr(env, setting, "https://id.example.com")
+def test_a_login_server_turns_passwords_off(client, admin, monkeypatch):
+    monkeypatch.setattr(env, "oidc_server_url", "https://id.example.com")
+    monkeypatch.setattr(env, "oidc_client_id", "woonalert")
     for answer in (client.get("/login/"), log_in(client)):
         assert answer.url.startswith("/accounts/oidc/pocket-id/login/")
     assert client.get("/setup/").url == client.post("/setup/", FORM).url == "/login/"
     assert client.get("/").status_code == 302
+
+
+@pytest.mark.parametrize(
+    ("setting", "missing"), [("oidc_client_id", "OIDC_SERVER_URL"), ("oidc_server_url", "OIDC_CLIENT_ID")]
+)
+def test_a_half_filled_login_server_says_what_is_missing(client, admin, monkeypatch, setting, missing):
+    monkeypatch.setattr(env, setting, "https://id.example.com")
+    with pytest.raises(ImproperlyConfigured, match=f"Set {missing}"):
+        log_in(client)
+    assert client.get("/setup/").url == "/login/"

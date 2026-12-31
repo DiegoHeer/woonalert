@@ -116,7 +116,9 @@ class _DockerNetwork(httpx.HTTPTransport):
 def _to_this_computer(request: httpx.Request) -> httpx.Request:
     """A copy: the cookies must stay with the name in the original request."""
     address = request.url.copy_with(host="127.0.0.1")
-    return httpx.Request(request.method, address, headers=request.headers, stream=request.stream)
+    return httpx.Request(
+        request.method, address, headers=request.headers, stream=request.stream, extensions=request.extensions
+    )
 
 
 def _run(*command: str) -> str:

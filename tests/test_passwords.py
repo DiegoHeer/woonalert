@@ -65,6 +65,12 @@ def test_ten_wrong_tries_is_the_limit():
     assert too_many_tries()
 
 
+def test_a_count_that_ends_at_the_same_moment_is_no_error(monkeypatch):
+    monkeypatch.setattr(cache, "add", lambda *args: False)  # it was still there, and incr finds nothing
+    count_wrong_try()
+    assert not too_many_tries()
+
+
 def test_the_log_shows_the_code_only_while_setup_is_open(monkeypatch, capsys):
     monkeypatch.setattr(env, "app_url", "https://woonalert.example.com")
     call_command("show_setup_code")

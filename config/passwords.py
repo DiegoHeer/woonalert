@@ -1,5 +1,6 @@
 """The password of the admin, for an install without a login server."""
 
+from contextlib import suppress
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -68,8 +69,9 @@ def too_many_tries() -> bool:
 
 def count_wrong_try() -> None:
     """For all visitors together: behind an unknown proxy, the address of a visitor can be false."""
-    cache.add(WRONG_TRIES, 0, SECONDS_TO_WAIT)
-    cache.incr(WRONG_TRIES)
+    if not cache.add(WRONG_TRIES, 1, SECONDS_TO_WAIT):
+        with suppress(ValueError):  # the count ended just now
+            cache.incr(WRONG_TRIES)
 
 
 def _an_admin_has_a_password() -> bool:

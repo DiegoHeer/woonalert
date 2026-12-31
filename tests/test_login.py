@@ -18,6 +18,7 @@ def pocket_id(monkeypatch) -> dict:
     """What Pocket ID says about the person who signs in."""
     person = {"sub": "1", "email": ADMIN, "email_verified": True, "preferred_username": "admin"}
     monkeypatch.setattr(env, "oidc_client_id", "test")
+    monkeypatch.setattr(env, "oidc_server_url", "https://id.example.com")
     monkeypatch.setattr(env, "admin_emails", f"other@example.com, {ADMIN}")
     server = {f"{name}_endpoint": f"https://id.example.com/{name}" for name in ("authorization", "token")}
     monkeypatch.setattr(OpenIDConnectOAuth2Adapter, "openid_config", server)

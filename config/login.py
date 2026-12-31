@@ -7,6 +7,7 @@ from django.conf import settings
 from django.contrib.auth import login as start_session
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView
+from django.core.exceptions import ImproperlyConfigured
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
@@ -75,6 +76,9 @@ def _wait(request: HttpRequest, page: str) -> HttpResponse:
 
 
 def _to_login_server(request: HttpRequest) -> HttpResponse:
+    for name in ("oidc_server_url", "oidc_client_id"):
+        if not getattr(env, name):
+            raise ImproperlyConfigured(f"Set {name.upper()}")
     pocket_id = reverse("openid_connect_login", args=[settings.POCKET_ID])
     return redirect(f"{pocket_id}?{urlencode({'next': request.GET.get('next', '/')})}")
 
