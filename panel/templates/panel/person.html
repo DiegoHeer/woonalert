@@ -6,6 +6,22 @@
   <h1>{{ person }}</h1>
   <p class="soft">{{ person|looks_for }}</p>
 </div>
+<section class="note actions-card" aria-label="Actions for {{ person }}">
+  <div>
+    {% include "panel/_state.html" %}
+    <p class="small">{{ sent }} home{{ sent|pluralize }} in the last 7 days.</p>
+  </div>
+  <div class="actions">
+    {% if person.setup_done %}
+      <form method="post" action="{% url 'set_active' person.pk %}">{% csrf_token %}
+        {% if person.active %}<button class="btn second" name="active" value="0">Pause</button>{% else %}<button class="btn second" name="active" value="1">Resume</button>{% endif %}
+      </form>
+    {% endif %}
+    <form method="post" action="{% url 'invite' person.pk %}">{% csrf_token %}<button class="btn second" aria-describedby="about-link">New invite link</button></form>
+    <a class="btn danger" href="{% url 'delete_person' person.pk %}">Delete {{ person }}</a>
+  </div>
+  <p class="small soft" id="about-link">{% if person.chat_id %}{{ person }} is connected. Make a new invite link only for a new Telegram account.{% else %}{{ person }} needs an invite link to start.{% endif %} An older link stops working.</p>
+</section>
 {% if link %}
   <div class="note invite">
     <label for="link"><b>Send this link to {{ person }}.</b> It works once. You see it only now.</label>
@@ -24,40 +40,18 @@
     <section><h2>Who will live there</h2>
       <div class="pair">{% include "panel/_field.html" with field=form.people %}{% include "panel/_field.html" with field=form.children %}{% include "panel/_field.html" with field=form.income %}{% include "panel/_field.html" with field=form.birth_year %}</div>
     </section>
+    <section><h2>Important places</h2>
+      {% for place, text in person|places %}
+        <div class="place">
+          <p>{{ text }}{% if place.limit is not None %}. Homes further than {{ place.limit }} km are hidden.{% endif %}</p>
+          <a href="{% url 'delete_place' person.pk place.pk %}">Delete<span class="hidden"> {{ text }}</span></a>
+        </div>
+      {% empty %}<p class="soft">No places. {{ person }} adds them in the chat.</p>{% endfor %}
+    </section>
     <section><h2>Messages</h2>
       <div class="pair">{% include "panel/_field.html" with field=form.language %}<label class="tick">{{ form.directkans_reminder }} DirectKans reminder at 19:55</label></div>
     </section>
   </form>
-  <aside>
-    <section class="note">
-      {% include "panel/_state.html" %}
-      <p class="small">{{ sent }} home{{ sent|pluralize }} in the last 7 days.</p>
-      {% if person.setup_done %}
-        <form method="post" action="{% url 'set_active' person.pk %}">{% csrf_token %}
-          {% if person.active %}<button class="btn second" name="active" value="0">Pause</button>{% else %}<button class="btn second" name="active" value="1">Resume</button>{% endif %}
-        </form>
-      {% endif %}
-    </section>
-    <section>
-      <h3>Important places</h3>
-      {% for place, text in person|places %}
-        <div class="place">
-          <p class="small">{{ text }}{% if place.limit is not None %}. Homes further than {{ place.limit }} km are hidden.{% endif %}</p>
-          <a class="small" href="{% url 'delete_place' person.pk place.pk %}">Delete<span class="hidden"> {{ text }}</span></a>
-        </div>
-      {% empty %}<p class="small soft">No places. {{ person }} adds them in the chat.</p>{% endfor %}
-    </section>
-    <section>
-      <h3>Invite link</h3>
-      <p class="small soft">{% if person.chat_id %}{{ person }} is connected. Make a new link only for a new Telegram account.{% else %}{{ person }} needs a link to start.{% endif %} An older link stops working.</p>
-      <form method="post" action="{% url 'invite' person.pk %}">{% csrf_token %}<button class="btn second">Make a new link</button></form>
-    </section>
-    <section>
-      <h3>Remove {{ person }}</h3>
-      <p class="small soft">This also deletes the answers and the list of sent homes.</p>
-      <a class="btn danger" href="{% url 'delete_person' person.pk %}">Delete {{ person }}</a>
-    </section>
-  </aside>
 </div>
 <div class="save">
   {% if person.chat_id %}<p class="small soft">{{ person }} gets a Telegram message about the change.</p>{% endif %}
