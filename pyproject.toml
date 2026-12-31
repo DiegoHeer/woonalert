@@ -5,6 +5,8 @@ description = "Telegram alerts for rental homes that fit you"
 requires-python = ">=3.14"
 dependencies = [
     "django>=6.1.4",
+    "django-allauth[socialaccount]>=65.23",
+    "django-unfold>=0.113.0",
     "gunicorn>=27.0.1",
     "honcho>=2.0.0",
     "httpx>=0.28,<0.29",
@@ -28,7 +30,7 @@ python_files = ["test_*.py"]
 testpaths = ["tests"]
 addopts = "-m 'not e2e'"
 env = ["DEBUG=true"]
-filterwarnings = ["ignore::telegram.warnings.PTBDeprecationWarning"]
+filterwarnings = ["ignore::telegram.warnings.PTBDeprecationWarning", "ignore:No directory at:UserWarning"]
 markers = ["e2e: runs against the real Docker image (make verify)"]
 
 [dependency-groups]

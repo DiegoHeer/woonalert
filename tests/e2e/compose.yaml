@@ -9,6 +9,11 @@ services:
       TELEGRAM_API_URL: http://telegram:9001
       TELEGRAM_BOT_TOKEN: "1:e2e"
       TELEGRAM_BOT_NAME: e2e_bot
+      APP_URL: http://localhost:18000
+      ADMIN_EMAILS: admin@example.com
+      OIDC_SERVER_URL: http://login:8080/default
+      OIDC_CLIENT_ID: e2e
+      OIDC_CLIENT_SECRET: e2e
       DELIVERY_SECONDS: 2
       RIJNMOND_URL: http://sites:9000/rijnmond
       HAAGLANDEN_URL: http://sites:9000/haaglanden
@@ -27,5 +32,8 @@ services:
     init: true
     ports: ["127.0.0.1:18001:9001"]
     volumes: ["./fake_telegram.py:/fake_telegram.py:ro,z"]
+  login:
+    image: ghcr.io/navikt/mock-oauth2-server:7.0.2
+    ports: ["127.0.0.1:18002:8080"]
 volumes:
   data:

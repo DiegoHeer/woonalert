@@ -7,7 +7,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy PATH="/app/.venv/bin:$PATH" \
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev
 COPY . .
-RUN DJANGO_SECRET_KEY=build DATABASE_PATH=/tmp/build.sqlite3 python manage.py compilemessages -i .venv
+RUN DJANGO_SECRET_KEY=build DATABASE_PATH=/tmp/build.sqlite3 sh -c "python manage.py compilemessages -i .venv && python manage.py collectstatic --noinput -v0"
 RUN useradd --uid 1000 --create-home app && install -d -o app -g app /data
 USER app
 VOLUME /data

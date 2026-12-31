@@ -302,6 +302,15 @@ msgstr "Kies minstens één gemeente."
 msgid "These are your settings. Tap one to change it."
 msgstr "Dit zijn je instellingen. Tik er een aan om die te wijzigen."
 
+msgid "The admin of this bot changed your settings."
+msgstr "De beheerder van deze bot heeft je instellingen gewijzigd."
+
+msgid "Messages: on"
+msgstr "Berichten: aan"
+
+msgid "Messages: paused"
+msgstr "Berichten: gepauzeerd"
+
 msgid "Done! 🎉 I send you a message when a home fits you. Homes that are online now come first."
 msgstr "Klaar! 🎉 Ik stuur je een bericht als een woning bij je past. Eerst krijg je de woningen die nu online staan."
 

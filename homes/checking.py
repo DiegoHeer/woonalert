@@ -22,17 +22,20 @@ MAX_FAILED_RULES = 3
 RULES_MISSING: Rule = {"name": "De voorwaarden konden niet worden gelezen"}
 
 
-def run_check(code: str) -> SiteCheck:
-    """Read one site, store its homes and judge them. A failure is stored, not raised."""
-    with one_at_a_time(code):
+def run_check(code: str, wait: bool = True) -> SiteCheck:
+    """Read one site, store its homes and judge them. A failure is stored, not raised.
+
+    Without `wait`, a check that already runs raises BlockingIOError.
+    """
+    with one_at_a_time(code, wait):
         return _run_check(code)
 
 
 @contextmanager
-def one_at_a_time(code: str) -> Iterator[None]:
+def one_at_a_time(code: str, wait: bool = True) -> Iterator[None]:
     """Let checks of one site wait for each other, also in other processes: an older answer must not win."""
     with (settings.DATA_DIR / f"check-{code}.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        fcntl.flock(lock, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 
