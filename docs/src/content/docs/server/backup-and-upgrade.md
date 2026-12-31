@@ -1,0 +1,59 @@
+---
+title: Back up and upgrade
+sidebar:
+  order: 1
+---
+
+Everything is in one place: the Docker volume `woonalert-data`. It holds the database with the people, their settings and
+the homes. Run the commands on this page in the folder with your `compose.yml`.
+
+## Back up
+
+The bot is away for a few seconds. Do not do this around 20:00.
+
+```bash
+docker compose stop woonalert
+docker run --rm -v woonalert-data:/data:ro -v "$PWD":/backup:z alpine:3.22 \
+  tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .
+docker compose start woonalert
+```
+
+Do not copy the database while woonalert runs: the copy can miss the last changes.
+
+Keep `compose.yml` and `.env` with the backup. The backup holds personal data, such as incomes, so keep it in a safe
+place.
+
+## Restore
+
+This replaces everything in the volume. Change the date in the command to that of your backup.
+
+```bash
+docker compose stop woonalert
+docker run --rm -v woonalert-data:/data -v "$PWD":/backup:ro,z alpine:3.22 sh -c \
+  'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
+docker compose start woonalert
+```
+
+## Upgrade
+
+1. Read the [release notes](https://github.com/DiegoHeer/woonalert/releases).
+2. Make a backup.
+3. Get the new version and start it:
+
+   ```bash
+   docker compose pull
+   docker compose up -d
+   ```
+
+4. After about half a minute, `docker compose ps` must show `healthy`.
+
+Woonalert changes its database to the new version by itself. An older version may not understand the changed database, so
+to go back, use the older image **and** the backup from before the upgrade.
+
+`latest` in `compose.yml` always gets the newest version. To choose the moment yourself, use a version number from the
+release notes instead.
+
+## An older install with a `data` folder
+
+Does your file say `./data:/data`? Keep it that way. Your backup is then a copy of that folder, made while woonalert is
+stopped. The folder must belong to user 1000.

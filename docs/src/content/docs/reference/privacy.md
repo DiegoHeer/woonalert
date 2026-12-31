@@ -1,0 +1,38 @@
+---
+title: Privacy
+sidebar:
+  order: 4
+---
+
+Woonalert runs on your own computer. There is no central server, and the makers of woonalert get no data.
+
+## What it stores
+
+For each person:
+
+- the name that the admin gave, the language and the number of the Telegram chat
+- the settings: towns, highest rent, bedrooms, household, children, income and birth year
+- the homes that were compared with these settings, and the answers "I applied" and "Not for me"
+
+For each admin: the e-mail address and name from the login server.
+
+For each home: what the housing site shows in public.
+
+Everything is in one database file in the Docker volume. The file is not encrypted, so keep your computer and your backups
+safe.
+
+## Who can see it
+
+- **Every admin** can see and change all settings of each person, income and birth year included. The bot says so during
+  the setup.
+- **Telegram** carries the messages. Chats with bots have no end-to-end encryption, so Telegram can read them.
+- **The housing sites** see that your computer asks for the list of homes. They do not see for whom.
+
+The pictures in the messages come from the housing sites, through Telegram.
+
+## Erase it
+
+A person sends `/delete` to the bot, and everything about them is gone from the database. An admin can do the same in the
+panel. Older backups still hold the data until you delete them.
+
+Do you run woonalert for other people? Then you decide what happens with their data. Tell them who can see it.
