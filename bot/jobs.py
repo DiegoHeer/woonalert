@@ -114,8 +114,9 @@ def _admin_text(check: SiteCheck) -> str | None:
 
 def _has_homes_of_tonight(code: str) -> bool:
     tonight = datetime.combine(timezone.localtime().date(), NEW_HOMES_AT, timezone.get_default_timezone())
-    published = Home.objects.filter(site=code, online=True, published_at__gte=tonight).exists()
-    return published and failures_in_a_row(code) == 0
+    # Rijnmond shows some homes of 20:00 hours before: these say nothing about the others.
+    new = Home.objects.filter(site=code, online=True, published_at__gte=tonight, first_seen__gte=tonight)
+    return new.exists() and failures_in_a_row(code) == 0
 
 
 def _reminders() -> list[tuple[int, str]]:

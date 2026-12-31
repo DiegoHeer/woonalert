@@ -2,7 +2,7 @@ import os
 import subprocess
 import sys
 import traceback
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, time, timedelta
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
@@ -16,7 +16,7 @@ from bot import jobs
 from bot.app import build_app
 from config.env import env
 from config.health import bot_alive
-from homes.models import SiteCheck
+from homes.models import Home, SiteCheck
 from sites.base import Allocation
 from tests.bot.conftest import CHAT, add_person
 
@@ -70,14 +70,25 @@ def test_check_times(telegram):
 
 
 @pytest.mark.parametrize(
-    ("published", "ok", "repeated"), [("20:00", True, False), ("20:00", False, True), ("14:00", True, True)]
+    ("first_seen", "published", "ok", "repeated"),
+    [
+        ("20:01", "20:00", True, False),
+        ("20:01", "20:00", False, True),
+        ("20:01", "14:00", True, True),
+        ("18:00", "20:00", True, True),  # Rijnmond shows some homes of 20:00 hours before
+    ],
 )
-def test_evening_check_repeats_only_when_needed(telegram, checks, add_home, monkeypatch, published, ok, repeated):
+def test_evening_check_repeats_only_when_needed(
+    telegram, checks, add_home, monkeypatch, first_seen, published, ok, repeated
+):
     now = datetime(2027, 1, 5, 20, 3, tzinfo=AMSTERDAM)
     monkeypatch.setattr(jobs.timezone, "localtime", lambda: now)
-    hour, minute = map(int, published.split(":"))
+    seen_at, published_at = (
+        datetime.combine(now, time.fromisoformat(text), AMSTERDAM) for text in (first_seen, published)
+    )
     for site in checks:
-        add_home(site=site, published_at=now.replace(hour=hour, minute=minute))
+        home = add_home(site=site, published_at=published_at)
+        Home.objects.filter(pk=home.pk).update(first_seen=seen_at)
         SiteCheck.objects.create(site=site, ok=ok, finished_at=now)
     run_job(jobs.repeat_evening_check)
     assert (SiteCheck.objects.count() == 4) is repeated
