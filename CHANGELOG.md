@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0](https://github.com/DiegoHeer/woonalert/compare/v0.5.0...v0.6.0) (2026-12-31)
+
+
+### Features
+
+* **panel:** show and delete important places ([bf5716b](https://github.com/DiegoHeer/woonalert/commit/bf5716b6c8c4fde1b08c1325b9cfa17b05d9ee14))
+
+
+### Bug Fixes
+
+* address PR review comments ([f8d06f9](https://github.com/DiegoHeer/woonalert/commit/f8d06f904419b391e003db77e698fbbdae5afe74))
+
+
+### Documentation
+
+* film the page of a person again ([1adb4a2](https://github.com/DiegoHeer/woonalert/commit/1adb4a2ccec2c8518c548a3afd29ed21f0528528))
+* start without editing files ([45f8c11](https://github.com/DiegoHeer/woonalert/commit/45f8c118b29bc2bec4c9cbc12506df502b7f4a99))
+
 ## [0.5.0](https://github.com/DiegoHeer/woonalert/compare/v0.4.0...v0.5.0) (2026-12-31)
 
 
