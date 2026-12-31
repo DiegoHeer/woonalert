@@ -19,7 +19,7 @@ clips/    films the panel and the story for the website and the README
 
 ## Commands
 
-`make dev`, `make test`, `make lint`, `make fmt`, `make texts`, `make verify`, `make clips`. See `docs/src/content/docs/contributing/local-development.md`.
+`make dev`, `make test`, `make lint`, `make fmt`, `make texts`, `make verify`, `make clips`. See `docs/src/content/docs/en/contributing/local-development.md`.
 
 ## Traps
 

@@ -15,22 +15,22 @@
 ## What it does
 
 - **Only homes that fit.** Each person sets their towns, highest rent, household, income and age in the chat, in English or
-  Dutch. [Shown or hidden](https://diegoheer.github.io/woonalert/reference/shown-or-hidden/)
+  Dutch. [Shown or hidden](https://diegoheer.github.io/woonalert/en/reference/shown-or-hidden/)
 - **Eight checks a day.** The last one is just after 20:00, when the DirectKans homes appear.
-  [The messages](https://diegoheer.github.io/woonalert/use/alerts/)
+  [The messages](https://diegoheer.github.io/woonalert/en/use/alerts/)
 - **Honest about doubt.** When the bot is not sure, you get the home with a warning.
 - **An admin panel.** It shows what was found, what was sent, and why a home was hidden.
-  [The admin panel](https://diegoheer.github.io/woonalert/use/panel/)
+  [The admin panel](https://diegoheer.github.io/woonalert/en/use/panel/)
 - **For family and friends.** You invite each person with a link.
-  [Invite a person](https://diegoheer.github.io/woonalert/use/invite/)
+  [Invite a person](https://diegoheer.github.io/woonalert/en/use/invite/)
 
 It only sends messages. It never applies for a home, never logs in to a housing site, and never asks for those passwords.
 
 ## Quickstart
 
-You need Docker, a [Telegram bot](https://diegoheer.github.io/woonalert/getting-started/telegram-bot/), a
-[login server](https://diegoheer.github.io/woonalert/getting-started/login-server/) such as Pocket ID, and a domain with HTTPS.
-No HTTPS yet? Use the [setup with Caddy](https://diegoheer.github.io/woonalert/getting-started/reverse-proxy/#no-proxy-yet).
+You need Docker, a [Telegram bot](https://diegoheer.github.io/woonalert/en/getting-started/telegram-bot/), a
+[login server](https://diegoheer.github.io/woonalert/en/getting-started/login-server/) such as Pocket ID, and a domain with HTTPS.
+No HTTPS yet? Use the [setup with Caddy](https://diegoheer.github.io/woonalert/en/getting-started/reverse-proxy/#no-proxy-yet).
 
 ```bash
 mkdir woonalert && cd woonalert
@@ -40,15 +40,16 @@ docker compose up -d
 ```
 
 Then open the panel, add a person, and send them the invite link. The
-[full quickstart](https://diegoheer.github.io/woonalert/getting-started/quickstart/) explains each step.
+[full quickstart](https://diegoheer.github.io/woonalert/en/getting-started/quickstart/) explains each step.
 
 ## Guides
 
-Everything else is on **https://diegoheer.github.io/woonalert/**: login servers,
-[settings](https://diegoheer.github.io/woonalert/reference/settings/),
-[backups and upgrades](https://diegoheer.github.io/woonalert/server/backup-and-upgrade/),
-[privacy](https://diegoheer.github.io/woonalert/reference/privacy/) and
-[local development](https://diegoheer.github.io/woonalert/contributing/local-development/). The source is in [`docs/`](docs/).
+Everything else is on **https://diegoheer.github.io/woonalert/en/**, and
+[in Dutch](https://diegoheer.github.io/woonalert/): login servers,
+[settings](https://diegoheer.github.io/woonalert/en/reference/settings/),
+[backups and upgrades](https://diegoheer.github.io/woonalert/en/server/backup-and-upgrade/),
+[privacy](https://diegoheer.github.io/woonalert/en/reference/privacy/) and
+[local development](https://diegoheer.github.io/woonalert/en/contributing/local-development/). The source is in [`docs/`](docs/).
 
 ## Contributing
 

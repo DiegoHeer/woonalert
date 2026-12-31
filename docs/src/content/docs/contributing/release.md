@@ -1,13 +1,13 @@
 ---
-title: Make a release
+title: Breng een versie uit
 sidebar:
   order: 3
 ---
 
-This page is for the maintainer of woonalert.
+Deze pagina is voor de beheerder van het project.
 
-[release-please](https://github.com/googleapis/release-please) keeps one release pull request open. It reads the commit
-messages: `feat:` raises the middle number of the version, and `fix:` the last one.
+[release-please](https://github.com/googleapis/release-please) houdt één pull request open voor de volgende versie. Het leest de
+berichten van de commits: `feat:` verhoogt het middelste getal van de versie, en `fix:` het laatste.
 
-Merge that pull request to make a release. GitHub then makes the tag, runs all tests again, and publishes the image for
-amd64 and arm64.
+Merge die pull request om een versie uit te brengen. GitHub maakt dan de tag, voert alle tests nog een keer uit en publiceert de
+image voor amd64 en arm64.
