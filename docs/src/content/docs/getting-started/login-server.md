@@ -10,6 +10,8 @@ wachtwoord. Met een loginserver kun je inloggen met een passkey (een login zonde
 Woonalert werkt met elke loginserver die OpenID Connect kent (een standaard voor inloggen, ook wel OIDC). Alleen jij, de
 beheerder, hebt dit nodig. De mensen die woningen krijgen, gebruiken alleen Telegram.
 
+Heb je woonalert met één regel gestart? [Stap dan eerst over op `compose.yml`](quickstart.md#begin-met-composeyml).
+
 Voor deze loginservers is er een uitleg:
 
 - [Pocket ID](../sign-in/pocket-id.md): klein, en een goede keuze als je nog niets hebt

@@ -22,7 +22,7 @@ With another bot, each person needs a new [invite link](../use/invite.mdx). Thei
 
 ## The token in a file
 
-Do you like settings in files? Put these lines under `environment` in `compose.yml`, with the user name of your bot without
+Do you like settings in files? Put these lines under `environment` in [`compose.yml`](quickstart.md#start-with-composeyml), with the user name of your bot without
 `@`:
 
 ```yaml
@@ -54,6 +54,6 @@ token makes both fail.
 Woonalert can tell you when a housing site fails two times in a row, and when it works again.
 
 1. Send a message to [@userinfobot](https://t.me/userinfobot) or a similar bot. It answers with your chat number.
-2. Put that number in `ADMIN_CHAT_ID` in `compose.yml`.
+2. Put that number in `ADMIN_CHAT_ID` in [`compose.yml`](quickstart.md#start-with-composeyml).
 3. Send one message to your own bot, else it may not write to you.
 4. Run `docker compose up -d`.

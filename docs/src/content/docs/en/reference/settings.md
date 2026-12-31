@@ -5,6 +5,7 @@ sidebar:
 ---
 
 You set these under `environment` in `compose.yml`. Put secrets in `.env`, and refer to them as in the start files.
+Did you start woonalert with one line? [Change to `compose.yml`](../getting-started/quickstart.md#start-with-composeyml) first.
 
 | Setting | | Meaning |
 |---|---|---|

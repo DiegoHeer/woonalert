@@ -7,14 +7,16 @@ sidebar:
 Everything is in one place: the Docker volume `woonalert-data`. It holds the database with the people, their settings and
 the homes. Run the commands on this page in the folder with your `compose.yml`.
 
+Did you start with one line, without `compose.yml`? For a backup or a restore, use `docker stop woonalert` and `docker start woonalert` in
+place of the commands with `docker compose`. For an upgrade, see [below](#upgrade-without-composeyml).
+
 ## Back up
 
-The bot is away for a few seconds. Do not do this around 20:00.
+The bot is away for a few seconds. Do not do this around 20:00. On Windows, use PowerShell.
 
 ```bash
 docker compose stop woonalert
-docker run --rm -v woonalert-data:/data:ro -v "$PWD":/backup:z alpine:3.22 \
-  tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .
+docker run --rm -v woonalert-data:/data:ro -v "${PWD}:/backup:z" alpine:3.22 sh -c 'tar -czf /backup/woonalert-$(date +%F).tar.gz -C /data .'
 docker compose start woonalert
 ```
 
@@ -29,8 +31,7 @@ This replaces everything in the volume. Change the date in the command to that o
 
 ```bash
 docker compose stop woonalert
-docker run --rm -v woonalert-data:/data -v "$PWD":/backup:ro,z alpine:3.22 sh -c \
-  'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
+docker run --rm -v woonalert-data:/data -v "${PWD}:/backup:ro,z" alpine:3.22 sh -c 'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
 docker compose up -d
 ```
 
@@ -57,6 +58,16 @@ release notes instead, without the `v`:
 image: ghcr.io/diegoheer/woonalert:0.2.0
 ```
 
+## Upgrade without `compose.yml`
+
+Make a backup. Then get the new version, remove the old container and start again. Your data stays in the volume.
+
+```bash
+docker pull ghcr.io/diegoheer/woonalert:latest
+docker rm -f woonalert
+docker run -d --name woonalert --restart unless-stopped -p 127.0.0.1:8000:8000 -v woonalert-data:/data ghcr.io/diegoheer/woonalert:latest
+```
+
 ## Go back to an older version
 
 Woonalert changes its database to the new version by itself. An older version may not understand the changed database, so
@@ -64,6 +75,13 @@ you need the backup from before the upgrade.
 
 1. Put the older version number in the `image` line of `compose.yml`.
 2. Follow [Restore](#restore) with that backup.
+
+Without `compose.yml`, do this:
+
+1. Remove the container: `docker rm -f woonalert`.
+2. Run only the second command of [Restore](#restore), with that backup.
+3. Run the line from [Upgrade without `compose.yml`](#upgrade-without-composeyml) that starts with `docker run`. Put the older
+   version number in place of `latest`.
 
 ## An older install with a `data` folder
 

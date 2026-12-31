@@ -11,13 +11,17 @@ and passes them on to woonalert. The bot itself needs no open port. It asks Tele
 Do you log in with a password? Then the panel asks for a setup code the first time. It is in the logs:
 `docker compose logs woonalert`.
 
+Did you start woonalert with one line? Remove that container first: `docker rm -f woonalert`. Your data stays.
+
 ## No proxy yet
 
 This setup starts woonalert together with [Caddy](https://caddyserver.com), which gets the HTTPS certificate for you.
 You need a domain that points to your computer, and ports 80 and 443 open to it.
+On Windows, type `curl.exe` in place of `curl`.
 
 ```bash
-mkdir woonalert && cd woonalert
+mkdir woonalert
+cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/compose.yml
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
 ```
@@ -28,7 +32,7 @@ Make a file with the name `.env` next to it, with your domain:
 WOONALERT_DOMAIN=woonalert.example.com
 ```
 
-Then follow the [Quickstart](quickstart.md) from step 2, and open your domain in place of `localhost`.
+Run `docker compose up -d`. Then follow the [Quickstart](quickstart.md#2-choose-a-password) from step 2, and open your domain in place of `localhost`.
 
 ## Your own proxy
 

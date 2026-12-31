@@ -12,13 +12,17 @@ nieuwe berichten.
 Log je in met een wachtwoord? Dan vraagt het paneel de eerste keer om een setup code. Die staat in de logs:
 `docker compose logs woonalert`.
 
+Heb je woonalert met één regel gestart? Verwijder dan eerst die container: `docker rm -f woonalert`. Je gegevens blijven.
+
 ## Nog geen proxy
 
 Deze opzet start woonalert samen met [Caddy](https://caddyserver.com). Caddy regelt het HTTPS-certificaat voor je. Je hebt
-een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten openstaan.
+een domein nodig dat naar je computer wijst, en de poorten 80 en 443 moeten openstaan. Typ op
+Windows `curl.exe` in plaats van `curl`.
 
 ```bash
-mkdir woonalert && cd woonalert
+mkdir woonalert
+cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/compose.yml
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/caddy/Caddyfile
 ```
@@ -29,7 +33,7 @@ Maak daarnaast een bestand met de naam `.env`, met je domein:
 WOONALERT_DOMAIN=woonalert.example.com
 ```
 
-Volg daarna [Snel beginnen](quickstart.md) vanaf stap 2, en open je domein in plaats van `localhost`.
+Voer `docker compose up -d` uit. Volg daarna [Snel beginnen](quickstart.md#2-kies-een-wachtwoord) vanaf stap 2, en open je domein in plaats van `localhost`.
 
 ## Je eigen proxy
 
