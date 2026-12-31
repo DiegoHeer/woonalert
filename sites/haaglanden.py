@@ -14,6 +14,7 @@ from sites.base import (
     SiteReader,
     if_readable,
     parse_rows,
+    photo_address,
     reading_answer,
     rent_or_unknown,
     request_json,
@@ -93,7 +94,7 @@ class Haaglanden(SiteReader):
             priorities=_priorities(row),
             published_at=_moment(row["publicationDate"]),
             closes_at=_moment(row["closingDate"]),
-            photo_url=if_readable(lambda: SITE_URL + row["pictures"][0]["uri"]),
+            photo_url=if_readable(lambda: photo_address(SITE_URL, row["pictures"][0]["uri"])),
         )
 
     def _parse_project(self, row: dict) -> HomeData:
@@ -112,7 +113,7 @@ class Haaglanden(SiteReader):
             requirements=_household_rules(row),
             published_at=_moment(row["publicationDate"]),
             closes_at=_moment(row["closingDate"]),
-            photo_url=if_readable(lambda: SITE_URL + row["pictures"][0]["uri"]),
+            photo_url=if_readable(lambda: photo_address(SITE_URL, row["pictures"][0]["uri"])),
         )
 
 

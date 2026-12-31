@@ -1,6 +1,7 @@
 import json
 from datetime import datetime
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
@@ -10,6 +11,7 @@ from sites.rijnmond import Rijnmond
 from tests.conftest import by_address, load
 
 READER = Rijnmond()
+AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 
 
 @pytest.fixture
@@ -143,3 +145,20 @@ def test_failures_are_site_errors(client_for, payload, status):
 def test_first_picture(homes):
     assert homes["Ganzenhoek 30"].photo_url == "https://filecabinet.embracecloud.nl/ganzenhoek.jpg"
     assert homes["Rijnsingel 437"].photo_url is None
+
+
+def test_problem_with_one_picture_does_not_fail_the_check(client_for):
+    answer = load("rijnmond.json")
+    path = ["housingPublications", "nodes", "edges", 0, "node", "unit", "photos"]
+    answer["errors"] = [{"message": "no photo", "path": path}]
+    assert READER.fetch(client_for(answer)).homes
+    answer["errors"].append({"message": "broken", "path": ["housingPublications"]})
+    with pytest.raises(SiteError, match="broken"):
+        READER.fetch(client_for(answer))
+
+
+def test_directkans_closes_at_quarter_past_eight(homes):
+    home = homes["Voorbeeldstraat 1"]
+    closes = home.closes_at.astimezone(AMSTERDAM)
+    assert (closes.date(), closes.hour, closes.minute) == (home.published_at.astimezone(AMSTERDAM).date(), 20, 15)
+    assert homes["Rijnsingel 437"].closes_at is None

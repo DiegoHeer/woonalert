@@ -57,6 +57,7 @@ class SiteCheck(models.Model):
     home_count = models.PositiveIntegerField(default=0)
     skipped_count = models.PositiveIntegerField(default=0)
     error = models.TextField(blank=True)
+    reported = models.BooleanField(default=False)  # the admin got a message about this check
 
     def __str__(self) -> str:
         return f"{self.site} {self.started_at:%Y-%m-%d %H:%M}"

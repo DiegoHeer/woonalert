@@ -1,6 +1,6 @@
 import asyncio
-from collections.abc import Iterator
-from dataclasses import dataclass
+from collections import deque
+from dataclasses import dataclass, replace
 from datetime import timedelta
 
 from asgiref.sync import sync_to_async
@@ -37,16 +37,20 @@ class Message:
 
 async def deliver(bot: Bot) -> None:
     """Send every waiting home. What cannot be sent now stays waiting for the next round."""
-    for person, messages in await sync_to_async(lambda: list(_waiting()))():
+    for person in await sync_to_async(lambda: list(Person.objects.ready()))():
         try:
-            await _send_all(bot, person, messages)
+            await _send_all(bot, person)
         except RetryAfter as error:
             await asyncio.sleep(_seconds(error.retry_after))
             return
+        except Exception:
+            logger.exception("Could not send the homes of person {}", person.pk)
 
 
-async def _send_all(bot: Bot, person: Person, messages: list[Message]) -> None:
-    for message in messages:
+async def _send_all(bot: Bot, person: Person) -> None:
+    messages = deque(await sync_to_async(_waiting)(person))
+    while messages and await Person.objects.ready().filter(pk=person.pk).aexists():
+        message = messages.popleft()
         try:
             await bot.send_message(
                 person.chat_id,
@@ -63,6 +67,7 @@ async def _send_all(bot: Bot, person: Person, messages: list[Message]) -> None:
             raise
         except BadRequest as error:
             logger.error("Telegram refused a message for person {}: {}", person.pk, error)
+            messages.extendleft(reversed(await sync_to_async(_simpler)(person, message)))
             continue
         except TelegramError as error:
             logger.warning("Could not reach person {}: {}", person.pk, error)
@@ -70,12 +75,19 @@ async def _send_all(bot: Bot, person: Person, messages: list[Message]) -> None:
         await Match.objects.filter(pk__in=[match.pk for match in message.matches]).aupdate(sent_at=timezone.now())
 
 
-def _waiting() -> Iterator[tuple[Person, list[Message]]]:
+def _waiting(person: Person) -> list[Message]:
     still_open = Q(home__closes_at=None) | Q(home__closes_at__gt=timezone.now())
-    for person in Person.objects.ready():
-        matches = person.matches.filter(still_open, fits=True, sent_at=None, home__online=True).select_related("home")
+    matches = person.matches.filter(still_open, fits=True, sent_at=None, home__online=True).select_related("home")
+    with override(person.language):
+        return _messages(list(matches.order_by("pk")))
+
+
+def _simpler(person: Person, message: Message) -> list[Message]:
+    """What to try after a refusal: a list as single homes, a home without its picture."""
+    if len(message.matches) > 1:
         with override(person.language):
-            yield person, _messages(list(matches.order_by("pk")))
+            return [_home(match) for match in message.matches]
+    return [replace(message, photo_url=None)] if message.photo_url else []
 
 
 def _messages(matches: list[Match]) -> list[Message]:

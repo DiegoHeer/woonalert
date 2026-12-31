@@ -1,7 +1,11 @@
+import fcntl
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, fields, replace
 from datetime import datetime, timedelta
 
 import httpx
+from django.conf import settings
 from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone
@@ -20,6 +24,19 @@ RULES_MISSING: Rule = {"name": "De voorwaarden konden niet worden gelezen"}
 
 def run_check(code: str) -> SiteCheck:
     """Read one site, store its homes and judge them. A failure is stored, not raised."""
+    with one_at_a_time(code):
+        return _run_check(code)
+
+
+@contextmanager
+def one_at_a_time(code: str) -> Iterator[None]:
+    """Let checks of one site wait for each other, also in other processes: an older answer must not win."""
+    with (settings.DATA_DIR / f"check-{code}.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def _run_check(code: str) -> SiteCheck:
     check = SiteCheck.objects.create(site=code)
     try:
         found = _read(READERS[code])

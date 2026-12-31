@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from asgiref.sync import async_to_sync
 from django.core.management import CommandError, call_command
+from django.db import DatabaseError
 from django.utils import timezone
 
 from bot import jobs
@@ -168,3 +169,35 @@ def test_refused_token_stops_the_bot_with_a_clear_text(telegram):
     with pytest.raises(CommandError, match="TELEGRAM_BOT_TOKEN") as stopped:
         call_command("runbot")
     assert "1:test" not in "".join(traceback.format_exception(stopped.value))
+
+
+def test_admin_hears_later_when_telegram_was_down(telegram, checks):
+    telegram.failures[ADMIN] = (502, {"description": "Bad Gateway"})
+    checks["rijnmond"] = False
+    for _ in range(3):
+        run_job(jobs.check_sites)
+    telegram.failures.clear()
+    run_job(jobs.check_sites)
+    assert "failed 4 times" in telegram.sent(ADMIN)[0]["text"]
+
+    telegram.failures[ADMIN] = (502, {"description": "Bad Gateway"})
+    checks["rijnmond"] = True
+    run_job(jobs.check_sites)
+    telegram.failures.clear()
+    run_job(jobs.check_sites)
+    run_job(jobs.check_sites)
+    assert [text["text"] for text in telegram.sent(ADMIN)[1:]] == ["✅ Woonnet Rijnmond works again."]
+
+
+@pytest.mark.parametrize("job", [jobs.check_sites, jobs.repeat_evening_check])
+def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch, job):
+    good_check = jobs.run_check
+
+    def check(code: str) -> SiteCheck:
+        if code == "rijnmond":
+            raise DatabaseError("database is locked")
+        return good_check(code)
+
+    monkeypatch.setattr(jobs, "run_check", check)
+    run_job(job)
+    assert SiteCheck.objects.get().site == "haaglanden"

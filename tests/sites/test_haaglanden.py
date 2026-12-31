@@ -204,3 +204,10 @@ def test_first_picture(homes):
 @pytest.mark.parametrize("pictures", [None, [{}], "broken"])
 def test_strange_pictures_do_not_lose_the_home(client_for, pictures):
     assert change_first_home(client_for, pictures=pictures).photo_url is None
+
+
+def test_picture_address_is_made_safe(client_for):
+    home = change_first_home(client_for, pictures=[{"uri": "/portal/uploads/first floor.jpg"}])
+    assert home.photo_url == "https://www.woonnet-haaglanden.nl/portal/uploads/first%20floor.jpg"
+    home = change_first_home(client_for, pictures=[{"uri": "https://example.com/a%20b.jpg"}])
+    assert home.photo_url == "https://example.com/a%20b.jpg"

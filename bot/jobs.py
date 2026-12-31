@@ -75,19 +75,31 @@ def in_background(function: Callable[..., Any]) -> Callable[..., Any]:
 
 
 async def _check(bot: Bot, code: str) -> None:
-    failures_before = await sync_to_async(failures_in_a_row)(code)
-    check = await in_background(run_check)(code)
-    if env.admin_chat_id and (text := _admin_text(check, failures_before)):
-        await _try_to_send(bot, env.admin_chat_id, text)
+    try:
+        check = await in_background(run_check)(code)
+        await _tell_admin(bot, check)
+    except Exception:
+        logger.exception("{}: the check did not finish", code)
 
 
-def _admin_text(check: SiteCheck, failures_before: int) -> str | None:
+async def _tell_admin(bot: Bot, check: SiteCheck) -> None:
+    text = await sync_to_async(_admin_text)(check)
+    if text and env.admin_chat_id and await _try_to_send(bot, env.admin_chat_id, text):
+        check.reported = True
+        await check.asave(update_fields=["reported"])
+
+
+def _admin_text(check: SiteCheck) -> str | None:
+    """News for the admin: a site that broke or works again since the last report."""
     name = READERS[check.site].name
-    if check.ok and failures_before >= FAILURES_TO_REPORT:
-        return f"✅ {name} works again."
-    if not check.ok and failures_before + 1 == FAILURES_TO_REPORT:
-        return f"⚠️ {name} failed {FAILURES_TO_REPORT} times in a row: {check.error[:500]}"
-    return None
+    last_report = SiteCheck.objects.filter(site=check.site, reported=True).order_by("-pk").first()
+    known_as_broken = last_report is not None and not last_report.ok
+    if check.ok:
+        return f"✅ {name} works again." if known_as_broken else None
+    failures = failures_in_a_row(check.site)
+    if known_as_broken or failures < FAILURES_TO_REPORT:
+        return None
+    return f"⚠️ {name} failed {failures} times in a row: {check.error[:500]}"
 
 
 def _has_homes_of_tonight(code: str) -> bool:
@@ -107,8 +119,10 @@ def _reminders() -> list[tuple[int, str]]:
     return reminders
 
 
-async def _try_to_send(bot: Bot, chat_id: int, text: str) -> None:
+async def _try_to_send(bot: Bot, chat_id: int, text: str) -> bool:
     try:
         await bot.send_message(chat_id, text)
+        return True
     except TelegramError as error:
         logger.warning("Could not send a message: {}", error)
+        return False

@@ -6,6 +6,7 @@ from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any, TypedDict
+from urllib.parse import quote, urljoin
 
 import httpx
 from loguru import logger
@@ -125,6 +126,10 @@ def if_readable[T](read: Callable[[], T]) -> T | None:
         return read()
     except UNREADABLE:
         return None
+
+
+def photo_address(site_url: str, path: str) -> str:
+    return urljoin(site_url, quote(path, safe="/:?=&%"))
 
 
 def rent_or_unknown(value: Decimal | int | None) -> Decimal | None:

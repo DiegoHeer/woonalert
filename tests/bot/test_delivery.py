@@ -1,12 +1,18 @@
+import re
 from datetime import timedelta
 
 import pytest
 from asgiref.sync import async_to_sync
+from django.db import DatabaseError
 from django.utils import timezone
+from django.utils.translation import get_language
 
+from bot import delivery
 from bot.app import build_app
 from bot.delivery import deliver
+from bot.render import home_message
 from homes.models import Match
+from people.models import Person
 from tests.bot.conftest import CHAT, add_match, add_person
 
 pytestmark = pytest.mark.django_db
@@ -119,3 +125,64 @@ def test_home_without_a_picture_and_lists_show_no_preview(telegram, add_home):
     run_delivery()
     for chat_id in (1, 2):
         assert telegram.sent(chat_id)[0]["link_preview_options"] == {"is_disabled": True}
+
+
+def refuse(telegram, monkeypatch, is_bad) -> None:
+    original = telegram.do_request
+
+    async def do_request(request, url, method, request_data=None, **options):
+        if request_data and is_bad(request_data.parameters):
+            return 400, b'{"ok": false, "description": "Bad Request: broken"}'
+        return await original(request, url, method, request_data, **options)
+
+    monkeypatch.setattr(telegram, "do_request", do_request)
+
+
+def test_refused_picture_is_left_out(telegram, person, add_home, monkeypatch):
+    add_match(person, add_home(photo_url="https://example.com/broken.jpg"))
+    refuse(telegram, monkeypatch, lambda sent: "broken.jpg" in str(sent.get("link_preview_options")))
+    run_delivery()
+    assert telegram.sent()[0]["link_preview_options"] == {"is_disabled": True}
+    assert Match.objects.get().sent_at
+
+
+def test_one_bad_home_does_not_block_its_list(telegram, person, add_home, monkeypatch):
+    for _ in range(6):
+        add_match(person, add_home())
+    refuse(telegram, monkeypatch, lambda sent: re.search(r"straat 1\b", sent.get("text", "")))
+    run_delivery()
+    assert len(telegram.sent()) == 5
+    assert Match.objects.get(sent_at=None).home.address == "Voorbeeldstraat 1"
+
+
+def test_person_who_pauses_during_the_round_gets_nothing_more(telegram, person, add_home, monkeypatch):
+    late = add_person(2)
+    for receiver in (person, person, late):
+        add_match(receiver, add_home())
+    original = telegram.do_request
+
+    async def pause_after_first(request, url, method, request_data=None, **options):
+        answer = await original(request, url, method, request_data, **options)
+        if url.endswith("sendMessage"):
+            await Person.objects.aupdate(active=False)
+        return answer
+
+    monkeypatch.setattr(telegram, "do_request", pause_after_first)
+    run_delivery()
+    assert len(telegram.sent()) == 1
+    assert not telegram.sent(2)
+
+
+def test_crash_for_one_person_does_not_stop_the_others(telegram, add_home, monkeypatch):
+    home = add_home()
+    add_match(add_person(1, language="en"), home)
+    add_match(add_person(2, language="nl"), home)
+
+    def crash_in_english(match):
+        if get_language() == "en":
+            raise DatabaseError("database is locked")
+        return home_message(match)
+
+    monkeypatch.setattr(delivery, "home_message", crash_in_english)
+    run_delivery()
+    assert len(telegram.sent(2)) == 1
