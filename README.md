@@ -79,4 +79,12 @@ then create a login with `DEBUG=true uv run python manage.py createsuperuser` an
 Set the version in `pyproject.toml` and merge that to `main`. Then push the same version as a tag, such as
 `v0.1.0`. GitHub runs all checks and publishes the image.
 
-The reasons behind the choices are in the [design](docs/superpowers/specs/2026-12-30-woonalert-design.md).
+## Contributing
+
+Found a bug or have an idea? See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems in private, as
+[SECURITY.md](SECURITY.md) explains.
+
+## Licence
+
+[AGPL-3.0-or-later](LICENSE). If you run a changed version as a service for others, you must offer them its source
+code.
