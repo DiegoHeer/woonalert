@@ -13,14 +13,20 @@ COMPOSE = ["docker", "compose", "-f", str(Path(__file__).parent / "compose.yaml"
 
 
 class App:
+    def __init__(self, service: str = "app") -> None:
+        self.service = service
+
     def manage(self, *args: str) -> str:
-        return self._compose("exec", "-T", "app", "python", "manage.py", *args)
+        return self._compose("exec", "-T", self.service, "python", "manage.py", *args)
 
     def shell(self, code: str) -> str:
         return self.manage("shell", "--no-imports", "-c", code).strip()
 
+    def logs(self) -> str:
+        return self._compose("logs", "--no-color", self.service)
+
     def restart(self) -> None:
-        self._compose("restart", "app")
+        self._compose("restart", self.service)
         self.wait_healthy()
 
     def kill_process(self, name: str) -> None:
@@ -29,7 +35,7 @@ class App:
             "for p in pathlib.Path('/proc').glob('[0-9]*/cmdline'):\n"
             f"    if {name!r} in p.read_bytes().decode().split(chr(0)): os.kill(int(p.parent.name), signal.SIGKILL)"
         )
-        self._compose("exec", "-T", "app", "python", "-c", code)
+        self._compose("exec", "-T", self.service, "python", "-c", code)
 
     def restart_count(self) -> int:
         return int(self._inspect("{{.RestartCount}}"))
@@ -38,7 +44,7 @@ class App:
         return wait_until(lambda: self._inspect("{{.State.Health.Status}}") == "healthy", seconds)
 
     def _inspect(self, template: str) -> str:
-        container = self._compose("ps", "-aq", "app").strip()
+        container = self._compose("ps", "-aq", self.service).strip()
         return _run("docker", "inspect", "-f", template, container).strip()
 
     def _compose(self, *args: str) -> str:
@@ -84,8 +90,8 @@ class Chat:
 class Browser(httpx.Client):
     """A web browser that can also open the login server inside the Docker network."""
 
-    def __init__(self) -> None:
-        super().__init__(base_url="http://localhost:18000", follow_redirects=True, transport=_DockerNetwork())
+    def __init__(self, base_url: str = "http://localhost:18000") -> None:
+        super().__init__(base_url=base_url, follow_redirects=True, transport=_DockerNetwork())
 
     def sign_in(self, email: str) -> httpx.Response:
         login_page = self.get("/")
@@ -102,7 +108,17 @@ class _DockerNetwork(httpx.HTTPTransport):
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         if request.url.host == "login":
             request.url = request.url.copy_with(host="127.0.0.1", port=18002)
+        if request.url.host == "panel.test":
+            request = _to_this_computer(request)
         return super().handle_request(request)
+
+
+def _to_this_computer(request: httpx.Request) -> httpx.Request:
+    """A copy: the cookies must stay with the name in the original request."""
+    address = request.url.copy_with(host="127.0.0.1")
+    return httpx.Request(
+        request.method, address, headers=request.headers, stream=request.stream, extensions=request.extensions
+    )
 
 
 def _run(*command: str) -> str:
