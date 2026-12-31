@@ -11,7 +11,7 @@ const { name, seconds, still, steps } = Astro.props;
 ---
 
 <div class="motion not-content" data-motion={name} data-seconds={seconds} data-still={still}>
-  <noscript><style is:inline>[data-stage], .motion .controls { display: none !important; }</style></noscript>
+  <noscript><style is:inline>.motion > [aria-hidden], .motion .controls { display: none !important; }</style></noscript>
   <div aria-hidden="true"><slot /></div>
   <div class="words"><slot name="text" /></div>
   <div class="controls" role="group" aria-label="Steps of the animation">
@@ -73,6 +73,7 @@ const { name, seconds, still, steps } = Astro.props;
   button:focus-visible {
     outline: 3px solid var(--lamp);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--ink);
   }
   @media (max-width: 640px) {
     .play {

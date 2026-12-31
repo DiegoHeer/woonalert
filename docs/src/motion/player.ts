@@ -49,7 +49,8 @@ export function attachPlayer(root: HTMLElement, render: (time: number) => void):
   for (const step of steps) step.addEventListener("click", () => show(Number(step.dataset.show)));
   root.addEventListener("motion:show", (event) => show((event as CustomEvent<number>).detail));
 
-  new IntersectionObserver(([entry]) => {
+  new IntersectionObserver((entries) => {
+    const entry = entries.at(-1)!;
     const appears = entry.isIntersecting && !visible;
     visible = entry.isIntersecting;
     if (appears && playing) start();
@@ -58,6 +59,9 @@ export function attachPlayer(root: HTMLElement, render: (time: number) => void):
   document.fonts.ready.then(draw);
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) show(Number(root.dataset.still));
-  else setPlaying(true);
+  else {
+    draw();
+    setPlaying(true);
+  }
   root.dataset.ready = "";
 }
