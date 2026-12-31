@@ -1,10 +1,9 @@
-# Woonalert, for behind your own reverse proxy with HTTPS.
+# Woonalert, for this computer only or behind your own reverse proxy with HTTPS.
 # Copy this file into a new folder and change the values under `environment`.
 # Put the secrets in a `.env` file next to this file, in single quotes:
 #   DJANGO_SECRET_KEY='<a long random text, for example from: openssl rand -hex 32>'
 #   TELEGRAM_BOT_TOKEN='<the token from @BotFather>'
-#   OIDC_CLIENT_SECRET='<the client secret from your login server>'
-# Then run `docker compose up -d`. The data lives in the Docker volume `woonalert-data`.
+# Then run `docker compose up -d`, open the panel and choose a password. The data lives in the Docker volume `woonalert-data`.
 
 services:
   woonalert:
@@ -17,14 +16,17 @@ services:
     volumes:
       - woonalert-data:/data
     environment:
-      APP_URL: https://woonalert.example.com
-      ADMIN_EMAILS: you@example.com
+      # Behind your own proxy with HTTPS? Use that address, such as https://woonalert.example.com
+      APP_URL: http://localhost:8000
       TELEGRAM_BOT_NAME: your_bot
-      OIDC_SERVER_URL: https://login.example.com
-      OIDC_CLIENT_ID: woonalert
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
-      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+      # Optional, but recommended: log in through a login server instead of with a password.
+      # Put OIDC_CLIENT_SECRET='<the client secret from your login server>' in .env too.
+      # OIDC_SERVER_URL: https://login.example.com
+      # OIDC_CLIENT_ID: woonalert
+      # OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+      # ADMIN_EMAILS: you@example.com
       # Optional: the Telegram chat that hears when a housing site fails twice in a row.
       # ADMIN_CHAT_ID: 123456789
       # Optional: DEBUG shows more in the logs.
