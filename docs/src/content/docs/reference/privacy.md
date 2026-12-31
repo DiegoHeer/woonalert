@@ -31,7 +31,7 @@ back-ups veilig zijn.
 ## Wie het kan zien
 
 - **Elke beheerder** kan alle instellingen van elke persoon zien en wijzigen, ook het inkomen en het geboortejaar. Ze kunnen ook de
-  belangrijke plekken zien. De bot zegt dat tijdens het instellen.
+  belangrijke plekken zien en verwijderen. De bot zegt dat tijdens het instellen.
 - **Telegram** bezorgt de berichten. Chats met bots zijn niet van begin tot eind versleuteld, dus Telegram kan ze lezen.
 - **De woningsites** zien dat je computer de lijst met woningen opvraagt. Ze zien niet voor wie. Het paneel laadt de foto's van
   woningen bij hen, dus ze zien ook het IP-adres van een beheerder die het paneel opent.

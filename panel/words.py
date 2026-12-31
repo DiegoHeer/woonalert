@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.text import get_text_list
 
+from bot import render
 from bot.render import describe, euros, place_name
 from homes.models import Home, Match
 from homes.rules import Note
@@ -87,13 +88,23 @@ def looks_for(person: Person) -> str:
     return f"{_towns(person.municipalities)}. {rent}, {_bedrooms(person.min_bedrooms)}, for {_household(person)}."
 
 
-def places(person: Person) -> list[str]:
-    return [_place(place, number) for place, number in person.numbered_places()]
+def distances(matches: Iterable[Match]) -> list[tuple[str, str]]:
+    """How far the home is, for each person that it fits."""
+    near = [(match.person.name, render.distances(match)) for match in matches if _good(match) and match.home.point]
+    return [(name, text) for name, text in near if text]
 
 
-def _place(place: Place, number: int | None) -> str:
-    text = f"{place_name(place.kind, number)}: {place.address or 'Location'}"
-    return text if place.limit is None else f"{text}. Homes further than {place.limit} km are hidden."
+def place_kinds(person: Person) -> str:
+    """Never the address: this is shown in the list."""
+    return _together([place_name(place.kind, number) for place, number in person.numbered_places()])
+
+
+def places(person: Person) -> list[tuple[Place, str]]:
+    return [(place, place_text(place, number)) for place, number in person.numbered_places()]
+
+
+def place_text(place: Place, number: int | None) -> str:
+    return f"{place_name(place.kind, number)}: {place.address or 'Location'}"
 
 
 def _towns(towns: list[str]) -> str:

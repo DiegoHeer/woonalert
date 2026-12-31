@@ -7,6 +7,7 @@
     <p class="small">{% if home.gone %}No longer online{% else %}<a href="{{ home.url }}" rel="noreferrer">See it on {{ home.site|site_name }}</a>{% endif %}</p>
     {% for moment, names in home.shown_matches|sent_to %}<p class="line"><span class="new">{{ moment }}</span> to {{ names }}.</p>{% endfor %}
     {% with answers=home.shown_matches|answers %}{% if answers %}<p class="line">{{ answers }}</p>{% endif %}{% endwith %}
+    {% for name, text in home.shown_matches|distances %}<p class="line"><b>{{ name }}:</b> {{ text }}</p>{% endfor %}
     {% if page == "homes" %}{% include "panel/_why.html" %}{% endif %}
   </div>
 </article>

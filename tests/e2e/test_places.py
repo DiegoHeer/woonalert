@@ -1,3 +1,4 @@
+import re
 import time
 
 import pytest
@@ -88,7 +89,24 @@ def test_admin_sees_the_places_and_they_survive_a_restart(app: App):
     app.restart()
     browser = Browser()
     browser.sign_in("admin@example.com")
-    assert "Work: Coolsingel 40, 3011AD Rotterdam" in browser.get(f"/people/{person}/").text
+    page = browser.get(f"/people/{person}/").text
+    assert "Work: Coolsingel 40, 3011AD Rotterdam" in page
+
+
+def test_admin_sees_the_distance_and_deletes_a_place(app: App):
+    chat, person = joined(app, 7112)
+    add_work(chat)
+    app.manage("check_sites")
+    alert(chat)
+    browser = Browser()
+    browser.sign_in("admin@example.com")
+    assert "💼 Work 3.3 km" in browser.get(f"/homes/?person={person}").text
+    delete = re.search(rf'href="(/people/{person}/places/\d+/delete/)"', browser.get(f"/people/{person}/").text)[1]
+    assert "The place is deleted." in browser.submit(delete).text
+    assert wait_until(
+        lambda: any("Place removed: 💼 Work: Coolsingel 40" in text for text in chat.received()), seconds=15
+    )
+    assert "💼 Work" not in browser.get(f"/homes/?person={person}").text
 
 
 def test_erase_removes_the_places(app: App):

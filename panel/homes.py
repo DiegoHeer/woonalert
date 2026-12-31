@@ -46,5 +46,5 @@ def _found(
 
 
 def _with_matches(homes: QuerySet[Home], matches: QuerySet[Match]) -> QuerySet[Home]:
-    matches = matches.select_related("person").order_by("person__name", "person")
+    matches = matches.select_related("person").order_by("person__name", "person").prefetch_related("person__places")
     return homes.prefetch_related(Prefetch("matches", matches, "shown_matches"))

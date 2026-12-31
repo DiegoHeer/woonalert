@@ -322,3 +322,67 @@ def test_shows_the_limit_of_a_place(panel):
     add_place(person, limit=10)
     page = text_of(panel.get(f"/people/{person.pk}/"))
     assert "Work: Coolsingel 40, 3011AD Rotterdam. Homes further than 10 km are hidden." in page
+
+
+def test_list_shows_the_kinds_of_places_without_the_address(panel):
+    person = add_person()
+    add_place(person)
+    add_place(person, "school")
+    add_place(person, "school", latitude=52)
+    page = text_of(panel.get("/people/"))
+    assert "Places: Work, School 1 and School 2" in page and "Coolsingel" not in page
+
+
+def test_list_says_nothing_about_places_that_are_not_there(panel):
+    add_person()
+    assert "Places:" not in text_of(panel.get("/people/"))
+
+
+def test_list_asks_all_places_at_once(panel, django_assert_max_num_queries):
+    for number in range(1, 6):
+        add_place(add_person(number))
+    with django_assert_max_num_queries(5):
+        panel.get("/people/")
+
+
+def test_deleting_a_place_asks_first_and_then_tells_the_person(telegram, panel):
+    person = add_person(name="Anna")
+    work, school = add_place(person), add_place(person, "school")
+    page = f"/people/{person.pk}/places/{work.pk}/delete/"
+    assert page in text_of(panel.get(f"/people/{person.pk}/"))
+    assert "Delete Work: Coolsingel 40, 3011AD Rotterdam?" in text_of(panel.get(page))
+    assert person.places.count() == 2
+    answer = text_of(panel.post(page, follow=True))
+    assert "The place is deleted." in answer and "Anna got a message about the change." in answer
+    assert person.places.get() == school
+    assert [message["text"] for message in telegram.sent()] == [
+        "The admin of this bot changed your settings.\nPlace removed: 💼 Work: Coolsingel 40, 3011AD Rotterdam"
+    ]
+
+
+def test_deleting_a_place_tells_it_in_dutch(telegram, panel):
+    person = add_person(language="nl")
+    panel.post(f"/people/{person.pk}/places/{add_place(person, address='').pk}/delete/")
+    assert telegram.sent()[0]["text"].endswith("Plek verwijderd: 💼 Werk: Locatie")
+
+
+def test_deleting_a_place_shows_its_homes_again(telegram, panel, add_home):
+    person = add_person()
+    place = add_place(person, limit=5)
+    match = add_match(person, add_home(latitude=52.5, longitude=4.4), fits=False)
+    panel.post(f"/people/{person.pk}/places/{place.pk}/delete/")
+    match.refresh_from_db()
+    assert match.fits
+
+
+def test_place_of_another_person_is_not_deleted(telegram, panel):
+    person, place = add_person(1), add_place(add_person(2))
+    assert panel.post(f"/people/{person.pk}/places/{place.pk}/delete/").status_code == 404
+    assert place.person.places.exists() and not telegram.sent()
+
+
+@pytest.mark.parametrize(("limit", "words"), [(5, True), (None, False)])
+def test_question_before_deleting_speaks_of_a_limit_only_when_there_is_one(panel, limit, words):
+    person = add_person()
+    page = f"/people/{person.pk}/places/{add_place(person, limit=limit).pk}/delete/"
+    assert ("limit" in text_of(panel.get(page))) == words

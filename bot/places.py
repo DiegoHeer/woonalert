@@ -46,7 +46,7 @@ def typed(person: Person, text: str) -> Screen:
 def list_places(person: Person, problem: str = "") -> Screen:
     _wait_at_the_list(person)
     places = person.numbered_places()
-    buttons = [[_button(_title(place, number), f"place:{place.pk}")] for place, number in places]
+    buttons = [[_button(place_title(place, number), f"place:{place.pk}")] for place, number in places]
     if len(places) < MOST_PLACES:
         kinds = [_button(f"{PLACE_ICONS[kind]} {place_name(kind, None)}", f"place_new:{kind}") for kind in Place.Kind]
         buttons += rows(kinds, 2)
@@ -168,11 +168,11 @@ def _ask(person: Person, what: str) -> None:
 def _find(person: Person, pk: str) -> tuple[Place, str] | None:
     """The place and its title, only when it belongs to this person."""
     return next(
-        ((place, _title(place, number)) for place, number in person.numbered_places() if place.pk == int(pk)), None
+        ((place, place_title(place, number)) for place, number in person.numbered_places() if place.pk == int(pk)), None
     )
 
 
-def _title(place: Place, number: int | None) -> str:
+def place_title(place: Place, number: int | None) -> str:
     return f"{PLACE_ICONS[place.kind]} {place_name(place.kind, number)}: {place.address or _('Location')}"
 
 
