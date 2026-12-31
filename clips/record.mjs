@@ -61,7 +61,9 @@ async function story(page) {
   });
   await page.goto(`${SITE}en/`); // the README is in English
   const player = page.locator('[data-motion="story"][data-ready]');
-  const film = new Film(page, work, player.locator("[data-frame]"));
+  const frame = player.locator("[data-frame]");
+  await frame.evaluate((element) => (element.style.borderRadius = "0")); // round corners would be white on a dark page
+  const film = new Film(page, work, frame);
   const show = (time) => player.evaluate((root, detail) => root.dispatchEvent(new CustomEvent("motion:show", { detail })), time);
   const seconds = Number(await player.getAttribute("data-seconds"));
   const still = Number(await player.getAttribute("data-still"));
