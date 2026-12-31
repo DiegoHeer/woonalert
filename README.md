@@ -22,11 +22,15 @@ services:
     image: ghcr.io/diegoheer/woonalert:1.0.0
     restart: unless-stopped
     env_file: .env
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
     volumes: ["./data:/data"]
 ```
 
-The `data` folder must belong to user 1000. Back it up: it holds the only database.
+Put a reverse proxy with HTTPS in front of it, such as Traefik or Caddy. The proxy must pass on `Host` and
+set `X-Forwarded-Proto`, else the login fails. The panel only answers on the address in `APP_URL`.
+
+The `data` folder must belong to user 1000. It holds the only database, so back it up. Stop the container
+before you copy the folder: a copy of a running database can miss the last changes.
 
 | Setting | Meaning |
 |---|---|
@@ -47,6 +51,8 @@ Then open the panel, add a person, and press "Save and create invite link". Send
 
 ## Develop
 
+You need [uv](https://docs.astral.sh/uv/), GNU gettext, and Docker for `make verify`.
+
 ```bash
 make dev      # run the web and bot processes on this machine
 make test     # unit tests
@@ -55,20 +61,22 @@ make texts    # collect new texts for translation in locale/nl
 make verify   # build the image and test the running container
 ```
 
-Put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_NAME` of a test bot in `.env`. Without a login server, create a
-login with `DEBUG=true uv run python manage.py createsuperuser` and open http://localhost:8000.
+Put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_NAME` of a test bot in `.env`, and run `make dev`. Without a login server,
+then create a login with `DEBUG=true uv run python manage.py createsuperuser` and open http://localhost:8000.
 
 ### Add a housing site
 
-1. Write a `SiteReader` in `sites/`. Its `fetch` returns every home that is online as `HomeData`. A value
-   that the site does not give is `None`, never a guess. Raise `SiteError` when the site cannot be read.
+1. Write a `SiteReader` in `sites/`. Its `fetch` returns a `Found` with every home that is online as
+   `HomeData`; `parse_rows` makes one and skips homes it cannot read. A value that the site does not give is
+   `None`, never a guess. Raise `SiteError` when the site cannot be read.
 2. Add it to `READERS` in `sites/registry.py`. The chat, the rules and the panel then use it.
 3. Save a real answer without personal data in `tests/fixtures/`, and test the reader with it.
 
-`uv run python manage.py check_sites --site <code> --dry-run` prints what a reader finds.
+`DEBUG=true uv run python manage.py check_sites --site <code> --dry-run` prints what a reader finds.
 
 ### Release
 
-Push a tag such as `v1.0.0`. GitHub runs all checks and publishes the image.
+Set the version in `pyproject.toml` and merge that to `main`. Then push the same version as a tag, such as
+`v1.0.0`. GitHub runs all checks and publishes the image.
 
 The reasons behind the choices are in the [design](docs/superpowers/specs/2026-12-30-woonalert-design.md).
