@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.3.0](https://github.com/DiegoHeer/woonalert/compare/v0.2.2...v0.3.0) (2026-12-31)
+
+
+### Features
+
+* add the rules for a password setup ([4c50a4d](https://github.com/DiegoHeer/woonalert/commit/4c50a4da19f04e7843f5120919c43a628428b733))
+* **bot:** add important places in the chat ([e0cd0d6](https://github.com/DiegoHeer/woonalert/commit/e0cd0d6c289190f9767f60375b982f1ffdcd044d))
+* **bot:** show the distance to important places ([32bdd50](https://github.com/DiegoHeer/woonalert/commit/32bdd505e1a6363bafc5cbc0c2eed604a4c01cf3))
+* log in with a password when there is no login server ([cb132a9](https://github.com/DiegoHeer/woonalert/commit/cb132a9fc1b39c196f9f63d5b02368f0a696aa31))
+* log in with a password when there is no login server ([b61afde](https://github.com/DiegoHeer/woonalert/commit/b61afde77926e7fb7c903b5f6fb15f154a31807c))
+* **panel:** show the important places of a person ([68ec45e](https://github.com/DiegoHeer/woonalert/commit/68ec45e7bd89d1f4b57f8cef6b34b3ee7c7ee566))
+* **people:** find an address with PDOK ([56f4ddc](https://github.com/DiegoHeer/woonalert/commit/56f4ddc1ad60b43a00f199cdf12a220ff1fcf281))
+* show how far a home is from important places ([8f35e2d](https://github.com/DiegoHeer/woonalert/commit/8f35e2da488122abc15244ff0b7bae5c37b6f261))
+* **sites:** read the position of each home ([1ae5dfb](https://github.com/DiegoHeer/woonalert/commit/1ae5dfbef7de991f7d2747b24fb3655b02436d59))
+
+
+### Bug Fixes
+
+* address PR review comments ([f3454ed](https://github.com/DiegoHeer/woonalert/commit/f3454ed9d20981011da5dfa29b53d4e81b26b950))
+* **bot:** address review comments on important places ([189a879](https://github.com/DiegoHeer/woonalert/commit/189a879e568a7b02d482348f5a272d29e640c9da))
+
+
+### Documentation
+
+* explain important places ([c475bd5](https://github.com/DiegoHeer/woonalert/commit/c475bd5dfc5cfe46cc8a4a0cb12d15d9d262fada))
+
 ## [0.2.2](https://github.com/DiegoHeer/woonalert/compare/v0.2.1...v0.2.2) (2026-12-31)
 
 
