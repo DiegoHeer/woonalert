@@ -2,35 +2,73 @@
 
 A Telegram bot that tells you when a rental home that fits you appears at
 [Woonnet Rijnmond](https://www.woonnetrijnmond.nl) or [Woonnet Haaglanden](https://www.woonnet-haaglanden.nl).
-It only sends alerts. It never applies for a home.
 
-Work in progress. See the [design](docs/superpowers/specs/2026-12-30-woonalert-design.md).
+- You set your towns, highest rent, household, income and age in the chat, in English or Dutch.
+- The bot checks both sites eight times a day, also just after 20:00, when new homes appear.
+- It sends each fitting home once, with a picture, a link, and a warning when you must check something.
+- The admin panel shows what was found, what was sent, and why a home was hidden.
 
-Put the token of a bot from [@BotFather](https://t.me/BotFather) in `.env`:
+It only sends alerts. It never applies for a home, never logs in to a housing site, and never asks for
+those passwords.
 
+## Run it
+
+You need Docker, a bot from [@BotFather](https://t.me/BotFather), and an OpenID Connect login server such
+as [Pocket ID](https://pocket-id.org).
+
+```yaml
+services:
+  woonalert:
+    image: ghcr.io/diegoheer/woonalert:1.0.0
+    restart: unless-stopped
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["./data:/data"]
 ```
-TELEGRAM_BOT_TOKEN=...
-TELEGRAM_BOT_NAME=the_name_of_the_bot
-```
 
-For the admin panel on a server, also set these. Give Pocket ID the callback address
-`<APP_URL>/accounts/oidc/pocket-id/login/callback/`.
+The `data` folder must belong to user 1000. Back it up: it holds the only database.
 
-```
-APP_URL=https://woonalert.example.com
-DJANGO_SECRET_KEY=a long random text
-ADMIN_EMAILS=you@example.com,someone@example.com
-OIDC_SERVER_URL=https://pocketid.example.com
-OIDC_CLIENT_ID=...
-OIDC_CLIENT_SECRET=...
-```
+| Setting | Meaning |
+|---|---|
+| `DJANGO_SECRET_KEY` | Required. A long random text. |
+| `TELEGRAM_BOT_TOKEN` | Required. The token from @BotFather. |
+| `TELEGRAM_BOT_NAME` | Required. The bot's user name without `@`, for invite links. |
+| `APP_URL` | Required. The public address of the panel, such as `https://woonalert.example.com`. |
+| `ADMIN_EMAILS` | Required. Who may open the panel, with commas between addresses. |
+| `OIDC_SERVER_URL` | Required. The address of the login server. |
+| `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | Required. From the login server. |
+| `ADMIN_CHAT_ID` | Optional. The Telegram chat that hears when a site fails twice in a row. |
+| `LOG_LEVEL` | Optional. `INFO` by default. |
 
-On your own machine, `make dev` needs none of these. Create a login with
-`DEBUG=true uv run python manage.py createsuperuser` and open http://localhost:8000.
+Callback address for the login server: `<APP_URL>/accounts/oidc/pocket-id/login/callback/`.
+It must send the e-mail address and say that the address is verified.
+
+Then open the panel, add a person, and press "Save and create invite link". Send that link to them.
+
+## Develop
 
 ```bash
 make dev      # run the web and bot processes on this machine
 make test     # unit tests
+make lint     # style checks
 make texts    # collect new texts for translation in locale/nl
 make verify   # build the image and test the running container
 ```
+
+Put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_NAME` of a test bot in `.env`. Without a login server, create a
+login with `DEBUG=true uv run python manage.py createsuperuser` and open http://localhost:8000.
+
+### Add a housing site
+
+1. Write a `SiteReader` in `sites/`. Its `fetch` returns every home that is online as `HomeData`. A value
+   that the site does not give is `None`, never a guess. Raise `SiteError` when the site cannot be read.
+2. Add it to `READERS` in `sites/registry.py`. The chat, the rules and the panel then use it.
+3. Save a real answer without personal data in `tests/fixtures/`, and test the reader with it.
+
+`uv run python manage.py check_sites --site <code> --dry-run` prints what a reader finds.
+
+### Release
+
+Push a tag such as `v1.0.0`. GitHub runs all checks and publishes the image.
+
+The reasons behind the choices are in the [design](docs/superpowers/specs/2026-12-30-woonalert-design.md).
