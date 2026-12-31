@@ -184,6 +184,8 @@ that rule into a warning. The bot says that Diego can see and change these setti
 [Open home]  [I applied]  [Not for me]
 ```
 
+The first picture of the home shows above the text. List messages have no pictures.
+
 Commands: `/settings`, `/today` (today's homes again), `/pause`, `/help`, `/delete` (erases their
 data after a confirm). All bot texts use Django translations, English and Dutch.
 
