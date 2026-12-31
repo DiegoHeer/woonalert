@@ -1,23 +1,41 @@
 name: Release
 on:
-  push: {tags: ["v*"]}
-permissions: {contents: read, packages: write}
+  push: {tags: ["v[0-9]+.[0-9]+.[0-9]+"]}
+permissions: {contents: read}
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - name: The tag is the project version, and the commit is on main
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+          git merge-base --is-ancestor HEAD origin/main
       - run: sudo apt-get update && sudo apt-get install -y gettext
       - run: uv sync --locked
       - run: make lint
       - run: make test
       - run: make verify
+      - run: docker save woonalert:e2e | gzip > image.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: image, path: image.tar.gz, retention-days: 1}
+
+  # Only this job may publish, and it runs no code from the project.
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions: {packages: write}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: image}
       - name: Publish the image that passed the checks
         env:
           IMAGE: ghcr.io/diegoheer/woonalert
           TOKEN: ${{ github.token }}
         run: |
+          docker load --input image.tar.gz
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag woonalert:e2e "$IMAGE:${GITHUB_REF_NAME#v}"
           docker push "$IMAGE:${GITHUB_REF_NAME#v}"
