@@ -1,27 +1,27 @@
 ---
-title: Add a housing site
+title: Voeg een woningsite toe
 sidebar:
   order: 2
 ---
 
-Each housing site has one reader in `sites/`. The chat, the rules and the panel use every reader that is in the list.
+Elke woningsite heeft één lezer in `sites/`. De chat, de regels en het paneel gebruiken elke lezer die in de lijst staat.
 
-1. Write a class that is a `SiteReader`, with a `code`, a `name` and its `municipalities`.
-2. Its `fetch` returns a `Found` with every home that is online as `HomeData`. The function `parse_rows` makes one for
-   you, and skips homes that it cannot read.
-3. Add the reader to `READERS` in `sites/registry.py`.
-4. Save a real answer of the site in `tests/fixtures/`, without personal data. Test the reader with it.
+1. Schrijf een klasse die een `SiteReader` is, met een `code`, een `name` en de `municipalities`.
+2. De functie `fetch` geeft een `Found` terug, met elke woning die online staat als `HomeData`. De functie `parse_rows` maakt er
+   een voor je, en slaat woningen over die hij niet kan lezen.
+3. Zet de lezer in `READERS` in `sites/registry.py`.
+4. Bewaar een echt antwoord van de site in `tests/fixtures/`, zonder persoonlijke gegevens. Test de lezer daarmee.
 
-## Rules for a reader
+## Regels voor een lezer
 
-- A value that the site does not give is `None`. Never guess.
-- Raise `SiteError` when the site cannot be read. An empty answer must not look like "no homes".
-- Ask as little as possible, and never log in.
+- Een waarde die de site niet geeft, is `None`. Raad nooit.
+- Gooi een `SiteError` (met `raise`) als de site niet te lezen is. Een leeg antwoord mag niet lijken op "geen woningen".
+- Vraag zo weinig mogelijk op, en log nooit in.
 
-## Try it
+## Probeer het
 
 ```bash
 DEBUG=true uv run python manage.py check_sites --site <code> --dry-run
 ```
 
-This prints the homes that the reader finds, and stores nothing.
+Dit toont de woningen die de lezer vindt, en bewaart niets.

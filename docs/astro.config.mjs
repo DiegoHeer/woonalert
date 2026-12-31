@@ -4,7 +4,7 @@ import rehypeRelativeMarkdownLinks from "astro-rehype-relative-markdown-links";
 import starlightLinksValidator from "starlight-links-validator";
 
 const base = "/woonalert";
-const group = (label, directory) => ({ label, items: [{ autogenerate: { directory } }] });
+const group = (label, english, directory) => ({ label, translations: { en: english }, items: [{ autogenerate: { directory } }] });
 
 export default defineConfig({
   site: "https://diegoheer.github.io",
@@ -14,6 +14,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Woonalert",
+      defaultLocale: "root",
+      locales: { root: { label: "Nederlands", lang: "nl" }, en: { label: "English", lang: "en" } },
       logo: { src: "./public/favicon.svg" },
       customCss: ["./src/styles/tokens.css", "./src/styles/docs.css"],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/DiegoHeer/woonalert" }],
@@ -21,12 +23,12 @@ export default defineConfig({
       lastUpdated: true,
       plugins: [starlightLinksValidator()],
       sidebar: [
-        group("Get started", "getting-started"),
-        group("Sign-in guides", "sign-in"),
-        group("Use woonalert", "use"),
-        group("Run your server", "server"),
-        group("Reference", "reference"),
-        group("Contributing", "contributing"),
+        group("Aan de slag", "Get started", "getting-started"),
+        group("Loginservers", "Sign-in guides", "sign-in"),
+        group("Woonalert gebruiken", "Use woonalert", "use"),
+        group("Je server", "Run your server", "server"),
+        group("Naslag", "Reference", "reference"),
+        group("Meehelpen", "Contributing", "contributing"),
       ],
     }),
   ],

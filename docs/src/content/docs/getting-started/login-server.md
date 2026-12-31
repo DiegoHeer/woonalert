@@ -1,52 +1,54 @@
 ---
-title: Connect a login server
+title: Koppel een loginserver
 sidebar:
   order: 3
 ---
 
-The admin panel has no passwords of its own. You log in through a login server that speaks OpenID Connect (a standard
-for logging in, also called OIDC). Only you, the admin, need this. The people who get homes only use Telegram.
+Het beheerpaneel heeft zelf geen wachtwoorden. Je logt in via een loginserver die OpenID Connect kent (een standaard voor
+inloggen, ook wel OIDC). Alleen jij, de beheerder, hebt dit nodig. De mensen die woningen krijgen, gebruiken alleen
+Telegram.
 
-There is a guide for each of these:
+Voor deze loginservers is er een uitleg:
 
-- [Pocket ID](../sign-in/pocket-id.md): small, and a good choice if you have nothing yet
+- [Pocket ID](../sign-in/pocket-id.md): klein, en een goede keuze als je nog niets hebt
 - [Authelia](../sign-in/authelia.md)
 - [Authentik](../sign-in/authentik.md)
 - [Keycloak](../sign-in/keycloak.md)
 
-## What each login server needs
+## Wat elke loginserver nodig heeft
 
-Make one client (also called an app) for woonalert:
+Maak één client (ook wel app) voor woonalert:
 
-- **Type:** confidential, with a client secret.
-- **Callback address:** `<APP_URL>/accounts/oidc/pocket-id/login/callback/`, such as
-  `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/`. The words `pocket-id` and the last `/` are
-  part of it for **every** login server.
+- **Type:** confidential, met een client secret.
+- **Callback-adres:** `<APP_URL>/accounts/oidc/pocket-id/login/callback/`, zoals
+  `https://woonalert.example.com/accounts/oidc/pocket-id/login/callback/`. De woorden `pocket-id` en de laatste `/` horen
+  erbij, voor **elke** loginserver.
 - **Scopes:** `openid profile email`.
-- **PKCE:** woonalert always sends it, with `S256`. You can make it required.
+- **PKCE:** woonalert stuurt dit altijd mee, met `S256`. Je mag het verplicht maken.
 
-Then set these in woonalert:
+Vul daarna dit in bij woonalert:
 
-| Setting | Value |
+| Instelling | Waarde |
 |---|---|
-| `OIDC_SERVER_URL` | The address of the login server, without a `/` at the end |
-| `OIDC_CLIENT_ID` | The client ID |
-| `OIDC_CLIENT_SECRET` | The client secret, in `.env` |
-| `ADMIN_EMAILS` | The e-mail addresses that may open the panel |
+| `OIDC_SERVER_URL` | Het adres van de loginserver, zonder `/` aan het einde |
+| `OIDC_CLIENT_ID` | De client ID |
+| `OIDC_CLIENT_SECRET` | Het client secret, in `.env` |
+| `ADMIN_EMAILS` | De e-mailadressen die het paneel mogen openen |
 
-To check the address, open `<OIDC_SERVER_URL>/.well-known/openid-configuration` in a browser. It must show a page full
-of settings.
+Wil je het adres controleren? Open `<OIDC_SERVER_URL>/.well-known/openid-configuration` in een browser. Je moet een pagina
+vol instellingen zien.
 
-## The e-mail address must be verified
+## Het e-mailadres moet bevestigd zijn
 
-Woonalert compares your e-mail address with `ADMIN_EMAILS`. The login server must say that the address is verified
-(`email_verified: true`). Without that, woonalert refuses the login.
+Woonalert vergelijkt je e-mailadres met `ADMIN_EMAILS`. De loginserver moet zeggen dat het adres bevestigd is
+(`email_verified: true`). Anders weigert woonalert de login.
 
-Someone who can change their own address at the login server to yours, without a check, can open your panel. So let only
-admins change addresses there, or let the login server check a new address first.
+Kan iemand bij de loginserver zijn eigen adres zonder controle veranderen in dat van jou? Dan kan die persoon je paneel
+openen. Laat dus alleen beheerders adressen wijzigen, of laat de loginserver een nieuw adres eerst controleren.
 
-## Remove an admin
+## Verwijder een beheerder
 
-1. Take the address out of `ADMIN_EMAILS`.
-2. Put a new `DJANGO_SECRET_KEY` in `.env`. This logs everyone out. Without it, a person who is logged in can keep access.
-3. Run `docker compose up -d`.
+1. Haal het adres uit `ADMIN_EMAILS`.
+2. Zet een nieuwe `DJANGO_SECRET_KEY` in `.env`. Daarmee is iedereen uitgelogd. Zonder deze stap kan iemand die nog
+   ingelogd is, toegang houden.
+3. Voer `docker compose up -d` uit.

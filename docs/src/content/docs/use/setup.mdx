@@ -1,42 +1,42 @@
 ---
-title: Set up in the chat
+title: Instellen in de chat
 sidebar:
   order: 2
 ---
 
 import SetupQuestions from "../../../components/guides/SetupQuestions.astro";
 
-After the invite, the bot asks these questions. You tap an answer or type one.
+Na de uitnodiging stelt de bot deze vragen. Je tikt op een antwoord of typt er een.
 
 <SetupQuestions />
 
-| Question | Good to know |
+| Vraag | Goed om te weten |
 |---|---|
-| Language | English or Dutch |
-| Towns | Tap all towns that are OK, or a whole region at once. You need at least one |
-| Highest rent | The basic rent for each month, without service costs. You can choose "No maximum" |
-| Fewest bedrooms | "Studio is OK" shows everything |
-| People | Everyone who will live in the home, you included |
-| Children under 18 | Only asked when you live with more people |
-| Income | Gross, for a year, together with your partner. You can skip it |
-| Birth year | Some homes have an age limit. You can skip it |
+| Taal | Engels of Nederlands |
+| Gemeenten | Tik op alle gemeenten die goed zijn, of op een hele regio tegelijk. Je hebt er minstens één nodig |
+| Hoogste huur | De kale huur per maand, zonder servicekosten. Je kunt ook "Geen maximum" kiezen |
+| Minste slaapkamers | Met "Studio is goed" krijg je alles te zien |
+| Personen | Iedereen die er gaat wonen, jij meegeteld |
+| Kinderen onder 18 | Alleen als je met meer mensen gaat wonen |
+| Inkomen | Bruto per jaar, samen met je partner. Je kunt dit overslaan |
+| Geboortejaar | Sommige woningen hebben een leeftijdsgrens. Je kunt dit overslaan |
 
-If you skip your income or birth year, you still get homes with such a limit. The message then says that you must check it
-yourself.
+Sla je je inkomen of geboortejaar over? Dan krijg je woningen met zo'n grens nog steeds. In het bericht staat dan dat je dit
+zelf moet controleren.
 
-After the last question, the bot first sends the homes that are online now.
+Na de laatste vraag stuurt de bot eerst de woningen die nu online staan.
 
-## Commands
+## Commando's
 
-| Command | What it does |
+| Commando | Wat het doet |
 |---|---|
-| `/settings` | See or change what you look for |
-| `/today` | The homes of today again |
-| `/pause` | Stop the messages for a while |
-| `/help` | A short explanation |
-| `/delete` | Erase your data |
+| `/settings` | Bekijk of wijzig wat je zoekt |
+| `/today` | De woningen van vandaag nog een keer |
+| `/pause` | Stop de berichten een tijdje |
+| `/help` | Een korte uitleg |
+| `/delete` | Wis je gegevens |
 
-## The DirectKans reminder
+## De DirectKans-herinnering
 
-DirectKans homes appear at Woonnet Rijnmond at 20:00, and you must react before 20:15. Did you choose a town of Woonnet
-Rijnmond? Then the bot sends a reminder at 19:55 each day. You can turn it off in `/settings`.
+DirectKans-woningen komen om 20:00 op Woonnet Rijnmond, en je moet vóór 20:15 reageren. Heb je een gemeente van Woonnet
+Rijnmond gekozen? Dan stuurt de bot elke dag om 19:55 een herinnering. Je kunt die uitzetten in `/settings`.

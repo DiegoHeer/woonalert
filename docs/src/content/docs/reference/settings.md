@@ -1,24 +1,24 @@
 ---
-title: Settings
+title: Instellingen
 sidebar:
   order: 1
 ---
 
-You set these under `environment` in `compose.yml`. The start files read the three secrets from `.env`.
+Deze waarden zet je onder `environment` in `compose.yml`. De startbestanden lezen de drie geheimen uit `.env`.
 
-| Setting | | Meaning |
+| Instelling | | Betekenis |
 |---|---|---|
-| `APP_URL` | Required | The public address of the panel, such as `https://woonalert.example.com` |
-| `ADMIN_EMAILS` | Required | Who may open the panel. Put commas between addresses |
-| `TELEGRAM_BOT_NAME` | Required | The user name of the bot without `@`, for the invite links |
-| `TELEGRAM_BOT_TOKEN` | Required, secret | The token from @BotFather |
-| `OIDC_SERVER_URL` | Required | The address of the login server |
-| `OIDC_CLIENT_ID` | Required | The client ID from the login server |
-| `OIDC_CLIENT_SECRET` | Required, secret | The client secret from the login server |
-| `DJANGO_SECRET_KEY` | Required, secret | A long random text. It protects the logins. With a new one, admins must log in again |
-| `ADMIN_CHAT_ID` | Optional | The Telegram chat that hears when a housing site fails twice in a row |
-| `LOG_LEVEL` | Optional | `INFO` by default. `DEBUG` shows more |
+| `APP_URL` | Verplicht | Het openbare adres van het paneel, zoals `https://woonalert.example.com` |
+| `ADMIN_EMAILS` | Verplicht | Wie het paneel mag openen. Zet komma's tussen de adressen |
+| `TELEGRAM_BOT_NAME` | Verplicht | De gebruikersnaam van de bot zonder `@`, voor de uitnodigingen |
+| `TELEGRAM_BOT_TOKEN` | Verplicht, geheim | Het token van @BotFather |
+| `OIDC_SERVER_URL` | Verplicht | Het adres van de loginserver |
+| `OIDC_CLIENT_ID` | Verplicht | De client ID van de loginserver |
+| `OIDC_CLIENT_SECRET` | Verplicht, geheim | Het client secret van de loginserver |
+| `DJANGO_SECRET_KEY` | Verplicht, geheim | Een lange willekeurige tekst. Die beschermt de logins. Met een nieuwe tekst moeten beheerders opnieuw inloggen |
+| `ADMIN_CHAT_ID` | Mag leeg | De Telegram-chat die een bericht krijgt als een woningsite twee keer achter elkaar niet werkt |
+| `LOG_LEVEL` | Mag leeg | Standaard `INFO`. Met `DEBUG` zie je meer |
 
-After a change, run `docker compose up -d`.
+Voer na een wijziging `docker compose up -d` uit.
 
-The time zone is always Amsterdam, and the check times are fixed.
+De tijdzone is altijd Amsterdam, en de tijden van de controles staan vast.

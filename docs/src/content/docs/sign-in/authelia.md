@@ -4,32 +4,33 @@ sidebar:
   order: 2
 ---
 
-This guide connects woonalert to [Authelia](https://www.authelia.com). It uses `https://auth.example.com` for Authelia
-and `https://woonalert.example.com` for woonalert.
+Zo koppel je woonalert aan [Authelia](https://www.authelia.com). In deze uitleg is `https://auth.example.com` het adres van
+Authelia en `https://woonalert.example.com` dat van woonalert.
 
 :::note
-This guide follows the documentation of Authelia. Nobody has tested it by hand with woonalert yet. Does a step not work?
-Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
+Deze uitleg volgt de documentatie van Authelia. Nog niemand heeft hem met de hand getest met woonalert. Werkt een stap niet?
+[Open dan een issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
-1. Is OpenID Connect not on in Authelia yet? Set it up first. It needs at least an `hmac_secret` and a key in `jwks`. See
-   [the Authelia documentation](https://www.authelia.com/configuration/identity-providers/openid-connect/provider/).
+1. Staat OpenID Connect nog niet aan in Authelia? Stel dat eerst in. Je hebt minstens een `hmac_secret` en een sleutel in
+   `jwks` nodig. Zie
+   [de documentatie van Authelia](https://www.authelia.com/configuration/identity-providers/openid-connect/provider/).
 
-2. Make a client secret and its digest (a scrambled copy). Authelia keeps only the digest:
+2. Maak een client secret en de digest ervan (een onleesbare kopie). Authelia bewaart alleen de digest:
 
    ```bash
    docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 \
      --variant sha512 --random --random.length 72 --random.charset rfc3986
    ```
 
-   The random password is for woonalert. The digest is for Authelia.
+   Het willekeurige wachtwoord is voor woonalert. De digest is voor Authelia.
 
-3. Add a client to the Authelia configuration, under `identity_providers.oidc.clients`:
+3. Voeg een client toe aan de configuratie van Authelia, onder `identity_providers.oidc.clients`:
 
    ```yaml
    - client_id: 'woonalert'
      client_name: 'Woonalert'
-     client_secret: '<the digest>'
+     client_secret: '<de digest>'
      public: false
      authorization_policy: 'two_factor'
      require_pkce: true
@@ -43,9 +44,9 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
      token_endpoint_auth_method: 'client_secret_post'
    ```
 
-   Keep `client_secret_post`. Woonalert sends the secret that way.
+   Laat `client_secret_post` staan. Zo stuurt woonalert het secret mee.
 
-4. Restart Authelia.
+4. Start Authelia opnieuw.
 5. In `compose.yml`:
 
    ```yaml
@@ -56,12 +57,12 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
    In `.env`:
 
    ```bash
-   OIDC_CLIENT_SECRET='<the random password>'
+   OIDC_CLIENT_SECRET='<het willekeurige wachtwoord>'
    ```
 
-   Then run `docker compose up -d`.
+   Voer daarna `docker compose up -d` uit.
 
-## E-mail address
+## E-mailadres
 
-With users in a file, only you can change an address, so this is safe. With LDAP, make sure that people cannot change
-their own `mail` value.
+Staan je gebruikers in een bestand? Dan kan alleen jij een adres wijzigen, en is dit veilig. Gebruik je LDAP? Zorg dan dat
+mensen hun eigen `mail`-waarde niet kunnen wijzigen.

@@ -4,37 +4,37 @@ sidebar:
   order: 4
 ---
 
-Woonalert runs on your own computer. There is no central server, and the makers of woonalert get no data.
+Woonalert draait op je eigen computer. Er is geen centrale server, en de makers van woonalert krijgen geen gegevens.
 
-## What it stores
+## Wat het bewaart
 
-For each person:
+Van elke persoon:
 
-- the name that the admin gave, the language and the number of the Telegram chat
-- the settings: towns, highest rent, bedrooms, household, children, income and birth year
-- the homes that were compared with these settings, and the answers "I applied" and "Not for me"
+- de naam die de beheerder gaf, de taal en het nummer van de Telegram-chat
+- de instellingen: gemeenten, hoogste huur, slaapkamers, huishouden, kinderen, inkomen en geboortejaar
+- de woningen die met deze instellingen zijn vergeleken, en de antwoorden "Ik heb gereageerd" en "Niets voor mij"
 
-For each admin: the details that the login server sends, such as the e-mail address, name, user name, picture address and
-groups.
+Van elke beheerder: de gegevens die de loginserver stuurt, zoals het e-mailadres, de naam, de gebruikersnaam, het adres van de
+foto en de groepen.
 
-For each home: what the housing site shows in public.
+Van elke woning: wat de woningsite openbaar toont.
 
-Everything is in one database file in the Docker volume. The file is not encrypted, so keep your computer and your backups
-safe.
+Alles staat in één databasebestand in het Docker-volume. Het bestand is niet versleuteld. Zorg dus dat je computer en je
+back-ups veilig zijn.
 
-## Who can see it
+## Wie het kan zien
 
-- **Every admin** can see and change all settings of each person, income and birth year included. The bot says so during
-  the setup.
-- **Telegram** carries the messages. Chats with bots have no end-to-end encryption, so Telegram can read them.
-- **The housing sites** see that your computer asks for the list of homes. They do not see for whom.
-  The panel loads the pictures of homes from them, so they also see the IP address of an admin who opens the panel.
+- **Elke beheerder** kan alle instellingen van elke persoon zien en wijzigen, ook het inkomen en het geboortejaar. De bot zegt
+  dat tijdens het instellen.
+- **Telegram** bezorgt de berichten. Chats met bots zijn niet van begin tot eind versleuteld, dus Telegram kan ze lezen.
+- **De woningsites** zien dat je computer de lijst met woningen opvraagt. Ze zien niet voor wie. Het paneel laadt de foto's van
+  woningen bij hen, dus ze zien ook het IP-adres van een beheerder die het paneel opent.
 
-The pictures in the messages come from the housing sites, through Telegram.
+De foto's in de berichten komen van de woningsites, via Telegram.
 
-## Erase it
+## Wis het
 
-A person sends `/delete` to the bot, and everything about them is gone from the database. An admin can do the same in the
-panel. Older backups still hold the data until you delete them.
+Iemand stuurt `/delete` naar de bot, en alles over die persoon is weg uit de database. Een beheerder kan dat ook in het paneel
+doen. In oudere back-ups staan de gegevens nog, tot je die verwijdert.
 
-Do you run woonalert for other people? Then you decide what happens with their data. Tell them who can see it.
+Draai je woonalert voor anderen? Dan bepaal jij wat er met hun gegevens gebeurt. Vertel ze wie ze kan zien.

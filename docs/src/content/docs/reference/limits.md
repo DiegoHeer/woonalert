@@ -1,24 +1,26 @@
 ---
-title: Limits
+title: Wat het niet doet
 sidebar:
   order: 3
 ---
 
-What woonalert does not do:
+Dit doet woonalert niet:
 
-- **It only knows two sites:** Woonnet Rijnmond and Woonnet Haaglanden.
-- **It never applies for you.** You log in and react on the housing site.
-- **It gives no better chance.** The housing sites decide who gets a home. You only know about it sooner.
-- **It can miss a home.** A site can fail or change, and a home can appear and go between two checks.
-- **It does not read everything.** Rules that it does not understand come as a warning. Read the page of the home.
-- **It only works in Telegram.** There are no e-mails and no app.
-- **It has one level of admin.** Every admin can see and change everything.
-- **It runs one time.** One database file, one container. You cannot run two next to each other.
+- **Het kent maar twee sites:** Woonnet Rijnmond en Woonnet Haaglanden.
+- **Het reageert nooit voor je.** Je logt zelf in op de woningsite en reageert daar.
+- **Het geeft je geen betere kans.** De woningsites bepalen wie een woning krijgt. Jij weet het alleen eerder.
+- **Het kan een woning missen.** Een site kan uitvallen of veranderen, en een woning kan tussen twee controles komen en weer
+  verdwijnen.
+- **Het leest niet alles.** Regels die het niet begrijpt, krijg je als waarschuwing. Lees de pagina van de woning.
+- **Het werkt alleen in Telegram.** Er zijn geen e-mails en er is geen app.
+- **Er is één soort beheerder.** Elke beheerder kan alles zien en wijzigen.
+- **Het draait één keer.** Eén database, één container. Je kunt er geen twee naast elkaar draaien.
 
-## Not from the housing sites
+## Niet van de woningsites
 
-Woonalert is a free project by one person. It was not made by, and has no link with, Woonnet Rijnmond, Woonnet Haaglanden
-or Telegram.
+Woonalert is een gratis project van één persoon. Het is niet gemaakt door Woonnet Rijnmond, Woonnet Haaglanden of Telegram, en
+heeft er ook geen band mee.
 
-It reads the public lists of homes, with few requests and at fixed times. Please do not change it to ask more often. The
-sites can change or close these lists at any moment. Check yourself if your use is allowed by the rules of the sites.
+Het leest de openbare lijsten met woningen, met weinig verzoeken en op vaste tijden. Pas het alsjeblieft niet aan om vaker te
+vragen. De sites kunnen deze lijsten op elk moment veranderen of sluiten. Ga zelf na of jouw gebruik mag volgens de regels van
+de sites.

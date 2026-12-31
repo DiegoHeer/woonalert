@@ -1,5 +1,5 @@
 ---
-title: The admin panel
+title: Het beheerpaneel
 sidebar:
   order: 4
 ---
@@ -7,40 +7,41 @@ sidebar:
 import Clip from "../../../components/guides/Clip.astro";
 import PanelDay from "../../../components/guides/PanelDay.astro";
 
-The panel shows what the bot does, and lets you change it. It is in English.
+In het paneel zie je wat de bot doet, en kun je dingen wijzigen. Het paneel is in het Engels.
 
-## Today
+## Today: vandaag
 
-Each site has a row of eight windows, one for each check of the day.
+Elke site heeft een rij van acht vensters, één voor elke controle van de dag.
 
 <PanelDay />
 
-- **Yellow with a number:** that many homes were sent.
-- **Empty:** the check was good, and there was nothing new.
-- **Red with `!`:** the check failed.
-- **A dash:** no check ran, for example because woonalert was off.
-- **Only a line around it:** still to come.
+- **Geel met een getal:** zo veel woningen zijn er gestuurd.
+- **Leeg:** de controle ging goed, en er was niets nieuws.
+- **Rood met `!`:** de controle mislukte.
+- **Een streepje:** er was geen controle, bijvoorbeeld omdat woonalert uitstond.
+- **Alleen een rand:** deze controle komt nog.
 
-**Check now** looks at a site at once. Below the windows, you see how many homes each person got in the last seven days.
+Met **Check now** kijkt de bot meteen op een site. Onder de vensters zie je hoeveel woningen elke persoon de laatste zeven
+dagen kreeg.
 
 <Clip
   name="today"
-  alt="The page Today. A click on the red window shows that the site did not answer. Below, a table shows the homes that each person got per day."
+  alt="De pagina Today. Een klik op het rode venster toont dat de site niet antwoordde. Daaronder staat een tabel met de woningen die elke persoon per dag kreeg."
 />
 
-## People
+## People: de mensen
 
-Here you [invite people](invite.mdx) and see their state. Open a person to change their towns, rent, household and other
-settings. The person gets a message about each change.
+Hier [nodig je mensen uit](invite.mdx) en zie je hoe het met ze staat. Open een persoon om de gemeenten, de huur, het
+huishouden en andere instellingen te wijzigen. De persoon krijgt een bericht over elke wijziging.
 
-## Homes
+## Homes: de woningen
 
-All homes that the bot found, also the ones that it did not send. Open **Why not?** below a home to read why it was
-hidden, for each person. [Shown or hidden](../reference/shown-or-hidden.mdx) explains the rules.
+Alle woningen die de bot heeft gevonden, ook de woningen die hij niet heeft gestuurd. Open **Why not?** onder een woning om per
+persoon te lezen waarom hij verborgen bleef. Bij [Tonen of verbergen](../reference/shown-or-hidden.mdx) staan de regels.
 
 <Clip
   name="why-not"
-  alt="The page Homes with only the hidden homes. A click on Why not shows the reason for each person, such as too few bedrooms."
+  alt="De pagina Homes met alleen de verborgen woningen. Een klik op Why not toont per persoon de reden, zoals te weinig slaapkamers."
 />
 
-Homes stay here for 90 days after the bot last saw them.
+Woningen blijven hier staan tot 90 dagen nadat de bot ze voor het laatst zag.

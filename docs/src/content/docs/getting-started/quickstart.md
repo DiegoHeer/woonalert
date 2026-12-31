@@ -1,70 +1,70 @@
 ---
-title: Quickstart
+title: Snel beginnen
 sidebar:
   order: 1
 ---
 
-Woonalert is a Telegram bot. It tells you when a rental home that fits you appears at Woonnet Rijnmond or Woonnet
-Haaglanden. You run it on your own computer or server, with Docker.
+Woonalert is een Telegram-bot. Hij stuurt je een bericht als er bij Woonnet Rijnmond of Woonnet Haaglanden een huurwoning
+komt die bij je past. Je draait hem zelf op je eigen computer of server, met Docker.
 
-## Before you start
+## Voor je begint
 
-You need:
+Je hebt nodig:
 
-- a computer that is always on, with [Docker](https://docs.docker.com/engine/install/) and Docker Compose. An ARM
-  computer, such as a Raspberry Pi with a 64-bit system, works too.
-- a [Telegram bot](telegram-bot.md). Making one is free.
-- a [login server](login-server.md), such as Pocket ID. The admin panel has no passwords of its own.
-- a domain name with HTTPS for the admin panel. See [Reverse proxy](reverse-proxy.md).
+- een computer die altijd aanstaat, met [Docker](https://docs.docker.com/engine/install/) en Docker Compose. Een
+  ARM-computer werkt ook, zoals een Raspberry Pi met een 64-bits systeem.
+- een [Telegram-bot](telegram-bot.md). Die maak je gratis.
+- een [loginserver](login-server.md), zoals Pocket ID. Het beheerpaneel heeft zelf geen wachtwoorden.
+- een domeinnaam met HTTPS voor het beheerpaneel. Zie [Reverse proxy](reverse-proxy.md).
 
-## 1. Get the start file
+## 1. Haal het startbestand op
 
 ```bash
 mkdir woonalert && cd woonalert
 curl -fsSLO https://raw.githubusercontent.com/DiegoHeer/woonalert/main/deploy/basic/compose.yml
 ```
 
-Do you have no reverse proxy yet? Use the [setup with Caddy](reverse-proxy.md#no-proxy-yet) instead.
+Heb je nog geen reverse proxy? Gebruik dan de [opzet met Caddy](reverse-proxy.md#nog-geen-proxy).
 
-## 2. Fill in the values
+## 2. Vul de waarden in
 
-Open `compose.yml` and change these:
+Open `compose.yml` en pas deze waarden aan:
 
-| Setting | What to fill in |
+| Instelling | Wat je invult |
 |---|---|
-| `APP_URL` | The public address of the panel, such as `https://woonalert.example.com` |
-| `ADMIN_EMAILS` | Your e-mail address. Put commas between more addresses |
-| `TELEGRAM_BOT_NAME` | The user name of your bot, without `@` |
-| `OIDC_SERVER_URL` | The address of your login server |
-| `OIDC_CLIENT_ID` | The client ID from your login server |
+| `APP_URL` | Het openbare adres van het paneel, zoals `https://woonalert.example.com` |
+| `ADMIN_EMAILS` | Je e-mailadres. Zet komma's tussen meerdere adressen |
+| `TELEGRAM_BOT_NAME` | De gebruikersnaam van je bot, zonder `@` |
+| `OIDC_SERVER_URL` | Het adres van je loginserver |
+| `OIDC_CLIENT_ID` | De client ID van je loginserver |
 
-## 3. Fill in the secrets
+## 3. Vul de geheimen in
 
-Make a file with the name `.env` next to `compose.yml`:
+Maak naast `compose.yml` een bestand met de naam `.env`:
 
 ```bash
-DJANGO_SECRET_KEY='a long random text'
-TELEGRAM_BOT_TOKEN='the token from @BotFather'
-OIDC_CLIENT_SECRET='the client secret from your login server'
+DJANGO_SECRET_KEY='een lange willekeurige tekst'
+TELEGRAM_BOT_TOKEN='het token van @BotFather'
+OIDC_CLIENT_SECRET='het client secret van je loginserver'
 ```
 
-This command makes a good random text: `openssl rand -hex 32`. Never share this file.
+Dit commando maakt een goede willekeurige tekst: `openssl rand -hex 32`. Deel dit bestand nooit.
 
-## 4. Start it
+## 4. Start woonalert
 
 ```bash
 docker compose up -d
 docker compose ps
 ```
 
-After about half a minute, the second command shows `healthy`. If not, see
-[Logs and problems](../server/logs-and-problems.md).
+Na ongeveer een halve minuut toont het tweede commando `healthy`. Zo niet, kijk dan bij
+[Logs en problemen](../server/logs-and-problems.md).
 
-## 5. Invite the first person
+## 5. Nodig de eerste persoon uit
 
-1. Open the address from `APP_URL` and log in.
-2. Open **People** and press **Add a person**.
-3. Fill in a name, and press **Save and make invite link**.
-4. Send the link to that person, or open it yourself on your phone.
+1. Open het adres uit `APP_URL` en log in.
+2. Open **People** en klik op **Add a person**.
+3. Vul een naam in en klik op **Save and make invite link**.
+4. Stuur de link naar die persoon, of open hem zelf op je telefoon.
 
-The bot then asks [a few questions](../use/setup.mdx), and sends the homes that fit.
+De bot stelt dan [een paar vragen](../use/setup.mdx) en stuurt de woningen die passen.

@@ -1,41 +1,41 @@
 ---
-title: Shown or hidden
+title: Tonen of verbergen
 sidebar:
   order: 2
 ---
 
 import FitsOrNot from "../../../components/guides/FitsOrNot.astro";
 
-The bot compares each home with your settings. There are three answers:
+De bot vergelijkt elke woning met je instellingen. Er zijn drie antwoorden:
 
-- **It fits.** You get a message.
-- **It does not fit.** You get nothing. The admin panel shows why.
-- **Not sure.** You get a message with ⚠️ and what you must check.
+- **Hij past.** Je krijgt een bericht.
+- **Hij past niet.** Je krijgt niets. In het beheerpaneel staat waarom.
+- **Niet zeker.** Je krijgt een bericht met ⚠️ en wat je zelf moet controleren.
 
-When the bot is not sure, it shows the home. A home too many is better than a missed one.
+Twijfelt de bot, dan toont hij de woning. Liever een woning te veel dan een gemiste woning.
 
 <FitsOrNot />
 
-## The rules
+## De regels
 
-| The bot looks at | Hidden when | Not sure when |
+| Waar de bot op let | Verborgen als | Niet zeker als |
 |---|---|---|
-| Closing date | It has passed | |
-| Town | You did not choose it | The bot does not know the municipality |
-| Basic rent | It is above your highest rent | The site does not give it |
-| Bedrooms | There are too few | The site does not give the number |
-| Large families | The home is only for them, and you are with fewer than 5 people | |
-| Other groups | | The home is meant for a special group |
-| Household size and children | Your household is outside the limits | |
-| Income | Your income is outside the limits | You did not fill in your income |
-| Age | You are outside the limits | You did not fill in your birth year, or you turn that age this year |
-| A condition in the text | | The bot does not understand it |
+| Sluitingsdatum | Die voorbij is | |
+| Gemeente | Je die niet hebt gekozen | De bot de gemeente niet kent |
+| Kale huur | Die hoger is dan je hoogste huur | De site hem niet geeft |
+| Slaapkamers | Het er te weinig zijn | De site het aantal niet geeft |
+| Grote gezinnen | De woning alleen voor hen is, en jullie met minder dan 5 personen zijn | |
+| Andere groepen | | De woning voor een speciale groep bedoeld is |
+| Grootte van het huishouden en kinderen | Je huishouden buiten de grenzen valt | |
+| Inkomen | Je inkomen buiten de grenzen valt | Je geen inkomen hebt ingevuld |
+| Leeftijd | Je buiten de grenzen valt | Je geen geboortejaar hebt ingevuld, of dit jaar die leeftijd bereikt |
+| Een voorwaarde in de tekst | | De bot hem niet begrijpt |
 
-## Who goes first
+## Wie voorgaat
 
-Some homes go first to other people, such as people from the same town. That is no reason to hide a home, because you may
-still react. The message then says "Lower chance" or "Priority for", with the group.
+Sommige woningen gaan eerst naar andere mensen, bijvoorbeeld uit dezelfde plaats. Dat is geen reden om een woning te
+verbergen, want je mag nog steeds reageren. In het bericht staat dan "Minder kans" of "Voorrang voor", met de groep.
 
-## When you change your settings
+## Als je je instellingen wijzigt
 
-The bot compares all homes that are online again. You then get the homes that fit now and that you did not get before.
+De bot vergelijkt dan alle woningen die online staan opnieuw. Je krijgt de woningen die nu passen en die je nog niet had.
