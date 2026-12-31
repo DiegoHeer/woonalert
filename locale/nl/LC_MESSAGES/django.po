@@ -175,6 +175,13 @@ msgid "Only for large families: %(min)s people or more."
 msgstr "Alleen voor grote gezinnen: %(min)s personen of meer."
 
 #, python-format
+msgid "%(place)s is %(distance)s km away. The limit is %(limit)s km."
+msgstr "%(place)s is %(distance)s km ver. De grens is %(limit)s km."
+
+msgid "I do not know how far this home is from your places."
+msgstr "Ik weet niet hoe ver deze woning van je plekken is."
+
+#, python-format
 msgid "I do not know which municipality %(place)s is in."
 msgstr "Ik weet niet in welke gemeente %(place)s ligt."
 

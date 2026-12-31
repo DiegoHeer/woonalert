@@ -20,6 +20,8 @@ NOTES = [
     Note("rent", {"rent": "1000.50", "max": "960.00"}),
     Note("bedrooms", {"bedrooms": 1, "min": 2}),
     Note("large_family", {"min": 5}),
+    Note("too_far", {"kind": "work", "number": None, "distance": 10.1, "limit": 10}),
+    Note("unknown_distance"),
     Note("people", LIMITS),
     Note("children", LIMITS),
     Note("income", {"min": 30251, "max": 53305}),
@@ -192,3 +194,10 @@ def test_long_list_with_five_places_is_split_too(person, add_home):
     messages = list_messages(matches, "40 homes")
     assert all(len(text) <= 4096 for text, _ in messages)
     assert [match for _, part in messages for match in part] == matches
+
+
+def test_too_far_in_words():
+    note = Note("too_far", {"kind": "school", "number": 2, "distance": 10.1, "limit": 10})
+    assert describe(note) == "School 2 is 10.1 km away. The limit is 10 km."
+    with override("nl"):
+        assert describe(note) == "School 2 is 10,1 km ver. De grens is 10 km."

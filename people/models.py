@@ -7,7 +7,7 @@ from django.db import models
 
 from config.env import env
 from homes.distance import Point
-from homes.rules import Preferences
+from homes.rules import PlaceLimit, Preferences
 
 MOST_PLACES = 5
 
@@ -71,6 +71,11 @@ class Person(models.Model):
             people=self.people,
             children=self.children,
             birth_year=self.birth_year,
+            places=tuple(
+                PlaceLimit(place.kind, number, place.point, place.limit)
+                for place, number in self.numbered_places()
+                if place.limit is not None
+            ),
         )
 
 
@@ -88,6 +93,7 @@ class Place(models.Model):
     address = models.CharField(max_length=200, blank=True)
     latitude = models.FloatField()
     longitude = models.FloatField()
+    limit = models.PositiveSmallIntegerField(null=True, blank=True)  # whole kilometres
 
     class Meta:
         ordering = ["pk"]

@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from homes.rules import Note, Outcome, Preferences, evaluate, facts_about, judge
+from homes.rules import Note, Outcome, PlaceLimit, Preferences, evaluate, facts_about, judge
 from sites.base import Allocation, HomeData, Rule
 
 NOW = datetime(2027, 1, 15, 20, 1, tzinfo=ZoneInfo("Europe/Amsterdam"))
@@ -167,3 +167,48 @@ def test_doubt_about_a_priority_is_not_doubt_about_a_condition():
     priorities: Rule = {"and": [{"min_age": 65}]}
     verdict = judge(replace(HOME, priorities=priorities), replace(PERSON, birth_year=None), NOW)
     assert verdict.warnings == [Note("priority_unsure", {"what": "age_not_set"})]
+
+
+NEAR_HOME = replace(HOME, latitude=51.91374023, longitude=4.43329391)  # 3.3 km from the work
+WORK = PlaceLimit(kind="work", number=None, point=(51.92272076, 4.47920127), limit=10)
+SCHOOL = PlaceLimit(kind="school", number=2, point=(51.91374023, 4.43329391), limit=1)
+
+
+def judge_with(*places: PlaceLimit, home: HomeData = NEAR_HOME):
+    return judge(home, replace(PERSON, places=places), NOW)
+
+
+@pytest.mark.parametrize(("limit", "fits"), [(3, False), (4, True)])
+def test_limit_of_a_place(limit, fits):
+    assert judge_with(replace(WORK, limit=limit)).fits is fits
+
+
+def test_a_distance_equal_to_the_limit_fits(monkeypatch):
+    monkeypatch.setattr("homes.rules.kilometres", lambda *_points: 10.0)
+    assert judge_with(WORK).fits
+
+
+def test_just_beyond_the_limit_never_reads_as_equal(monkeypatch):
+    monkeypatch.setattr("homes.rules.kilometres", lambda *_points: 10.04)
+    values = {"kind": "work", "number": None, "distance": 10.1, "limit": 10}
+    assert judge_with(WORK).reasons == [Note("too_far", values)]
+
+
+def test_only_the_place_that_is_too_far_is_a_reason():
+    verdict = judge_with(SCHOOL, replace(WORK, limit=3))
+    assert [note.values["kind"] for note in verdict.reasons] == ["work"]
+
+
+def test_every_place_that_is_too_far_is_a_reason(monkeypatch):
+    monkeypatch.setattr("homes.rules.kilometres", lambda *_points: 50.0)
+    assert codes(judge_with(SCHOOL, WORK).reasons) == ["too_far", "too_far"]
+
+
+def test_unknown_distance_with_limits_is_one_warning():
+    verdict = judge_with(SCHOOL, WORK, home=HOME)
+    assert verdict.fits
+    assert codes(verdict.warnings) == ["unknown_distance"]
+
+
+def test_unknown_distance_without_a_limit_is_no_warning():
+    assert judge_with(home=HOME).warnings == []
