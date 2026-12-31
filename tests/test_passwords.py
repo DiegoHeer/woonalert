@@ -12,7 +12,8 @@ PASSWORD = "long enough 1"
 
 
 @pytest.fixture(autouse=True)
-def no_login_server(monkeypatch) -> None:
+def no_login_server(monkeypatch, settings) -> None:
+    settings.PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]  # fast
     monkeypatch.setattr(env, "oidc_server_url", "")
     monkeypatch.setattr(env, "oidc_client_id", "")
     cache.clear()

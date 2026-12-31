@@ -97,18 +97,10 @@ def test_empty_list_lets_nobody_in(client, pocket_id, monkeypatch):
 
 
 @pytest.mark.parametrize("page", ["/login/", "/accounts/login/"])
-def test_password_login_is_off_in_production(client, page):
+def test_password_login_is_off_with_a_login_server(client, page):
     User.objects.create_superuser("root", ADMIN, "secret")
     client.post(page, {"username": "root", "login": "root", "password": "secret"})
     assert client.get("/").status_code == 302
-
-
-def test_password_login_works_for_development_without_pocket_id(client, settings, monkeypatch):
-    settings.DEBUG = True
-    monkeypatch.setattr(env, "oidc_client_id", "")
-    User.objects.create_superuser("root", ADMIN, "secret")
-    client.post("/login/", {"username": "root", "password": "secret"})
-    assert client.get("/").status_code == 200
 
 
 def test_removed_admin_is_out_within_half_a_day(client):
