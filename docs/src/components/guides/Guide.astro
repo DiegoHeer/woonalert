@@ -1,0 +1,42 @@
+---
+import type { ComponentProps } from "astro/types";
+import Player from "../motion/Player.astro";
+
+type Props = Omit<ComponentProps<typeof Player>, "name">;
+---
+
+<Player name="guide" {...Astro.props}>
+  <div class="frame" data-stage><slot /></div>
+  <slot name="text" slot="text" />
+</Player>
+
+<script>
+  import { createChat } from "../../motion/chat";
+  import { attachPlayer } from "../../motion/player";
+  import { createTimeline } from "../../motion/timeline";
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-motion="guide"]')) {
+    const phone = root.querySelector<HTMLElement>("[data-phone]");
+    const drawChat = phone && createChat(phone);
+    const drawParts = createTimeline(root);
+    attachPlayer(root, (time) => {
+      drawChat?.(time);
+      drawParts(time);
+    });
+  }
+</script>
+
+<style>
+  .frame {
+    overflow: hidden;
+    container-type: inline-size;
+    padding: 24px;
+    border-radius: 14px;
+    background: linear-gradient(#0e3b2c, #0a2a20);
+    color: #fff;
+    font: 16px/1.4 Figtree, system-ui, sans-serif;
+  }
+  .frame :global(p) {
+    margin: 0;
+  }
+</style>

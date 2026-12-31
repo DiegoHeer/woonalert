@@ -1,0 +1,78 @@
+---
+import { WORDS } from "../../motion/bot-words";
+import Guide from "./Guide.astro";
+
+const EACH = 6;
+const wishes = [["Town", "Delft or Rijswijk"], ["Basic rent", "up to €960"], ["Bedrooms", "2 or more"]];
+const homes = [
+  { name: "Voorbeeldstraat 12", facts: ["Delft", "€812", "2"], marks: ["✅", "✅", "✅"], sent: true, result: "You get a message", why: WORDS.fits.text },
+  { name: "Voorbeeldlaan 3", facts: ["Delft", "€1,050", "3"], marks: ["✅", "❌", "✅"], sent: false, result: "You get nothing. The panel says:", why: WORDS.whyRent960.text },
+  { name: "Voorbeeldplein 7", facts: ["Rijswijk", "not given", "2"], marks: ["✅", "⚠️", "✅"], sent: true, result: "You get a message with a warning", why: WORDS.unknownRent.text },
+];
+const labels = ["It fits", "It does not fit", "Not sure"];
+const steps = labels.map((label, i) => ({ label, from: i * EACH, show: i * EACH + 4.5 }));
+---
+
+<Guide seconds={homes.length * EACH} still={4.5} steps={steps}>
+  <div class="homes">
+    {homes.map((home, i) => (
+      <div class="home" data-in={i * EACH} data-out={(i + 1) * EACH - 0.3}>
+        <h4>{home.name}</h4>
+        <div class="row head"><span></span><span>You want</span><span>This home</span><span></span></div>
+        {wishes.map(([label, wish], row) => (
+          <div class="row">
+            <span>{label}</span><span>{wish}</span><b>{home.facts[row]}</b>
+            <span data-in={i * EACH + 1 + row * 0.7}>{home.marks[row]}</span>
+          </div>
+        ))}
+        <div class:list={["result", { sent: home.sent }]} data-in={i * EACH + 3.3}><b>{home.result}</b><p>{home.why}</p></div>
+      </div>
+    ))}
+  </div>
+  <p slot="text">
+    You want Delft or Rijswijk, up to €960, with 2 bedrooms or more. A home in Delft for €812 fits, so you get a message. A home for
+    €1,050 is too expensive, so you get nothing. For a home without a rent on the site, you get a message with a warning.
+  </p>
+</Guide>
+
+<style>
+  .homes {
+    display: grid;
+    max-width: 560px;
+    margin: auto;
+  }
+  .home {
+    grid-area: 1 / 1;
+  }
+  h4 {
+    margin: 0 0 12px;
+    font: 600 24px/1.2 Gabarito, sans-serif;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr 28px;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #2c5a49;
+  }
+  .head {
+    color: #b9d2c7;
+    font-size: 14px;
+  }
+  .result {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #1c4b3a;
+  }
+  .result.sent {
+    background: #ffc53d;
+    color: #3b2900;
+  }
+  @container (max-width: 420px) {
+    .row {
+      gap: 6px;
+      font-size: 14px;
+    }
+  }
+</style>
