@@ -12,7 +12,7 @@ from telegram.request import HTTPXRequest
 from bot.app import build_app
 from config.env import env
 from homes.models import Home, Match
-from people.models import Person
+from people.models import Person, Place
 from sites.base import Allocation, HomeData
 
 CHAT = 1001
@@ -116,6 +116,11 @@ def person(db) -> Person:
 def add_person(chat_id: int | None = CHAT, **changes) -> Person:
     values = {"name": "Test", "municipalities": ["Rotterdam"], "setup_done": True, "income": 45_000, "birth_year": 1990}
     return Person.objects.create(chat_id=chat_id, **values | changes)
+
+
+def add_place(person: Person, kind: str = "work", **changes) -> Place:
+    values = {"address": "Coolsingel 40, 3011AD Rotterdam", "latitude": 51.92272076, "longitude": 4.47920127}
+    return Place.objects.create(person=person, kind=kind, **values | changes)
 
 
 @pytest.fixture

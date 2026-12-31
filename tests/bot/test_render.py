@@ -5,11 +5,14 @@ from pathlib import Path
 import pytest
 from django.utils.translation import override
 
-from bot.render import describe, home_message, list_messages
+from bot.render import describe, distances, home_message, list_messages
 from homes.models import Match
 from homes.rules import Note
 from sites.base import Allocation
+from tests.bot.conftest import add_place
 
+NEAR = {"latitude": 51.91374023, "longitude": 4.43329391}
+FAR = {"latitude": 51.84334913, "longitude": 4.31420062}
 LIMITS = {"min": 2, "max": 4}
 NOTES = [
     Note("closed"),
@@ -130,3 +133,54 @@ def test_list_only_marks_homes_that_need_attention(person, add_home, codes, end)
     warnings = [{"code": code, "values": {}} for code in codes]
     match = Match(person=person, home=add_home(), fits=True, warnings=warnings)
     assert list_messages([match], "Homes")[0][0].endswith(end)
+
+
+def test_message_shows_the_distance_under_the_facts(person, add_home):
+    add_place(person)
+    add_place(person, "school", **NEAR)
+    text = home_message(Match(person=person, home=add_home(**NEAR), fits=True))[0]
+    assert text.splitlines()[2] == "💼 Work 3.3 km · 🎒 School 0.0 km"
+
+
+def test_distance_in_dutch(person, add_home):
+    add_place(person)
+    with override("nl"):
+        assert distances(Match(person=person, home=add_home(**NEAR))) == "💼 Werk 3,3 km"
+
+
+@pytest.mark.parametrize(("exact", "shown"), [(14.36, "14 km"), (9.94, "9.9 km"), (9.96, "10 km")])
+def test_far_distances_have_no_decimals(person, add_home, monkeypatch, exact, shown):
+    monkeypatch.setattr("bot.render.kilometres", lambda *_points: exact)
+    add_place(person)
+    assert distances(Match(person=person, home=add_home(**FAR))) == f"💼 Work {shown}"
+
+
+def test_two_places_of_one_kind_get_a_number(person, add_home):
+    for kind in ("school", "work", "school"):
+        add_place(person, kind, **NEAR)
+    line = distances(Match(person=person, home=add_home(**NEAR)))
+    assert line == "🎒 School 1 0.0 km · 💼 Work 0.0 km · 🎒 School 2 0.0 km"
+
+
+def test_home_without_a_position_has_an_unknown_distance(person, add_home):
+    add_place(person)
+    assert distances(Match(person=person, home=add_home())) == "📍 Distance unknown"
+
+
+def test_no_places_no_distance_line(person, add_home):
+    assert distances(Match(person=person, home=add_home(**NEAR))) == ""
+
+
+def test_list_shows_the_distance_of_each_home(person, add_home):
+    add_place(person)
+    match = Match(person=person, home=add_home(**NEAR), fits=True)
+    assert list_messages([match], "Homes")[0][0].splitlines()[-1] == "💼 Work 3.3 km"
+
+
+def test_long_list_with_five_places_is_split_too(person, add_home):
+    for _ in range(5):
+        add_place(person)
+    matches = [Match(person=person, home=add_home(**NEAR), fits=True) for _ in range(40)]
+    messages = list_messages(matches, "40 homes")
+    assert all(len(text) <= 4096 for text, _ in messages)
+    assert [match for _, part in messages for match in part] == matches

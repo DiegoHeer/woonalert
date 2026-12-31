@@ -84,6 +84,18 @@ msgstr "nieuwbouwproject"
 msgid "other"
 msgstr "anders"
 
+msgid "Work"
+msgstr "Werk"
+
+msgid "School"
+msgstr "School"
+
+msgid "Family"
+msgstr "Familie"
+
+msgid "Other place"
+msgstr "Andere plek"
+
 #, python-format
 msgid "household: %(range)s"
 msgstr "huishouden: %(range)s"
@@ -185,6 +197,13 @@ msgstr "Open woning"
 #, python-format
 msgid "€%(amount)s"
 msgstr "€ %(amount)s"
+
+msgid "Distance unknown"
+msgstr "Afstand onbekend"
+
+#, python-format
+msgid "%(distance)s km"
+msgstr "%(distance)s km"
 
 msgid "lower chance"
 msgstr "minder kans"
