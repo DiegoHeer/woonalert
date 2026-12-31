@@ -8,6 +8,10 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
+for (const select of document.querySelectorAll(".filter select")) {
+  select.addEventListener("change", () => select.form.requestSubmit());
+}
+
 for (const form of document.querySelectorAll("[data-warn]")) {
   let changed = form.dataset.warn === "changed";
   form.addEventListener("input", () => { changed = true; });

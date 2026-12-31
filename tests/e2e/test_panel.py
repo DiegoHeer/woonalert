@@ -31,6 +31,8 @@ def test_admin_signs_in_changes_a_person_and_checks_a_site(app: App):
     assert wait_until(lambda: any("Mathenesserdijk 9" in text for text in chat.received()), seconds=15)
     links = re.findall(r'href="(/homes/\?person=[^"]+)"', browser.get("/").text)
     assert "Mathenesserdijk 9" in browser.get(unescape(links[0])).text
+    found = browser.get("/homes/?q=mathenesserdijk+rotterdam").text
+    assert "Mathenesserdijk 9" in found and "Sent " in found and "1 home, 1 online" in found
 
     assert "You are logged out" in browser.submit("/logout/").text
 

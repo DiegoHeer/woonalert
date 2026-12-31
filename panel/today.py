@@ -97,7 +97,7 @@ def status_lines(day: Day, sites: list[SiteDay]) -> Iterator[str]:
 def last_homes_sent() -> QuerySet[Home]:
     sent = Match.objects.filter(sent_at__isnull=False).select_related("person").order_by("person__name", "person")
     homes = Home.objects.annotate(last_sent=Max("matches__sent_at")).filter(last_sent__isnull=False)
-    return homes.order_by("-last_sent", "-pk").prefetch_related(Prefetch("matches", sent, "sent_matches"))[:LAST_HOMES]
+    return homes.order_by("-last_sent", "-pk").prefetch_related(Prefetch("matches", sent, "shown_matches"))[:LAST_HOMES]
 
 
 def _problem(reader: SiteReader, today: date) -> str | None:

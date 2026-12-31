@@ -4,6 +4,7 @@ from typing import Any
 from django import forms
 
 from bot.setup import QUESTIONS
+from panel.words import short_site_name
 from people.models import Person
 from sites.registry import READERS
 
@@ -84,3 +85,21 @@ class NewPersonForm(forms.ModelForm):
     class Meta:
         model = Person
         fields = ["name", "language"]
+
+
+class HomeFilters(forms.Form):
+    q = forms.CharField(
+        label="Street or town", max_length=100, required=False, widget=forms.TextInput({"type": "search"})
+    )
+    person = forms.ModelChoiceField(Person.objects.order_by("name", "pk"), empty_label="Everyone", required=False)
+    site = forms.ChoiceField(
+        choices=[("", "Both sites"), *((code, short_site_name(code)) for code in READERS)], required=False
+    )
+    result = forms.ChoiceField(choices=[("", "All"), ("sent", "Sent"), ("hidden", "Hidden")], required=False)
+    day = forms.DateField(required=False)
+
+    def chosen(self) -> dict[str, Any]:
+        """The filters to use. One that makes no sense is left out."""
+        self.is_valid()
+        chosen = {name: self.cleaned_data.get(name) or None for name in self.fields}
+        return chosen | {"q": chosen["q"] or "", "day": chosen["day"] if chosen["result"] == "sent" else None}

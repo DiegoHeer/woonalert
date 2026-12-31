@@ -1,0 +1,4 @@
+{% load panel %}
+{% with text=home|not_sent %}{% if text %}<p class="line">{{ text }}</p>{% endif %}{% endwith %}
+{% with notes=home.shown_matches|warnings %}{% if notes %}<details><summary>Warnings</summary>{% for names, text in notes %}<p class="why"><b>{{ names }}:</b> {{ text }}</p>{% endfor %}</details>{% endif %}{% endwith %}
+{% with notes=home.shown_matches|reasons %}{% if notes %}<details><summary>{{ home.shown_matches|why_not }}</summary>{% for names, text in notes %}<p class="why"><b>{{ names }}:</b> {{ text }}</p>{% endfor %}</details>{% endif %}{% endwith %}
