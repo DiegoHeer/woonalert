@@ -35,7 +35,7 @@ const guidesWithoutCallback = () =>
   files("docs/src/content/docs/sign-in/*.md").filter((path) => !read(path).includes(CALLBACK));
 
 const missingStartFiles = () =>
-  files("docs/src/content/docs/**/*.md")
+  files("docs/src/content/docs/**/*.{md,mdx}")
     .flatMap((path) => [...read(path).matchAll(/woonalert\/main\/(\S+)/g)].map((match) => match[1]))
     .filter((path) => files(path).length === 0);
 
