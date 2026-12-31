@@ -24,6 +24,7 @@ const picture = new URL(`${base}og-${lang}.png`, Astro.site);
     <link rel="canonical" href={page} />
     <link rel="alternate" hreflang="nl" href={new URL(home("nl"), Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(home("en"), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(home("nl"), Astro.site)} />
     <meta property="og:locale" content={{ nl: "nl_NL", en: "en_GB" }[lang]} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />

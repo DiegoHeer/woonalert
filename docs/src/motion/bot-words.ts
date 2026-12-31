@@ -2,6 +2,13 @@
 type Lang = "nl" | "en";
 type Values = Record<string, string | number>;
 
+interface Words {
+  nl: string;
+  en: string;
+  /** The bot says more after this. The drawings leave that out. */
+  startOnly?: boolean;
+}
+
 /** The same check compares these with the bot. */
 export const CHECK_TIMES = ["8:00", "10:00", "12:00", "14:00", "16:00", "18:00", "19:50", "20:01"];
 export const RENTS = [741, 960, 1264];
@@ -14,6 +21,7 @@ export const WORDS = {
   },
   townsDone: { en: "Done", nl: "Klaar" },
   rent: {
+    startOnly: true,
     en: "What is the highest basic rent you want to pay each month?",
     nl: "Wat is de hoogste kale huur die je per maand wilt betalen?",
   },
@@ -27,15 +35,18 @@ export const WORDS = {
   },
   children: { en: "How many of them are children under 18?", nl: "Hoeveel daarvan zijn kinderen onder 18?" },
   income: {
+    startOnly: true,
     en: "What is your gross income per year, together with your partner?",
     nl: "Wat is je bruto inkomen per jaar, samen met je partner?",
   },
   birthYear: {
+    startOnly: true,
     en: "In which year were you born? Type it, for example 1990.",
     nl: "In welk jaar ben je geboren? Typ het, bijvoorbeeld 1990.",
   },
   skip: { en: "Skip", nl: "Overslaan" },
   ready: {
+    startOnly: true,
     en: "Done! 🎉 I send you a message when a home fits you.",
     nl: "Klaar! 🎉 Ik stuur je een bericht als een woning bij je past.",
   },
@@ -60,7 +71,7 @@ export const WORDS = {
     nl: "De huur van %(rent)s is hoger dan het maximum van %(max)s.",
   },
   unknownRent: { en: "The site does not give the basic rent.", nl: "De site geeft geen kale huur." },
-} satisfies Record<string, Record<Lang, string>>;
+} satisfies Record<string, Words>;
 
 export const botWords =
   (lang: Lang) =>

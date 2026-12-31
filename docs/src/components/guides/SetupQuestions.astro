@@ -1,6 +1,6 @@
 ---
 import { langOf } from "../../language";
-import { botWords, euros } from "../../motion/bot-words";
+import { RENTS, botWords, euros } from "../../motion/bot-words";
 import Phone, { type Message } from "../motion/Phone.astro";
 import Guide from "./Guide.astro";
 
@@ -42,9 +42,7 @@ const messages: Message[] = [
     at: 5,
     lines: [say("rent")],
     keys: [
-      { words: say("upTo", { rent: euro(741) }) },
-      { words: say("upTo", { rent: euro(960) }), tap: 6.4 },
-      { words: say("upTo", { rent: euro(1264) }) },
+      ...RENTS.map((rent) => ({ words: say("upTo", { rent: euro(rent) }), tap: rent === 960 ? 6.4 : undefined })),
       { words: say("noMaximum") },
     ],
   },

@@ -44,13 +44,16 @@ const missingStartFiles = () =>
 
 function unknownBotWords() {
   const code = files("{bot,homes,panel}/**/*.py").map(read).join("\n");
-  const translations = read("locale/nl/LC_MESSAGES/django.po").split("\n\n").map((entry) => entry.split(/^msgstr/m));
-  const inDutch = ({ en, nl }) =>
-    translations.some(([english, ...dutch]) => english.includes(en) && dutch.join("").includes(nl));
-  return Object.values(WORDS).flatMap((words) => [
-    ...(code.includes(words.en) ? [] : [words.en]),
-    ...(inDutch(words) ? [] : [words.nl]),
-  ]);
+  const translations = read("locale/nl/LC_MESSAGES/django.po")
+    .split("\n\n")
+    .filter((entry) => !entry.includes("#, fuzzy"))
+    .map((entry) => entry.split(/^msgstr/m));
+  const quoted = (words, startOnly) => `"${words}${startOnly ? "" : '"'}`;
+  return Object.values(WORDS).flatMap(({ en, nl, startOnly }) => {
+    const [english, dutch] = [quoted(en, startOnly), quoted(nl, startOnly)];
+    const translated = translations.some(([from, ...to]) => from.includes(english) && to.join("").includes(dutch));
+    return [...(code.includes(english) ? [] : [en]), ...(translated ? [] : [nl])];
+  });
 }
 
 function guidesInOneLanguage() {
