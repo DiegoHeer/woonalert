@@ -62,7 +62,8 @@ async function story(page) {
   await page.goto(`${SITE}en/`); // the README is in English
   const player = page.locator('[data-motion="story"][data-ready]');
   const frame = player.locator("[data-frame]");
-  await frame.evaluate((element) => (element.style.borderRadius = "0")); // round corners would be white on a dark page
+  // On a dark page, the light website would show at the corners and the edges of the clip.
+  await page.addStyleTag({ content: "[data-frame] { border-radius: 0 !important } body { background: #0a2a20 !important }" });
   const film = new Film(page, work, frame);
   const show = (time) => player.evaluate((root, detail) => root.dispatchEvent(new CustomEvent("motion:show", { detail })), time);
   const seconds = Number(await player.getAttribute("data-seconds"));
