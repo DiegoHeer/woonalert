@@ -85,7 +85,7 @@ SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = env.app_url.startswith("https://")
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend"]
-POCKET_ID = "pocket-id"
+POCKET_ID = "pocket-id"  # for every login server: it is in the callback address of each install
 ACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_ONLY = True
 SOCIALACCOUNT_ADAPTER = "config.login.AdminOnlyAdapter"
@@ -97,7 +97,7 @@ SOCIALACCOUNT_PROVIDERS = {
         "APPS": [
             {
                 "provider_id": POCKET_ID,
-                "name": "Pocket ID",
+                "name": "Login server",
                 "client_id": env.oidc_client_id,
                 "secret": env.oidc_client_secret,
                 "settings": {"server_url": env.oidc_server_url},

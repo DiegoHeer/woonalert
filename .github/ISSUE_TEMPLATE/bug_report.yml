@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in woonalert does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Remove tokens, names, incomes and chat numbers from everything you paste.
+
+        Found a security problem? Do not report it here. Use the
+        [private vulnerability report](https://github.com/DiegoHeer/woonalert/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Woonalert version
+      description: With `:latest`, also give the date you pulled the image.
+      placeholder: "0.1.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is the problem?
+      options:
+        - The chat with the bot
+        - The admin panel
+        - Login
+        - Homes from Woonnet Rijnmond
+        - Homes from Woonnet Haaglanden
+        - Installation or update
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Login server and reverse proxy
+      placeholder: Pocket ID and Caddy
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open /settings in the chat
+        2. Tap "Highest rent"
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Output of `docker compose logs woonalert` around the time of the problem.
+      render: shell
+    validations:
+      required: false
