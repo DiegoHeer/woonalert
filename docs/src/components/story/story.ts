@@ -37,7 +37,7 @@ export function startStory(root: HTMLElement): void {
     const shown = layout === WIDE ? room : Math.min(room, NARROW_MOST);
     const scale = shown / layout.width;
     stage.style.width = `${layout.width}px`;
-    stage.style.height = frame.style.height = `${layout.height}px`;
+    stage.style.height = `${layout.height}px`;
     stage.style.transform = `translateX(${(room - shown) / 2}px) scale(${scale})`;
     frame.style.height = `${layout.height * scale}px`;
   }
