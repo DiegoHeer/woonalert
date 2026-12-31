@@ -2,7 +2,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
-from django.templatetags.static import static
 from loguru import logger
 
 from config.env import env
@@ -22,8 +21,6 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", urlsplit(env.app_url).hostname or ""]
 
 INSTALLED_APPS = [
-    "unfold",
-    "django.contrib.admin.apps.SimpleAdminConfig",  # shows only our own models, never user accounts
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -107,15 +104,6 @@ SOCIALACCOUNT_PROVIDERS = {
             }
         ],
     }
-}
-
-UNFOLD = {
-    "SITE_TITLE": "Woonalert",
-    "SITE_HEADER": "Woonalert",
-    "SITE_ICON": lambda request: static("icon.svg"),
-    "SITE_FAVICONS": [{"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("icon.svg")}],
-    "SHOW_HISTORY": False,
-    "SHOW_VIEW_ON_SITE": False,
 }
 
 STATIC_URL = "static/"

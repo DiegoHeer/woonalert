@@ -19,7 +19,7 @@ as [Pocket ID](https://pocket-id.org).
 ```yaml
 services:
   woonalert:
-    image: ghcr.io/diegoheer/woonalert:0.1.0
+    image: ghcr.io/diegoheer/woonalert:0.1.1
     restart: unless-stopped
     env_file: .env
     ports: ["127.0.0.1:8000:8000"]

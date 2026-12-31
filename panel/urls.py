@@ -1,7 +1,6 @@
 from django.urls import path
-from django.views.generic import RedirectView
 
-from panel import people, views
+from panel import homes, people, views
 
 urlpatterns = [
     path("", views.today, name="today"),
@@ -12,7 +11,7 @@ urlpatterns = [
     path("people/<int:pk>/active/", people.set_active, name="set_active"),
     path("people/<int:pk>/invite/", people.invite, name="invite"),
     path("people/<int:pk>/delete/", people.delete_person, name="delete_person"),
-    path("homes/", RedirectView.as_view(url="/old/homes/match/"), name="homes"),
+    path("homes/", homes.homes, name="homes"),
     path("logout/", views.log_out, name="log_out"),
     path("logged-out/", views.logged_out, name="logged_out"),
 ]

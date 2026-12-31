@@ -151,6 +151,25 @@ td .heat-0 { font-weight: 400; }
 .photo::before { content: ""; position: absolute; inset: 0; background: var(--soft); opacity: .4; mask: url(houses.svg) center bottom / cover no-repeat; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+.filter { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 14px; align-items: end; margin-bottom: 20px; }
+.search { display: flex; gap: 8px; }
+.search .btn { min-height: 46px; }
+.seg { display: flex; }
+.seg button { flex: 1 0 auto; display: grid; place-items: center; height: 46px; padding: 0 15px; border: 1.5px solid var(--soft); background: var(--surface); color: var(--ink); font: 600 15px Figtree, system-ui, sans-serif; cursor: pointer; }
+.seg button + button { margin-left: -1.5px; }
+.seg button:first-child { border-radius: var(--round-small) 0 0 var(--round-small); }
+.seg button:last-child { border-radius: 0 var(--round-small) var(--round-small) 0; }
+.seg button:hover { background: var(--mist); }
+.seg [aria-pressed=true] { border-color: var(--leaf); background: var(--leaf); color: var(--on-leaf); }
+.seg [aria-pressed=true]:hover { background: var(--leaf); }
+.day { display: inline-flex; margin-bottom: 20px; color: var(--ink); text-decoration: none; }
+details { margin-top: 4px; font-size: 15px; }
+details + details { margin-top: -6px; }
+summary { width: fit-content; padding-block: 8px; color: var(--leaf); font-weight: 600; cursor: pointer; }
+.why { padding: 0 0 8px 18px; color: var(--soft); }
+.why b { color: var(--ink); font-weight: 600; }
+.pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+
 /* People */
 .person-row { display: grid; grid-template-columns: minmax(150px, .8fr) 2fr auto; gap: 22px; align-items: center; padding-block: 20px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
 .person-row:hover h2 { color: var(--leaf); text-decoration: underline; text-underline-offset: 4px; }
@@ -185,6 +204,11 @@ aside h3 + p { margin-top: 6px; }
 /* Pages without the bar */
 .plain { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 18px; padding: 24px; }
 .plain form { display: grid; gap: 16px; width: min(320px, 100%); }
+
+@media (max-width: 900px) {
+  .filter { grid-template-columns: 1fr 1fr; }
+  .filter > :first-child, .seg { grid-column: 1 / -1; }
+}
 
 @media (max-width: 760px) {
   .top .wide { padding-block: 12px; }

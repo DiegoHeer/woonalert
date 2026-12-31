@@ -7,7 +7,7 @@ from django.utils.formats import date_format
 from django.utils.text import get_text_list
 
 from bot.render import describe, euros
-from homes.models import Match
+from homes.models import Home, Match
 from homes.rules import Note
 from people.models import Person
 from sites.registry import READERS
@@ -23,22 +23,10 @@ def short_site_name(code: str) -> str:
     return site_name(code).removeprefix("Woonnet ")
 
 
-def in_words(notes: list[dict[str, Any]]) -> str:
-    return " · ".join(describe(Note(**note)) for note in notes)
-
-
-def result(match: Match) -> str:
-    if match.sent_at:
-        return _sent(match)
-    if match.fits:
-        return "Not sent: the home is gone" if match.home.gone else "Not sent yet"
-    return "Hidden: " + in_words(match.reasons)
-
-
 def sent_to(matches: Iterable[Match]) -> list[tuple[str, str]]:
     """The names of the people, for each moment that the home was sent."""
     names = defaultdict(list)
-    for match in sorted(matches, key=lambda match: match.sent_at):
+    for match in sorted((match for match in matches if match.sent_at), key=lambda match: match.sent_at):
         names[_sent(match)].append(match.person.name)
     return [(moment, _together(people)) for moment, people in names.items()]
 
@@ -50,6 +38,30 @@ def answers(matches: Iterable[Match]) -> str:
     applied, refused = names[Match.Answer.APPLIED], names[Match.Answer.NOT_FOR_ME]
     sentences = [f"{_together(applied)} applied."] if applied else []
     return " ".join(sentences + ([f'{_together(refused)} said "Not for me".'] if refused else []))
+
+
+def not_sent(home: Home) -> str:
+    """What to say about the people who did not get this home."""
+    waiting = [match.person.name for match in home.shown_matches if match.fits and not match.sent_at]
+    if waiting:
+        return f"Fits {_together(waiting)}" + (", but the home is gone." if home.gone else ". Not sent yet.")
+    if any(match.sent_at for match in home.shown_matches):
+        return ""
+    if not home.shown_matches:
+        return "Not judged for anybody."
+    return "Fits nobody." if len(home.shown_matches) > 1 else f"Does not fit {home.shown_matches[0].person}."
+
+
+def reasons(matches: Iterable[Match]) -> list[tuple[str, str]]:
+    return _per_note((match.person.name, match.reasons) for match in matches if not _good(match))
+
+
+def warnings(matches: Iterable[Match]) -> list[tuple[str, str]]:
+    return _per_note((match.person.name, match.warnings) for match in matches if _good(match))
+
+
+def why_not(matches: Iterable[Match]) -> str:
+    return "Why not the others?" if any(_good(match) for match in matches) else "Why not?"
 
 
 def state(person: Person) -> tuple[str, str]:
@@ -90,6 +102,19 @@ def _household(person: Person) -> str:
     if not person.children:
         return people
     return f"{people}, {person.children} of them {'a child' if person.children == 1 else 'children'}"
+
+
+def _good(match: Match) -> bool:
+    return match.fits or match.sent_at is not None
+
+
+def _per_note(notes_of: Iterable[tuple[str, list[dict[str, Any]]]]) -> list[tuple[str, str]]:
+    """Each remark once, with the names of all people that it is about."""
+    names = defaultdict(list)
+    for name, notes in notes_of:
+        for text in dict.fromkeys(describe(Note(**note)) for note in notes):
+            names[text].append(name)
+    return [(_together(people), text) for text, people in names.items()]
 
 
 def _sent(match: Match) -> str:
