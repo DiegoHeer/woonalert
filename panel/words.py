@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.text import get_text_list
 
+from bot import render
 from bot.render import describe, euros, place_name
 from homes.models import Home, Match
 from homes.rules import Note
@@ -85,6 +86,12 @@ def looks_for(person: Person) -> str:
         return f"{person} gets nothing without a town."
     rent = "No highest rent" if person.max_rent is None else f"Up to {euros(person.max_rent)} a month"
     return f"{_towns(person.municipalities)}. {rent}, {_bedrooms(person.min_bedrooms)}, for {_household(person)}."
+
+
+def distances(matches: Iterable[Match]) -> list[tuple[str, str]]:
+    """How far the home is, for each person that it fits."""
+    near = [(match.person.name, render.distances(match)) for match in matches if _good(match) and match.home.point]
+    return [(name, text) for name, text in near if text]
 
 
 def places(person: Person) -> list[str]:

@@ -6,7 +6,7 @@ from django.utils import timezone
 from django.utils.formats import date_format
 
 from people.models import Person
-from tests.bot.conftest import add_match, add_person
+from tests.bot.conftest import add_match, add_person, add_place
 from tests.panel.conftest import text_of
 
 pytestmark = pytest.mark.django_db
@@ -187,11 +187,13 @@ def test_thirty_homes_on_a_page_and_the_filters_stay(panel, add_home):
 
 def test_number_of_queries_does_not_grow(panel, add_home, django_assert_max_num_queries):
     people = [add_person(number) for number in range(3)]
+    for person in people:
+        add_place(person)
     for _ in range(12):
-        home = add_home()
+        home = add_home(latitude=51.9, longitude=4.4)
         for person in people:
-            add_match(person, home, fits=False, reasons=TOO_EXPENSIVE)
-    with django_assert_max_num_queries(7):
+            add_match(person, home)
+    with django_assert_max_num_queries(8):
         panel.get("/homes/")
 
 
@@ -210,3 +212,27 @@ def test_short_names_of_the_sites_in_the_filter(panel):
 def test_no_homes(panel):
     assert "No homes yet" in text_of(panel.get("/homes/"))
     assert "No homes with these filters" in text_of(panel.get("/homes/", {"q": "x"}))
+
+
+def test_distance_for_each_person_that_the_home_fits(panel, add_home):
+    anna, bo, cas, dee = (add_person(number, name=name) for number, name in enumerate(["Anna", "Bo", "Cas", "Dee"], 1))
+    for person in (anna, bo, cas):
+        add_place(person, latitude=51.92, longitude=4.48)
+    add_place(anna, "school", latitude=51.93, longitude=4.48)
+    home = add_home(latitude=51.92, longitude=4.48)
+    add_match(anna, home, sent_at=timezone.now())
+    add_match(bo, home)
+    add_match(cas, home, fits=False, reasons=TOO_EXPENSIVE)
+    add_match(dee, home)
+    everybody = [text for text in sentences(text_of(panel.get("/homes/"))) if " km" in text]
+    assert everybody == ["Anna: 💼 Work 0.0 km · 🎒 School 1.1 km", "Bo: 💼 Work 0.0 km"]
+    assert "Bo: 💼" not in text_of(panel.get("/homes/", {"person": anna.pk}))
+    assert "Anna: 💼 Work 0.0 km · 🎒 School 1.1 km" in sentences(text_of(panel.get("/")))
+
+
+def test_no_distance_line_without_a_position(panel, add_home):
+    person = add_person()
+    add_place(person)
+    add_match(person, add_home(), sent_at=timezone.now())
+    page = text_of(panel.get("/homes/"))
+    assert "Work" not in page and "Distance unknown" not in page
