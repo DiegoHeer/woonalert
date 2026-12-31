@@ -8,7 +8,7 @@ from homes.models import Match
 from panel import people
 from panel.words import looks_for, state
 from people.models import Person
-from tests.bot.conftest import CHAT, add_match, add_person
+from tests.bot.conftest import CHAT, add_match, add_person, add_place
 from tests.panel.conftest import text_of
 
 pytestmark = pytest.mark.django_db
@@ -293,3 +293,25 @@ def test_opening_an_action_changes_nothing(telegram, panel, action):
     assert panel.get(f"/people/{person.pk}/{action}").url == f"/people/{person.pk}/"
     person.refresh_from_db()
     assert person.active and not person.invite_token
+
+
+def test_shows_the_places_of_a_person(panel):
+    person = add_person()
+    assert "No places. Test adds them in the chat." in text_of(panel.get(f"/people/{person.pk}/"))
+    add_place(person)
+    add_place(person, "school", address="")
+    page = text_of(panel.get(f"/people/{person.pk}/"))
+    assert "Work: Coolsingel 40, 3011AD Rotterdam" in page and "School: Location" in page
+
+
+def test_name_of_a_place_is_escaped(panel):
+    person = add_person()
+    add_place(person, address="<b>x</b>")
+    assert "&lt;b&gt;x&lt;/b&gt;" in panel.get(f"/people/{person.pk}/").content.decode()
+
+
+def test_saving_the_form_keeps_the_places(save, telegram):
+    person = add_person()
+    place = add_place(person)
+    save(person, max_rent="900")
+    assert person.places.get() == place

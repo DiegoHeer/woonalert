@@ -39,6 +39,10 @@
       {% endif %}
     </section>
     <section>
+      <h3>Important places</h3>
+      {% for place in person|places %}<p class="small">{{ place }}</p>{% empty %}<p class="small soft">No places. {{ person }} adds them in the chat.</p>{% endfor %}
+    </section>
+    <section>
       <h3>Invite link</h3>
       <p class="small soft">{% if person.chat_id %}{{ person }} is connected. Make a new link only for a new Telegram account.{% else %}{{ person }} needs a link to start.{% endif %} An older link stops working.</p>
       <form method="post" action="{% url 'invite' person.pk %}">{% csrf_token %}<button class="btn second">Make a new link</button></form>
