@@ -7,11 +7,11 @@ from django.utils.translation import activate, gettext_lazy, override
 from django.utils.translation import gettext as _
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
-from bot.places import ask_again, is_asking, list_places
+from bot.places import ask_again, is_asking, list_places, place_title
 from bot.render import euros
 from bot.screen import Screen, lines, rows
 from homes.checking import save_and_judge
-from people.models import Person
+from people.models import Person, Place
 from sites.registry import READERS
 
 NUMBER = re.compile(r"€?\s*(\d{1,3}(?:[., ]\d{3})+|\d+)(?:[.,](\d\d|-))?")
@@ -162,6 +162,12 @@ def changes_text(person: Person, fields: Iterable[str]) -> str:
                 towns = ", ".join(person.municipalities) if field == "municipalities" else ""
                 lines.append(f"{QUESTIONS[field].label}: {towns or _current(person, field)}")
         return "\n".join(lines)
+
+
+def place_removed_text(person: Person, place: Place, number: int | None) -> str:
+    with override(person.language):
+        removed = _("Place removed: %(place)s") % {"place": place_title(place, number)}
+        return "\n".join([_("The admin of this bot changed your settings."), removed])
 
 
 def _next(person: Person, field: str, **values: object) -> Screen:

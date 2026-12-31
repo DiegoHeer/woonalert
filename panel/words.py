@@ -94,13 +94,17 @@ def distances(matches: Iterable[Match]) -> list[tuple[str, str]]:
     return [(name, text) for name, text in near if text]
 
 
-def places(person: Person) -> list[str]:
-    return [_place(place, number) for place, number in person.numbered_places()]
+def place_kinds(person: Person) -> str:
+    """Never the address: this is shown in the list."""
+    return _together([place_name(place.kind, number) for place, number in person.numbered_places()])
 
 
-def _place(place: Place, number: int | None) -> str:
-    text = f"{place_name(place.kind, number)}: {place.address or 'Location'}"
-    return text if place.limit is None else f"{text}. Homes further than {place.limit} km are hidden."
+def places(person: Person) -> list[tuple[Place, str]]:
+    return [(place, place_text(place, number)) for place, number in person.numbered_places()]
+
+
+def place_text(place: Place, number: int | None) -> str:
+    return f"{place_name(place.kind, number)}: {place.address or 'Location'}"
 
 
 def _towns(towns: list[str]) -> str:

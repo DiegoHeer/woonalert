@@ -40,7 +40,12 @@
     </section>
     <section>
       <h3>Important places</h3>
-      {% for place in person|places %}<p class="small place">{{ place }}</p>{% empty %}<p class="small soft">No places. {{ person }} adds them in the chat.</p>{% endfor %}
+      {% for place, text in person|places %}
+        <div class="place">
+          <p class="small">{{ text }}{% if place.limit is not None %}. Homes further than {{ place.limit }} km are hidden.{% endif %}</p>
+          <a class="small" href="{% url 'delete_place' person.pk place.pk %}">Delete<span class="hidden"> {{ text }}</span></a>
+        </div>
+      {% empty %}<p class="small soft">No places. {{ person }} adds them in the chat.</p>{% endfor %}
     </section>
     <section>
       <h3>Invite link</h3>

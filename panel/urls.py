@@ -11,6 +11,7 @@ urlpatterns = [
     path("people/<int:pk>/active/", people.set_active, name="set_active"),
     path("people/<int:pk>/invite/", people.invite, name="invite"),
     path("people/<int:pk>/delete/", people.delete_person, name="delete_person"),
+    path("people/<int:pk>/places/<int:place_pk>/delete/", people.delete_place, name="delete_place"),
     path("homes/", homes.homes, name="homes"),
     path("telegram/", telegram.telegram, name="telegram"),
     path("logout/", views.log_out, name="log_out"),

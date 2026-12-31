@@ -26,8 +26,8 @@ safe.
 
 ## Who can see it
 
-- **Every admin** can see and change all settings of each person, income and birth year included. They can also see the
-  important places. The bot says so during the setup.
+- **Every admin** can see and change all settings of each person, income and birth year included. They can also see and
+  delete the important places. The bot says so during the setup.
 - **Telegram** carries the messages. Chats with bots have no end-to-end encryption, so Telegram can read them.
 - **The housing sites** see that your computer asks for the list of homes. They do not see for whom.
   The panel loads the pictures of homes from them, so they also see the IP address of an admin who opens the panel.

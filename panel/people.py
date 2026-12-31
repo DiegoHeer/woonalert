@@ -5,15 +5,16 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.core.exceptions import ImproperlyConfigured
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from bot.notify import send_text
-from bot.setup import QUESTIONS, changes_text
-from homes.checking import save_and_judge
+from bot.setup import QUESTIONS, changes_text, place_removed_text
+from homes.checking import judging_after, save_and_judge
 from homes.overview import midnight, sent_since
 from panel.forms import NewPersonForm, PersonForm
+from panel.words import place_text
 from people.models import Person
 
 NEW_LINK = "new_link"
@@ -21,7 +22,10 @@ NEW_LINK = "new_link"
 
 def people(request: HttpRequest) -> HttpResponse:
     counts = _sent_this_week()
-    rows = [(person, counts.get(person.pk, 0)) for person in Person.objects.order_by("name", "pk")]
+    rows = [
+        (person, counts.get(person.pk, 0))
+        for person in Person.objects.order_by("name", "pk").prefetch_related("places")
+    ]
     return render(request, "panel/people.html", {"page": "people", "rows": rows})
 
 
@@ -70,6 +74,21 @@ def delete_person(request: HttpRequest, pk: int) -> HttpResponse:
     return redirect("people")
 
 
+def delete_place(request: HttpRequest, pk: int, place_pk: int) -> HttpResponse:
+    person = get_object_or_404(Person, pk=pk)
+    place, number = next((found for found in person.numbered_places() if found[0].pk == place_pk), (None, None))
+    if not place:
+        raise Http404
+    if request.method != "POST":
+        shown = {"page": "people", "person": person, "place": place_text(place, number)}
+        return render(request, "panel/delete_place.html", shown)
+    _tell(request, person, place_removed_text(person, place, number))
+    with judging_after(person):
+        place.delete()
+    messages.success(request, "The place is deleted.")
+    return redirect("person", pk)
+
+
 def _sent_this_week() -> dict[int, int]:
     return sent_since(midnight(timezone.localdate() - timedelta(days=6)))
 
@@ -111,9 +130,15 @@ def _tell_and_save(request: HttpRequest, person: Person, **values: object) -> No
     for name, value in values.items():
         setattr(person, name, value)
     news = [name for name in values if name in ("active", *QUESTIONS)]
-    if news and person.chat_id:
-        if send_text(person.chat_id, changes_text(person, news)):
-            messages.info(request, f"{person} got a message about the change.")
-        else:
-            messages.warning(request, f"The change is saved, but {person} did not get the message.")
+    if news:
+        _tell(request, person, changes_text(person, news))
     save_and_judge(person, **values)
+
+
+def _tell(request: HttpRequest, person: Person, text: str) -> None:
+    if not person.chat_id:
+        return
+    if send_text(person.chat_id, text):
+        messages.info(request, f"{person} got a message about the change.")
+    else:
+        messages.warning(request, f"The change is saved, but {person} did not get the message.")

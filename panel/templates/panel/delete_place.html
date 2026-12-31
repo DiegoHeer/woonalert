@@ -1,0 +1,13 @@
+{% extends "panel/base.html" %}
+{% block title %}Delete a place{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Delete {{ place }}?</h1>
+  <p>{{ person }} no longer sees how far homes are from it, and its limit stops. Only {{ person }} can add it again, in the chat.{% if person.chat_id %} {{ person }} gets a Telegram message about this.{% endif %}</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="btn danger">Delete the place</button>
+    <a class="btn quiet" href="{% url 'person' person.pk %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

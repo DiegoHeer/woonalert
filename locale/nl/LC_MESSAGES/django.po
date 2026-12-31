@@ -409,6 +409,10 @@ msgid "Messages: paused"
 msgstr "Berichten: gepauzeerd"
 
 #, python-format
+msgid "Place removed: %(place)s"
+msgstr "Plek verwijderd: %(place)s"
+
+#, python-format
 msgid "All of %(site)s"
 msgstr "Heel %(site)s"
 
