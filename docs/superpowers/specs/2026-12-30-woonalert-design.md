@@ -208,6 +208,7 @@ login is refused. No password login in production.
 ## Safety
 
 - Secrets come from the environment: `DJANGO_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`,
+  `TELEGRAM_BOT_NAME` (not secret, for invite links),
   `OIDC_CLIENT_SECRET`, `ADMIN_EMAILS`, `ADMIN_CHAT_ID`.
 - `httpx` logging stays at WARNING, because Telegram request URLs contain the bot token.
 - Logs use person ids, never names, income or chat ids.

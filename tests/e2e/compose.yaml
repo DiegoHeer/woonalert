@@ -6,6 +6,9 @@ services:
     restart: unless-stopped
     environment:
       DJANGO_SECRET_KEY: e2e-only
+      TELEGRAM_API_URL: http://telegram:9001
+      TELEGRAM_BOT_TOKEN: "1:e2e"
+      TELEGRAM_BOT_NAME: e2e_bot
       RIJNMOND_URL: http://sites:9000/rijnmond
       HAAGLANDEN_URL: http://sites:9000/haaglanden
     volumes: ["data:/data"]
@@ -17,5 +20,11 @@ services:
     volumes:
       - ./stub_sites.py:/stub_sites.py:ro,z
       - ../fixtures:/fixtures:ro,z
+  telegram:
+    image: python:3.14-slim
+    command: python /fake_telegram.py
+    init: true
+    ports: ["127.0.0.1:18001:9001"]
+    volumes: ["./fake_telegram.py:/fake_telegram.py:ro,z"]
 volumes:
   data:

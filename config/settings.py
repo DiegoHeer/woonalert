@@ -44,6 +44,8 @@ DATABASES = {
 }
 
 LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("nl", "Nederlands")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Europe/Amsterdam"
 USE_TZ = True
 
@@ -53,7 +55,8 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": env.log_level},
     # Telegram request URLs contain the bot token, and httpx logs every URL at INFO.
-    "loggers": {"httpx": {"level": "WARNING"}, "httpcore": {"level": "WARNING"}},
+    # The scheduler logs every run of every job.
+    "loggers": {name: {"level": "WARNING"} for name in ("httpx", "httpcore", "apscheduler")},
 }
 
 logger.remove()

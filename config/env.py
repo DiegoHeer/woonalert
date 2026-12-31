@@ -9,6 +9,9 @@ class Env(BaseSettings):
     app_url: str = "http://localhost:8000"
     database_path: str = "data/app.sqlite3"
     log_level: str = "INFO"
+    telegram_bot_token: str = ""
+    telegram_bot_name: str = ""
+    telegram_api_url: str = "https://api.telegram.org"
     rijnmond_url: str = "https://housing.mesh-router.embracecloud.nl/graphql"
     haaglanden_url: str = "https://woonnethaaglanden-aanbodapi.zig365.nl/api/v1/actueel-aanbod"
 

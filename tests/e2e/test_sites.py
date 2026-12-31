@@ -16,7 +16,7 @@ def test_dry_run_reads_both_sites(app: App):
 def test_check_stores_fits_and_hidden_reasons(app: App):
     app.shell(
         "from people.models import Person; from sites.registry import READERS; "
-        "Person.objects.create(name='Test', chat_id=1, income=45000, birth_year=1990, max_rent=1263, "
+        "Person.objects.create(name='Test', chat_id=1, setup_done=True, income=45000, birth_year=1990, max_rent=1263, "
         "municipalities=[town for reader in READERS.values() for town in reader.municipalities])"
     )
     app.manage("check_sites")
@@ -28,6 +28,6 @@ def test_check_stores_fits_and_hidden_reasons(app: App):
 
 def match_of(address: str) -> str:
     return (
-        f"from homes.models import Match; match = Match.objects.get(home__address={address!r}); "
+        f"from homes.models import Match; match = Match.objects.get(person__chat_id=1, home__address={address!r}); "
         "print(match.fits, *([note['code'] for note in notes] for notes in (match.reasons, match.warnings)))"
     )

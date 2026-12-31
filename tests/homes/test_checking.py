@@ -65,7 +65,14 @@ def person() -> Person:
 
 
 def add_person(chat_id: int | None, **changes) -> Person:
-    values = {"name": "Test", "municipalities": ["Rotterdam"], "max_rent": 1000, "income": 45_000, "birth_year": 1990}
+    values = {
+        "name": "Test",
+        "setup_done": True,
+        "municipalities": ["Rotterdam"],
+        "max_rent": 1000,
+        "income": 45_000,
+        "birth_year": 1990,
+    }
     return Person.objects.create(chat_id=chat_id, **values | changes)
 
 
@@ -229,7 +236,9 @@ def test_rejudge_skips_offline_homes(site, person):
     assert not Match.objects.exists()
 
 
-@pytest.mark.parametrize("change", [{"chat_id": None}, {"active": False}, {"municipalities": []}])
+@pytest.mark.parametrize(
+    "change", [{"chat_id": None}, {"active": False}, {"municipalities": []}, {"setup_done": False}]
+)
 def test_person_who_is_not_ready_gets_no_matches(site, change):
     person = add_person(**{"chat_id": 1} | change)
     run_check("fake")
