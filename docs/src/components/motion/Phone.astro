@@ -1,0 +1,161 @@
+---
+import type { Words } from "../../motion/bot-words";
+
+export interface Key {
+  words: Words | string;
+  tap?: number;
+  /** Shows a tick box, as the towns do. */
+  box?: boolean;
+  wide?: boolean;
+}
+export interface Message {
+  at: number;
+  lines: string[];
+  picture?: boolean;
+  keys?: Key[];
+}
+
+interface Props {
+  messages: Message[];
+}
+
+const { messages } = Astro.props;
+const label = (words: Words | string) => (typeof words === "string" ? words : words.text);
+---
+
+<div class="phone" data-phone>
+  <div class="bar">
+    <svg viewBox="0 0 64 64" width="34" height="34">
+      <rect width="64" height="64" rx="32" fill="#0e3b2c"></rect>
+      <path d="M32 15 51 32h-5v18H18V32h-5z" fill="#fff"></path>
+      <circle cx="47" cy="17" r="10" fill="#ffc53d"></circle>
+    </svg>
+    <div>Woonalert<small>bot</small></div>
+  </div>
+  <div class="list" data-list>
+    {messages.map((message) => (
+      <div class="message" data-at={message.at} hidden={message.at > 0}>
+        <div class="bubble">
+          {message.picture && (
+            <svg class="picture" viewBox="0 0 240 104" preserveAspectRatio="xMidYMax slice">
+              <path d="M0 0h240v104H0z" fill="#0e3b2c"></path>
+              <path d="M20 104V54h26V34h40v20h24v50z" fill="#1c5743"></path>
+              <path d="M130 104V46l42-32 42 32v58z" fill="#3f8a6f"></path>
+              <path d="M160 58h24v24h-24z" fill="#ffc53d"></path>
+            </svg>
+          )}
+          {message.lines.map((line) => <p set:html={line} />)}
+        </div>
+        {message.keys && (
+          <div class="keys">
+            {message.keys.map((key) => (
+              <div class:list={["key", { box: key.box, full: key.wide }]} data-tap={key.tap}>{label(key.words)}</div>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+  <slot />
+  <div class="finger" data-finger></div>
+</div>
+
+<style>
+  .phone {
+    position: absolute;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 8px solid #04100c;
+    border-radius: 36px;
+    background: #dbe6e0;
+    color: #10231c;
+    box-shadow: 0 20px 50px #0008;
+    font: 15px/1.38 Figtree, system-ui, sans-serif;
+  }
+  .phone :global(*) {
+    box-sizing: border-box;
+  }
+  .bar {
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 14px;
+    border-bottom: 1px solid #d3dfd9;
+    background: #fff;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .bar small {
+    display: block;
+    color: #50665d;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .list {
+    position: absolute;
+    inset: auto 8px 12px;
+  }
+  .message {
+    margin-top: 9px;
+  }
+  .message[hidden] {
+    display: none;
+  }
+  .bubble {
+    overflow: hidden;
+    padding: 9px 12px;
+    border-radius: 13px 13px 13px 4px;
+    background: #fff;
+  }
+  .bubble p {
+    margin: 0;
+  }
+  .picture {
+    display: block;
+    width: calc(100% + 24px);
+    height: 104px;
+    margin: -9px -12px 9px;
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .key {
+    padding: 9px 2px;
+    border-radius: 8px;
+    background: #4c6f60;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+  .key[data-chosen]:not(.box) {
+    background: #2f5545;
+  }
+  .box::before {
+    content: "▫️ ";
+  }
+  .box[data-chosen]::before {
+    content: "✅ ";
+  }
+  .finger {
+    position: absolute;
+    z-index: 6;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #10231c66;
+    opacity: 0;
+  }
+</style>
