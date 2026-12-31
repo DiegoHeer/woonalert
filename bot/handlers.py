@@ -87,7 +87,7 @@ def _delete(_person: Person, _message: Message) -> list[Screen]:
 
 def _typed(person: Person, message: Message) -> list[Screen]:
     if places.is_asking(person):
-        return [places.typed_address(person, message.text)]
+        return [places.typed(person, message.text)]
     return [answer(person, person.asking, message.text)] if person.asking else _help(person, message)
 
 
@@ -141,6 +141,8 @@ TAPS: dict[str, Callable[..., Screen]] = {
     "place_new": places.ask_address,
     "place_pick": places.pick_address,
     "place": places.show_place,
+    "place_far": places.ask_limit,
+    "place_limit": places.set_limit,
     "place_remove": places.remove_place,
     "places_done": finish_places,
     "resume": _resume,

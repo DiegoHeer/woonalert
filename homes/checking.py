@@ -61,11 +61,17 @@ def _run_check(code: str) -> SiteCheck:
 
 
 def save_and_judge(person: Person, **values: object) -> None:
-    """In one step: else the bot can send a home in between that fitted only the old settings."""
     for name, value in values.items():
         setattr(person, name, value)
-    with transaction.atomic():
+    with judging_after(person):
         person.save(update_fields=list(values))
+
+
+@contextmanager
+def judging_after(person: Person) -> Iterator[None]:
+    """In one step: else the bot can send a home in between that fitted only the old settings."""
+    with transaction.atomic():
+        yield
         person.refresh_from_db()
         rejudge(person)
 

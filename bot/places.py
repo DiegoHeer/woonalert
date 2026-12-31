@@ -1,22 +1,26 @@
 """The part of the chat about important places. Its texts are HTML, and a place can have any name."""
 
+import re
 from html import escape
 
-from django.db import transaction
 from django.utils.translation import gettext as _
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 from bot.render import PLACE_ICONS, place_name
 from bot.screen import Screen, lines, rows
+from homes.checking import judging_after
 from people.addresses import AddressError, find, search
 from people.models import MOST_PLACES, Person, Place
 
 LIST = "places"
 ADDRESS = "place:"  # with the kind of place behind it
+LIMIT = "limit:"  # with the number of the place behind it
+LIMITS = range(1, 101)
+KILOMETRES = re.compile(r"([0-9]+)\s*(?:km)?", re.IGNORECASE)
 
 
 def is_asking(person: Person) -> bool:
-    return person.asking.startswith((LIST, ADDRESS))
+    return person.asking.startswith((LIST, ADDRESS, LIMIT))
 
 
 def is_asking_address(person: Person) -> bool:
@@ -26,6 +30,16 @@ def is_asking_address(person: Person) -> bool:
 def ask_again(person: Person) -> Screen:
     if is_asking_address(person):
         return ask_address(person, person.asking.removeprefix(ADDRESS))
+    if person.asking.startswith(LIMIT):
+        return ask_limit(person, person.asking.removeprefix(LIMIT))
+    return list_places(person)
+
+
+def typed(person: Person, text: str) -> Screen:
+    if is_asking_address(person):
+        return _search_address(person, text)
+    if person.asking.startswith(LIMIT):
+        return set_limit(person, person.asking.removeprefix(LIMIT), text)
     return list_places(person)
 
 
@@ -44,16 +58,13 @@ def list_places(person: Person, problem: str = "") -> Screen:
 def ask_address(person: Person, kind: str, problem: str = "") -> Screen:
     if kind not in Place.Kind.values:
         return list_places(person)
-    person.asking = ADDRESS + kind
-    person.save(update_fields=["asking"])
+    _ask(person, ADDRESS + kind)
     title = f"{PLACE_ICONS[kind]} <b>{place_name(kind, None)}</b>"
     text = _("Type the address or postcode. You can also send a location with 📎.")
     return Screen(lines(problem, f"{title}\n{text}"), InlineKeyboardMarkup([[_button(_("Back"), "places")]]))
 
 
-def typed_address(person: Person, text: str) -> Screen:
-    if not is_asking_address(person):
-        return list_places(person)
+def _search_address(person: Person, text: str) -> Screen:
     kind = person.asking.removeprefix(ADDRESS)
     try:
         found = search(text)
@@ -84,36 +95,78 @@ def save_location(person: Person, latitude: float, longitude: float, name: str) 
 
 def show_place(person: Person, pk: str) -> Screen:
     _wait_at_the_list(person)
-    title = next((_title(place, number) for place, number in person.numbered_places() if place.pk == int(pk)), None)
-    if not title:
+    found = _find(person, pk)
+    if not found:
         return list_places(person)
-    buttons = [_button(_("Remove place"), f"place_remove:{pk}")]
+    place, title = found
+    if place.limit is None:
+        limit, change = _("Homes too far away: always show"), _("Hide homes that are too far")
+    else:
+        limit = _("Homes further than %(limit)s km: hidden") % {"limit": place.limit}
+        change = _("Change the limit")
+    buttons = [_button(change, f"place_far:{pk}"), _button(_("Remove place"), f"place_remove:{pk}")]
     if person.places.count() < MOST_PLACES:
         buttons.append(_button(_("Add another"), LIST))
     buttons.append(_button(_("Done"), "places_done"))
-    return Screen(escape(title), InlineKeyboardMarkup(rows(buttons, 2)))
+    return Screen(f"{escape(title)}\n{limit}", InlineKeyboardMarkup(rows(buttons, 1)))
+
+
+def ask_limit(person: Person, pk: str, problem: str = "") -> Screen:
+    found = _find(person, pk)
+    if not found:
+        return list_places(person)
+    _ask(person, LIMIT + pk)
+    buttons = [_button(_("%(distance)s km") % {"distance": km}, f"place_limit:{pk}:{km}") for km in (5, 10, 20)]
+    buttons.append(_button(_("Always show"), f"place_limit:{pk}:"))
+    text = _(
+        "How many kilometres away is still OK? This is a straight line, so the trip is longer. Tap or type a number."
+    )
+    return Screen(lines(problem, escape(found[1]), text), InlineKeyboardMarkup(rows(buttons, 3)))
+
+
+def set_limit(person: Person, pk: str, raw: str) -> Screen:
+    typed_number = KILOMETRES.fullmatch(raw.strip())
+    limit = int(typed_number[1]) if typed_number else None
+    if raw and limit not in LIMITS:
+        return ask_limit(person, pk, _("Choose a whole number from 1 to 100."))
+    with judging_after(person):
+        person.places.filter(pk=pk).update(limit=limit)
+    return show_place(person, pk)
 
 
 def remove_place(person: Person, pk: str) -> Screen:
-    person.places.filter(pk=pk).delete()
+    with judging_after(person):
+        person.places.filter(pk=pk).delete()
     return list_places(person)
 
 
-@transaction.atomic
 def _save(person: Person, kind: str, name: str, latitude: float, longitude: float) -> Screen:
     if kind not in Place.Kind.values:
         return list_places(person)
     same = {"kind": kind, "latitude": latitude, "longitude": longitude}  # a double tap must not add it twice
-    place = person.places.filter(**same).first()
-    if not place and person.places.count() >= MOST_PLACES:
+    with judging_after(person):
+        place = person.places.filter(**same).first()
+        if not place and person.places.count() < MOST_PLACES:
+            place = person.places.create(**same, address=name[:200])
+    if not place:
         return list_places(person, _("You can save %(count)s places. Remove one first.") % {"count": MOST_PLACES})
-    place = place or person.places.create(**same, address=name[:200])
     return show_place(person, str(place.pk))
 
 
 def _wait_at_the_list(person: Person) -> None:
-    person.asking = "" if person.setup_done else LIST
+    _ask(person, "" if person.setup_done else LIST)
+
+
+def _ask(person: Person, what: str) -> None:
+    person.asking = what
     person.save(update_fields=["asking"])
+
+
+def _find(person: Person, pk: str) -> tuple[Place, str] | None:
+    """The place and its title, only when it belongs to this person."""
+    return next(
+        ((place, _title(place, number)) for place, number in person.numbered_places() if place.pk == int(pk)), None
+    )
 
 
 def _title(place: Place, number: int | None) -> str:
