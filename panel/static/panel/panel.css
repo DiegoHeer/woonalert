@@ -197,7 +197,7 @@ summary { width: fit-content; padding-block: 8px; color: var(--leaf); font-weigh
 .edit h2 { margin-bottom: 14px; }
 aside { display: grid; gap: 26px; }
 aside .btn { margin-top: 12px; }
-aside h3 + p { margin-top: 6px; }
+aside h3 + p, aside .place { margin-top: 6px; }
 .save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 14px; margin-bottom: -44px; padding-block: 13px; border-top: 1px solid var(--line); background: var(--paper); }
 .save p { flex: 1 1 200px; }
 

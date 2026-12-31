@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from tests.e2e.conftest import App, Browser, Chat, wait_until
@@ -76,7 +78,7 @@ def test_many_quick_taps_save_one_place(app: App):
     chat, person = joined(app, 7109)
     for _ in range(6):
         chat.tap_without_waiting("place_pick:work:adr-2b8ff43ab15e2797010d826e22b3ff80")
-    assert wait_until(lambda: len(chat.received()) == 6, seconds=15)
+    assert wait_until(lambda: len(chat.replies()) == 6, seconds=15)
     assert app.shell(f"from people.models import Place; print(Place.objects.filter(person_id={person}).count())") == "1"
 
 
@@ -106,3 +108,44 @@ def test_a_typed_address_is_not_in_the_logs(app: App):
     logs = app.logs()
     assert "The address search failed: HTTPStatusError" in logs
     assert "Geheimstraat" not in logs
+
+
+def test_a_limit_hides_a_home_and_removing_it_sends_the_home(app: App):
+    chat, person = joined(app, 7110)
+    unfinished = "update(setup_done=False, asking='places')"
+    app.shell(f"from people.models import Person; Person.objects.filter(pk={person}).{unfinished}")
+    add_work(chat)
+    limit = next(data for data in chat.buttons() if data.startswith("place_far:")).replace("place_far", "place_limit")
+    chat.tap(f"{limit}:1")
+    assert "Done" in chat.tap("places_done")
+    app.manage("check_sites")
+    time.sleep(6)  # three delivery rounds
+    assert not any(HOME in text for text in chat.received())
+
+    app.restart()
+    browser = Browser()
+    browser.sign_in("admin@example.com")
+    assert "Homes further than 1 km are hidden." in browser.get(f"/people/{person}/").text
+    page = browser.get(f"/homes/?person={person}&q=mathenesserdijk").text
+    assert "Work is 3.4 km away. The limit is 1 km." in page
+
+    chat.tap(f"{limit}:")
+    assert "💼 Work 3.3 km" in alert(chat)
+
+
+def test_unknown_distance_is_sent_with_a_warning(app: App):
+    chat, person = joined(app, 7111)
+    app.shell(
+        f"from people.models import Place; Place.objects.create(person_id={person}, kind='work', "
+        "latitude=51.92, longitude=4.48, limit=1)"
+    )
+    app.shell(
+        "from homes.models import Home; Home.objects.create(site='test', external_id='1', address='Nergens 1', "
+        "place='Rotterdam', municipality='Rotterdam', rent=500, bedrooms=2, allocation='lottery', "
+        "url='https://example.com')"
+    )
+    chat.tap("set:people:1")  # the homes are judged again
+    assert wait_until(lambda: any("Nergens 1" in text for text in chat.received()), seconds=15)
+    message = next(text for text in chat.received() if "Nergens 1" in text)
+    assert "📍 Distance unknown" in message
+    assert "⚠️ I do not know how far" in message

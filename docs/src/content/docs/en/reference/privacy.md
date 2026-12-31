@@ -12,7 +12,7 @@ For each person:
 
 - the name that the admin gave, the language and the number of the Telegram chat
 - the settings: towns, highest rent, bedrooms, household, children, income and birth year
-- the important places: what it is, the address or the name, and the point on the map
+- the important places: what it is, the address or the name, the point on the map, and the limit
 - the homes that were compared with these settings, and the answers "I applied" and "Not for me"
 
 For each admin: the details that the login server sends, such as the e-mail address, name, user name, picture address and

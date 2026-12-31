@@ -50,6 +50,8 @@ TEXTS = {
     "rent": gettext_noop("The rent of %(rent)s is above the maximum of %(max)s."),
     "bedrooms": gettext_noop("Too few bedrooms: %(bedrooms)s."),
     "large_family": gettext_noop("Only for large families: %(min)s people or more."),
+    "too_far": gettext_noop("%(place)s is %(distance)s km away. The limit is %(limit)s km."),
+    "unknown_distance": gettext_noop("I do not know how far this home is from your places."),
     "unknown_place": gettext_noop("I do not know which municipality %(place)s is in."),
     "unknown_rent": gettext_noop("The site does not give the basic rent."),
     "unknown_bedrooms": gettext_noop("The site does not give the number of bedrooms."),
@@ -78,6 +80,10 @@ def describe(note: Note) -> str:
         return _(UNSURE_PRIORITIES[note.values["what"]])
     if note.code in GROUPED:
         return _(TEXTS[note.code]) % {"who": _who(note)}
+    if note.code == "too_far":
+        place = place_name(note.values["kind"], note.values["number"])
+        distance = number_format(note.values["distance"], decimal_pos=1)
+        return _(TEXTS[note.code]) % {"place": place, "distance": distance, "limit": note.values["limit"]}
     values = {name: euros(value) if note.code == "rent" else value for name, value in note.values.items()}
     return _(TEXTS[note.code]) % values
 

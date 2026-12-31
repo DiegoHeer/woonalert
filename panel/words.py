@@ -9,7 +9,7 @@ from django.utils.text import get_text_list
 from bot.render import describe, euros, place_name
 from homes.models import Home, Match
 from homes.rules import Note
-from people.models import Person
+from people.models import Person, Place
 from sites.registry import READERS
 
 MOST_TOWNS = 4
@@ -88,9 +88,12 @@ def looks_for(person: Person) -> str:
 
 
 def places(person: Person) -> list[str]:
-    return [
-        f"{place_name(place.kind, number)}: {place.address or 'Location'}" for place, number in person.numbered_places()
-    ]
+    return [_place(place, number) for place, number in person.numbered_places()]
+
+
+def _place(place: Place, number: int | None) -> str:
+    text = f"{place_name(place.kind, number)}: {place.address or 'Location'}"
+    return text if place.limit is None else f"{text}. Homes further than {place.limit} km are hidden."
 
 
 def _towns(towns: list[str]) -> str:

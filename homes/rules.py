@@ -3,11 +3,13 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum, auto
+from math import ceil
 from typing import Any
 
 from django.utils import timezone
 
 from homes.conditions import read_condition
+from homes.distance import Point, kilometres
 from sites.base import HomeData, Rule
 
 LARGE_FAMILY = 5
@@ -20,6 +22,16 @@ class Outcome(Enum):
 
 
 @dataclass(frozen=True)
+class PlaceLimit:
+    """How many kilometres a home may be from a place of the person."""
+
+    kind: str
+    number: int | None
+    point: Point
+    limit: int
+
+
+@dataclass(frozen=True)
 class Preferences:
     municipalities: frozenset[str]
     max_rent: Decimal | None
@@ -28,6 +40,7 @@ class Preferences:
     people: int
     children: int
     birth_year: int | None
+    places: tuple[PlaceLimit, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -65,6 +78,7 @@ def judge(home: HomeData, person: Preferences, now: datetime) -> Verdict:
         _rent(home, person),
         _bedrooms(home, person),
         _groups(home, person),
+        _places(home, person),
         evaluate({"min_age": home.min_age, "max_age": home.max_age}, facts),
         evaluate(home.requirements, facts),
     ]
@@ -186,6 +200,23 @@ def _groups(home: HomeData, person: Preferences) -> Answer:
         return Answer(Outcome.FAIL, (Note("large_family", {"min": LARGE_FAMILY}),))
     unknown = tuple(Note("unknown_group", {"group": group}) for group in home.other_groups)
     return Answer(Outcome.UNKNOWN, unknown) if unknown else PASS
+
+
+def _places(home: HomeData, person: Preferences) -> Answer:
+    if not person.places:
+        return PASS
+    if home.latitude is None or home.longitude is None:
+        return Answer(Outcome.UNKNOWN, (Note("unknown_distance"),))
+    point = home.latitude, home.longitude
+    return _all(_place_limit(place, kilometres(place.point, point)) for place in person.places)
+
+
+def _place_limit(place: PlaceLimit, distance: float) -> Answer:
+    if distance <= place.limit:
+        return PASS
+    shown = ceil(distance * 10) / 10  # rounded up, else 10.04 km reads as inside a limit of 10 km
+    values = {"kind": place.kind, "number": place.number, "distance": shown, "limit": place.limit}
+    return Answer(Outcome.FAIL, (Note("too_far", values),))
 
 
 def _notes(answers: Iterable[Answer], outcome: Outcome) -> list[Note]:

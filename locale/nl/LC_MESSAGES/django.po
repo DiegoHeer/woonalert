@@ -87,6 +87,19 @@ msgstr "Welke klopt?"
 msgid "First tap what it is."
 msgstr "Tik eerst aan wat het is."
 
+msgid "Homes too far away: always show"
+msgstr "Woningen die te ver weg zijn: altijd tonen"
+
+msgid "Hide homes that are too far"
+msgstr "Verberg woningen die te ver zijn"
+
+#, python-format
+msgid "Homes further than %(limit)s km: hidden"
+msgstr "Woningen verder dan %(limit)s km: verborgen"
+
+msgid "Change the limit"
+msgstr "Wijzig de grens"
+
 msgid "Remove place"
 msgstr "Plek verwijderen"
 
@@ -94,11 +107,24 @@ msgid "Add another"
 msgstr "Nog een toevoegen"
 
 #, python-format
+msgid "%(distance)s km"
+msgstr "%(distance)s km"
+
+msgid "Always show"
+msgstr "Altijd tonen"
+
+msgid "How many kilometres away is still OK? This is a straight line, so the trip is longer. Tap or type a number."
+msgstr "Hoeveel kilometer ver is nog goed? Dit is een rechte lijn, dus de reis is langer. Tik op een getal of typ er een."
+
+#, python-format
 msgid "You can save %(count)s places. Remove one first."
 msgstr "Je kunt %(count)s plekken bewaren. Verwijder er eerst een."
 
 msgid "Location"
 msgstr "Locatie"
+
+msgid "Choose a whole number from 1 to 100."
+msgstr "Kies een heel getal van 1 tot en met 100."
 
 msgid "I cannot search for addresses now. Send a location, or try again later."
 msgstr "Ik kan nu geen adressen zoeken. Stuur een locatie, of probeer het later opnieuw."
@@ -175,6 +201,13 @@ msgid "Only for large families: %(min)s people or more."
 msgstr "Alleen voor grote gezinnen: %(min)s personen of meer."
 
 #, python-format
+msgid "%(place)s is %(distance)s km away. The limit is %(limit)s km."
+msgstr "%(place)s is %(distance)s km ver. De grens is %(limit)s km."
+
+msgid "I do not know how far this home is from your places."
+msgstr "Ik weet niet hoe ver deze woning van je plekken is."
+
+#, python-format
 msgid "I do not know which municipality %(place)s is in."
 msgstr "Ik weet niet in welke gemeente %(place)s ligt."
 
@@ -243,10 +276,6 @@ msgstr "€ %(amount)s"
 
 msgid "Distance unknown"
 msgstr "Afstand onbekend"
-
-#, python-format
-msgid "%(distance)s km"
-msgstr "%(distance)s km"
 
 msgid "lower chance"
 msgstr "minder kans"
