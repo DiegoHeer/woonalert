@@ -20,7 +20,7 @@ pytestmark = pytest.mark.django_db
 
 def run_delivery() -> None:
     async def run() -> None:
-        app = build_app()
+        app = build_app("1:test")
         await app.initialize()
         await deliver(app.bot)
         await app.shutdown()

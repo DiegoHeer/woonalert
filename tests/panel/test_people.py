@@ -262,7 +262,7 @@ def test_link_is_not_shown_on_the_page_of_another_person(telegram, panel):
 
 
 def test_link_without_a_bot_name(panel, monkeypatch):
-    monkeypatch.setattr("people.models.env.telegram_bot_name", "")
+    monkeypatch.setattr("bot.account.env.telegram_bot_name", "")
     page = text_of(panel.post("/people/new/", {"name": "Anna", "language": "en"}, follow=True))
     assert "Set TELEGRAM_BOT_NAME" in page and Person.objects.exists()
 

@@ -1,11 +1,11 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from django.core.exceptions import ImproperlyConfigured
 from loguru import logger
 
 from config.env import env
 from config.logs import write_log
+from config.secret_key import own_secret_key
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_PATH = BASE_DIR / env.database_path
@@ -13,9 +13,7 @@ DATA_DIR = DATABASE_PATH.parent
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DEBUG = env.debug
-SECRET_KEY = env.django_secret_key or ("insecure-development-key" if DEBUG else "")
-if not SECRET_KEY:
-    raise ImproperlyConfigured("Set DJANGO_SECRET_KEY")
+SECRET_KEY = env.django_secret_key or ("insecure-development-key" if DEBUG else own_secret_key(DATA_DIR))
 
 # localhost stays allowed for the container's own health check.
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", urlsplit(env.app_url).hostname or ""]

@@ -3,6 +3,7 @@ from bisect import bisect_right
 from django import template
 
 from bot.render import facts
+from config.env import env
 from panel import words
 
 HEAT_FROM = [1, 3, 6, 10]  # the legend in today.html says the same
@@ -22,6 +23,11 @@ register.filter("places", words.places)
 register.filter("site_name", words.site_name)
 register.filter("short_site_name", words.short_site_name)
 register.filter("total", lambda counts: sum(counts))
+
+
+@register.simple_tag
+def bot_is_in_settings() -> bool:
+    return bool(env.telegram_bot_token)
 
 
 @register.filter

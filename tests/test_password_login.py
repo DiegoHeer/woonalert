@@ -22,6 +22,7 @@ def new_install(monkeypatch, settings) -> None:
     monkeypatch.setattr(env, "oidc_server_url", "")
     monkeypatch.setattr(env, "oidc_client_id", "")
     monkeypatch.setattr(env, "app_url", "http://localhost:8000")
+    monkeypatch.setattr(env, "telegram_bot_token", "1:test")
     cache.clear()
 
 

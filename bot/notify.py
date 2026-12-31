@@ -1,9 +1,9 @@
-from asgiref.sync import async_to_sync
+from asgiref.sync import async_to_sync, sync_to_async
 from loguru import logger
 from telegram import Bot
 from telegram.error import TelegramError
 
-from config.env import env
+from bot.account import account, new_client
 
 
 async def try_to_send(bot: Bot, chat_id: int, text: str) -> bool:
@@ -18,8 +18,11 @@ async def try_to_send(bot: Bot, chat_id: int, text: str) -> bool:
 @async_to_sync
 async def send_text(chat_id: int, text: str) -> bool:
     """Send one message from outside the bot process."""
+    sender = await sync_to_async(account)()
+    if sender is None:
+        return False
     try:
-        async with Bot(env.telegram_bot_token, base_url=f"{env.telegram_api_url}/bot") as bot:
+        async with new_client(sender.token) as bot:
             return await try_to_send(bot, chat_id, text)
     except TelegramError as error:
         logger.warning("Could not reach Telegram: {}", error)

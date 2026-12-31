@@ -1,4 +1,4 @@
-{% extends "panel/plain.html" %}{% load static %}
+{% extends "panel/plain.html" %}{% load static panel %}
 {% block body %}
   <header class="top">
     <div class="wide">
@@ -7,6 +7,7 @@
         <a href="{% url 'today' %}"{% if page == "today" %} aria-current="page"{% endif %}>Today</a>
         <a href="{% url 'people' %}"{% if page == "people" %} aria-current="page"{% endif %}>People</a>
         <a href="{% url 'homes' %}"{% if page == "homes" %} aria-current="page"{% endif %}>Homes</a>
+        {% bot_is_in_settings as in_settings %}{% if not in_settings %}<a href="{% url 'telegram' %}"{% if page == "telegram" %} aria-current="page"{% endif %}>Bot</a>{% endif %}
       </nav>
       <form method="post" action="{% url 'log_out' %}">{% csrf_token %}<button>Log out</button></form>
     </div>
