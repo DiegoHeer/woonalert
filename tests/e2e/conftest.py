@@ -74,8 +74,8 @@ class Chat:
         return [call["text"] for call in self._calls()]
 
     def buttons(self) -> dict[str, str]:
-        """The buttons under the last message, by what they do."""
-        rows = json.loads(self._calls()[-1].get("reply_markup", "{}")).get("inline_keyboard", [])
+        """The buttons under the last answer, by what they do."""
+        rows = json.loads(self._replies()[-1].get("reply_markup", "{}")).get("inline_keyboard", [])
         return {button.get("callback_data", button.get("url")): button["text"] for row in rows for button in row}
 
     def _calls(self) -> list[dict]:
@@ -97,10 +97,14 @@ class Chat:
         urlopen(Request(self.server + "update", data=update))
 
     def _act(self, content: dict) -> str:
-        before = len(self.received())
+        before = len(self._replies())
         self._push(content)
-        assert wait_until(lambda: len(self.received()) > before, seconds=15)
-        return self.received()[-1]
+        assert wait_until(lambda: len(self._replies()) > before, seconds=15)
+        return self._replies()[-1]["text"]
+
+    def _replies(self) -> list[dict]:
+        """A message about a home can arrive at any moment, also between a question and its answer."""
+        return [call for call in self._calls() if not call["text"].startswith("🏠 <b>")]
 
     def _user(self) -> dict:
         return {"id": self.chat_id, "is_bot": False, "first_name": "Test"}
