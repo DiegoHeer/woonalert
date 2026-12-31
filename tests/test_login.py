@@ -99,7 +99,7 @@ def test_password_login_works_for_development_without_pocket_id(client, settings
 
 def test_accounts_cannot_be_changed_in_the_panel(client):
     sign_in(client)
-    assert client.get("/auth/user/").status_code == 404
+    assert client.get("/old/auth/user/").status_code == 404
 
 
 def test_removed_admin_is_out_within_half_a_day(client):

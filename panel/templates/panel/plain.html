@@ -1,0 +1,17 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{% endblock %} | Woonalert</title>
+  <link rel="icon" href="{% static 'icon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'panel/panel.css' %}">
+</head>
+<body>{% block body %}
+  <main class="plain">
+    <img src="{% static 'icon.svg' %}" alt="" width="72" height="72">
+    {% block content %}{% endblock %}
+  </main>
+{% endblock %}</body>
+</html>

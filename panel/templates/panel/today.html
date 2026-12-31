@@ -1,0 +1,50 @@
+{% extends "panel/base.html" %}{% load panel %}
+{% block title %}Today{% endblock %}
+{% block band %}
+<section class="band">
+  <div class="wide">
+    <div class="head">
+      <div><h1>{{ title }}</h1>{% for line in status %}<p class="soft">{{ line }}</p>{% endfor %}</div>
+      {% include "panel/_arrows.html" with before=day.before after=day.after now=day.short unit="day" %}
+    </div>
+    <div class="site times" aria-hidden="true">
+      <div class="windows">{% for window in sites.0.windows %}<span>{{ window.starts|date:"H:i" }}</span>{% endfor %}</div>
+    </div>
+    {% for site in sites %}
+      <div class="site">
+        <div><h2>{{ site.reader.name }}</h2><p class="small soft">{{ site.online }} home{{ site.online|pluralize }} online</p></div>
+        <div class="windows">{% for window in site.windows %}{% with number=forloop.counter|stringformat:"d" %}{% with id=site.reader.code|add:"-"|add:number %}{% include "panel/_window.html" %}{% endwith %}{% endwith %}{% endfor %}</div>
+        {% if day.is_today %}<form method="post" action="{% url 'check_now' site.reader.code %}">{% csrf_token %}<button class="btn second">Check now</button></form>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<section>
+  <div class="head">
+    <h2>Homes sent per person</h2>
+    {% if day.is_today %}{% include "panel/_arrows.html" with before=day.week_before after=day.week_after now="Last 7 days" unit="week" %}{% else %}{% include "panel/_arrows.html" with before=day.week_before after=day.week_after now="7 days to "|add:day.short unit="week" %}{% endif %}
+  </div>
+  {% if weeks %}
+  <table>
+    <thead><tr><th scope="col"><span class="hidden">Person and site</span></th>{% for date in days %}<th scope="col">{% if date == day.now.date %}Today{% else %}{{ date|date:"D" }}<br>{{ date|date:"j" }}{% endif %}</th>{% endfor %}<th scope="col">Total</th></tr></thead>
+    {% for week in weeks %}
+      <tbody>
+        <tr class="person"><th scope="rowgroup" colspan="8">{{ week.person }}</th><td>{{ week.total }}</td></tr>
+        {% if week.total %}{% for code, counts in week.sites.items %}
+          <tr class="per-site"><th scope="row">{{ code|short_site_name }}</th>
+            {% for date, count in days|pairs:counts %}<td>{% if count %}<a class="heat-{{ count|heat }}" href="{% url 'homes' %}?person={{ week.person.pk }}&amp;day={{ date|date:'Y-m-d' }}&amp;site={{ code }}&amp;result=sent">{{ count }}</a>{% else %}<span class="heat-0">0</span>{% endif %}</td>{% endfor %}
+            <td>{{ counts|total }}</td></tr>
+        {% endfor %}{% endif %}
+      </tbody>
+    {% endfor %}
+  </table>
+  <p class="legend">Homes on one day <span><i class="heat-0"></i>0</span> <span><i class="heat-1"></i>1–2</span> <span><i class="heat-2"></i>3–5</span> <span><i class="heat-3"></i>6–9</span> <span><i class="heat-4"></i>10 or more</span></p>
+  {% else %}<p class="soft">Nobody can get homes yet. <a href="{% url 'people' %}">Add a person</a>, or look who did not finish the setup.</p>{% endif %}
+</section>
+<section>
+  <div class="head"><h2>Last homes sent</h2><a class="btn quiet" href="{% url 'homes' %}">See all homes</a></div>
+  {% for home in homes %}{% include "panel/_home.html" %}{% empty %}<p class="soft">No homes were sent yet.</p>{% endfor %}
+</section>
+{% endblock %}

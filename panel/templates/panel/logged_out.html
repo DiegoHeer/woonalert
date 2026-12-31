@@ -1,0 +1,6 @@
+{% extends "panel/plain.html" %}
+{% block title %}Logged out{% endblock %}
+{% block content %}
+  <h1>You are logged out</h1>
+  <a class="btn main" href="{% url 'login' %}">Log in</a>
+{% endblock %}

@@ -3,8 +3,8 @@ from django.http import HttpRequest
 from unfold.admin import ModelAdmin
 from unfold.decorators import display
 
-from homes import dashboard
 from homes.models import Home, Match, SiteCheck
+from panel import words
 
 
 class ReadOnlyAdmin(ModelAdmin):
@@ -27,7 +27,7 @@ class HomeAdmin(ReadOnlyAdmin):
 
     @display(description="site", ordering="site")
     def site_name(self, home: Home) -> str:
-        return dashboard.site_name(home.site)
+        return words.site_name(home.site)
 
 
 @admin.register(Match)
@@ -41,15 +41,15 @@ class MatchAdmin(ReadOnlyAdmin):
 
     @display(description="site", ordering="home__site")
     def site_name(self, match: Match) -> str:
-        return dashboard.site_name(match.home.site)
+        return words.site_name(match.home.site)
 
     @display(description="result", ordering="sent_at")
     def result(self, match: Match) -> str:
-        return dashboard.result(match)
+        return words.result(match)
 
     @display(description="remarks")
     def remarks(self, match: Match) -> str:
-        return dashboard.in_words(match.warnings)
+        return words.in_words(match.warnings)
 
 
 @admin.register(SiteCheck)
@@ -60,4 +60,4 @@ class SiteCheckAdmin(ReadOnlyAdmin):
 
     @display(description="site", ordering="site")
     def site_name(self, check: SiteCheck) -> str:
-        return dashboard.site_name(check.site)
+        return words.site_name(check.site)

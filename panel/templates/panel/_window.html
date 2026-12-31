@@ -1,0 +1,15 @@
+{% with time=window.starts|date:"H:i" %}
+{% if window.checks %}
+  <button class="window {{ window.state }}" popovertarget="{{ id }}" aria-label="{{ time }}: {% if window.sent %}{{ window.sent }} sent{% endif %}{% if 'failed' in window.state %} check failed{% elif not window.sent %}nothing new{% endif %}">{% if window.sent %}{{ window.sent }}{% elif window.state == "failed" %}!{% endif %}</button>
+  <div class="checks" id="{{ id }}" popover>
+    <h3>{{ site.reader.name }}, {{ time }}</h3>
+    {% for check in window.checks %}
+      <p><b>{{ check.started_at|date:"H:i" }}</b>
+        {% if check.ok %}{{ check.home_count }} home{{ check.home_count|pluralize }} online{% if check.skipped_count %}, {{ check.skipped_count }} could not be read{% endif %}{% else %}<span class="bad">Failed: {{ check.error }}</span>{% endif %}</p>
+    {% endfor %}
+    <button class="btn second" popovertarget="{{ id }}" popovertargetaction="hide">Close</button>
+  </div>
+{% else %}
+  <span class="window {{ window.state }}" role="img" aria-label="{{ time }}: {% if window.sent %}{{ window.sent }} sent{% elif window.state == 'missed' %}no check{% else %}still to come{% endif %}">{% if window.sent %}{{ window.sent }}{% elif window.state == "missed" %}–{% endif %}</span>
+{% endif %}
+{% endwith %}

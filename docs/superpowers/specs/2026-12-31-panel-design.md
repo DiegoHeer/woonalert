@@ -90,13 +90,18 @@ read, and the full error. This works without JavaScript (`popover`).
 A window that ended a short time ago can still be waiting for its check. It becomes "no check" 5 minutes
 after its planned time.
 
-**Homes sent per person.** A table of the 7 days up to the chosen day. Per person one row with the
-total per day, and below it one row per site. The rows per site are left out when a person got nothing
-in these 7 days. Shown are people who can get homes now, and everybody who got a home in these days,
-as today. A number is a link to exactly those homes on the Homes page. The arrows move 7 days. On a
-narrow screen the table slides sideways, starts at the newest day, and the names stay in view.
+**Homes sent per person.** A table of the 7 days up to the chosen day. Per person one line with the name and
+the total, and below it one row per site, with a box for each day. A stronger yellow means more homes: 0,
+1–2, 3–5, 6–9, 10 or more. The steps are the same for every person and week, so they can be compared. The
+number is always in the box and a legend explains the colors. The rows per site are left out when a person
+got nothing in these 7 days. Shown are people who can get homes now, and everybody who got a home in these
+days, as today. A box is a link to exactly those homes on the Homes page. The arrows move 7 days. The table
+fits on a phone without sliding. Diego picked this after the first build; the mockup shows an older form.
 
-**Newest homes.** The 5 newest homes, in the same form as on the Homes page, and "See all homes".
+**Last homes sent.** The 5 homes that were sent last, and "See all homes". Each home has one sentence in
+place of a list of people: "Sent 12:00 to Anna, Bo and Femke." and, when there is one, the answer: "Bo
+applied. Anna said "Not for me"." Homes that fit nobody are only on the Homes page. Diego picked this after
+the first build; the mockup still shows the older list per person.
 
 ### People: `/people/`
 
@@ -134,9 +139,10 @@ gets nothing. The panel of today wrongly says "Gets homes".
 ### Homes: `/homes/`
 
 Newest first, 30 per page. Each home has its picture, address, basic rent, bedrooms, how it is given out,
-a link to the site, and "No longer online" when it is gone. Next to it, per person: "Sent 18:00" (with the
-day if it was not today) and the answer, "Not sent yet", "Not sent: the home is gone", or "Hidden:" and
-the reason. Warnings that the person got are also shown.
+a link to the site, and "No longer online" when it is gone. Below it, sentences and not a list per person:
+"Sent 18:00 to Anna and Bo." (with the day if it was not today) and the answers, "Fits Anna. Not sent yet.",
+"Fits Anna, but the home is gone.", or "Fits nobody." The reasons, grouped by reason, open with a click on
+"Why not?". Warnings that a person got are shown there too.
 
 Filters: a street or town, a person, a site, and All / Sent / Hidden. They are in the address of the
 page, so a link to a filter works. With a person chosen, Sent and Hidden are about that person, and only
@@ -165,7 +171,7 @@ not tell the housing site where the request comes from (`referrerpolicy="no-refe
 - A new Django app `panel/` with views, a form, templates, one CSS file, and the fonts. `homes/overview.py`
   stays the place that counts. `homes/dashboard.py`, `homes/admin.py`, `people/admin.py`,
   `templates/admin/`, django-unfold and `django.contrib.admin` go away.
-- JavaScript only for: copying the link, starting the table at the newest day, the drawing for a broken
+- JavaScript only for: copying the link, the drawing for a broken
   picture, and the warning about lost changes. Without it, all pages still work.
 - No change in the database.
 
