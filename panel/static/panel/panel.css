@@ -202,8 +202,8 @@ aside h3 + p { margin-top: 6px; }
 .save p { flex: 1 1 200px; }
 
 /* Pages without the bar */
-.plain { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 18px; padding: 24px; }
-.plain form { display: grid; gap: 16px; width: min(320px, 100%); }
+.plain { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; }
+.plain form { display: grid; gap: 16px; width: min(320px, 100%); text-align: left; }
 
 @media (max-width: 900px) {
   .filter { grid-template-columns: 1fr 1fr; }
