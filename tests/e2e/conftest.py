@@ -40,10 +40,6 @@ class App:
     def restart_count(self) -> int:
         return int(self._inspect("{{.RestartCount}}"))
 
-    def logs(self) -> str:
-        """Everything the app wrote, on both streams."""
-        return _run(*COMPOSE, "logs", "--no-color", "app")
-
     def wait_healthy(self, seconds: int = 60) -> bool:
         return wait_until(lambda: self._inspect("{{.State.Health.Status}}") == "healthy", seconds)
 
