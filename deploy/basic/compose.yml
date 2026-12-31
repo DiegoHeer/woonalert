@@ -1,0 +1,34 @@
+# Woonalert, for behind your own reverse proxy with HTTPS.
+# Copy this file into a new folder and change the values under `environment`.
+# Put the secrets in a `.env` file next to this file, in single quotes:
+#   DJANGO_SECRET_KEY='<a long random text, for example from: openssl rand -hex 32>'
+#   TELEGRAM_BOT_TOKEN='<the token from @BotFather>'
+#   OIDC_CLIENT_SECRET='<the client secret from your login server>'
+# Then run `docker compose up -d`. The data lives in the Docker volume `woonalert-data`.
+
+services:
+  woonalert:
+    image: ghcr.io/diegoheer/woonalert:latest
+    restart: unless-stopped
+    ports:
+      # Only this computer can reach it. Is your proxy on another computer? Remove `127.0.0.1:`.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - woonalert-data:/data
+    environment:
+      APP_URL: https://woonalert.example.com
+      ADMIN_EMAILS: you@example.com
+      TELEGRAM_BOT_NAME: your_bot
+      OIDC_SERVER_URL: https://login.example.com
+      OIDC_CLIENT_ID: woonalert
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in .env}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET in .env}
+      # Optional: the Telegram chat that hears when a housing site fails twice in a row.
+      # ADMIN_CHAT_ID: 123456789
+      # Optional: DEBUG shows more in the logs.
+      # LOG_LEVEL: DEBUG
+
+volumes:
+  woonalert-data:
+    name: woonalert-data

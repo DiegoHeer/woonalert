@@ -16,21 +16,17 @@ those passwords.
 You need Docker, a bot from [@BotFather](https://t.me/BotFather), and an OpenID Connect login server such
 as [Pocket ID](https://pocket-id.org).
 
-```yaml
-services:
-  woonalert:
-    image: ghcr.io/diegoheer/woonalert:0.1.1
-    restart: unless-stopped
-    env_file: .env
-    ports: ["127.0.0.1:8000:8000"]
-    volumes: ["./data:/data"]
-```
+In a new folder, download [`deploy/basic/compose.yml`](deploy/basic/compose.yml) and change the values in it. The
+top of the file says which secrets go in `.env`. Then run `docker compose up -d`.
 
-Put a reverse proxy with HTTPS in front of it, such as Traefik or Caddy. The proxy must pass on `Host` and
+Put a reverse proxy with HTTPS in front of it, such as Traefik or Caddy. No proxy yet?
+[`deploy/caddy/`](deploy/caddy/) has a setup with Caddy. The proxy must pass on `Host` and
 set `X-Forwarded-Proto`, else the login fails. The panel only answers on the address in `APP_URL`.
 
-The `data` folder must belong to user 1000. It holds the only database, so back it up. Stop the container
-before you copy the folder: a copy of a running database can miss the last changes.
+The Docker volume `woonalert-data` holds the only database, so back it up. Stop the container before you copy it: a
+copy of a running database can miss the last changes. Do you have an older
+install with a `data` folder? Keep `./data:/data` in your file, else woonalert starts with an empty database. That
+folder must belong to user 1000.
 
 | Setting | Meaning |
 |---|---|
@@ -76,8 +72,9 @@ then create a login with `DEBUG=true uv run python manage.py createsuperuser` an
 
 ### Release
 
-Set the version in `pyproject.toml` and merge that to `main`. Then push the same version as a tag, such as
-`v0.1.0`. GitHub runs all checks and publishes the image.
+Merge the open release PR. [release-please](https://github.com/googleapis/release-please) keeps it up to date from the
+commit messages: `feat:` raises the middle number, `fix:` the last one. The merge makes the tag, and GitHub then runs all
+checks and publishes the image for amd64 and arm64.
 
 ## Contributing
 

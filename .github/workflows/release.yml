@@ -2,9 +2,12 @@ name: Release
 on:
   push: {tags: ["v[0-9]+.[0-9]+.[0-9]+"]}
 permissions: {contents: read}
+concurrency: {group: release}
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      newest: ${{ steps.newest.outputs.tag }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {fetch-depth: 0, persist-credentials: false}
@@ -13,29 +16,55 @@ jobs:
         run: |
           test "$GITHUB_REF_NAME" = "v$(uv version --short)"
           git merge-base --is-ancestor HEAD origin/main
+      - id: newest
+        run: echo "tag=$(git tag --list 'v*' --sort=-version:refname | head -1)" >> "$GITHUB_OUTPUT"
       - run: sudo apt-get update && sudo apt-get install -y gettext
       - run: uv sync --locked
       - run: make lint
       - run: make test
+
+  image:
+    strategy:
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-latest}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - run: uv sync --locked
       - run: make verify
-      - run: docker save woonalert:e2e | gzip > image.tar.gz
+      - run: docker save woonalert:e2e | gzip > image-${{ matrix.arch }}.tar.gz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with: {name: image, path: image.tar.gz, retention-days: 1}
+        with: {name: "image-${{ matrix.arch }}", path: "image-${{ matrix.arch }}.tar.gz", retention-days: 1}
 
   # Only this job may publish, and it runs no code from the project.
   publish:
-    needs: check
+    needs: [check, image]
     runs-on: ubuntu-latest
     permissions: {packages: write}
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with: {name: image}
-      - name: Publish the image that passed the checks
+        with: {pattern: "image-*", merge-multiple: true}
+      - name: Publish the images that passed the checks as one image
         env:
           IMAGE: ghcr.io/diegoheer/woonalert
           TOKEN: ${{ github.token }}
+          NEWEST: ${{ needs.check.outputs.newest }}
         run: |
-          docker load --input image.tar.gz
+          version="${GITHUB_REF_NAME#v}"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker tag woonalert:e2e "$IMAGE:${GITHUB_REF_NAME#v}"
-          docker push "$IMAGE:${GITHUB_REF_NAME#v}"
+          for arch in amd64 arm64; do
+            docker load --input "image-$arch.tar.gz"
+            test "$(docker image inspect --format '{{.Architecture}}' woonalert:e2e)" = "$arch"
+            docker tag woonalert:e2e "$IMAGE:$version-$arch"
+            docker push "$IMAGE:$version-$arch"
+          done
+          tags=(-t "$IMAGE:$version")
+          # A second run of an old release must not take these tags back.
+          if [ "$GITHUB_REF_NAME" = "$NEWEST" ]; then tags+=(-t "$IMAGE:${version%.*}" -t "$IMAGE:latest"); fi
+          docker buildx imagetools create \
+            --annotation "index:org.opencontainers.image.source=https://github.com/DiegoHeer/woonalert" \
+            "${tags[@]}" "$IMAGE:$version-amd64" "$IMAGE:$version-arm64"
