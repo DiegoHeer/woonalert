@@ -34,5 +34,5 @@ After the last question, the bot first sends the homes that are online now.
 
 ## The DirectKans reminder
 
-DirectKans homes appear at 20:00, and you must react before 20:15. The bot sends a reminder at 19:55 each day. You can
-turn it off in `/settings`.
+DirectKans homes appear at Woonnet Rijnmond at 20:00, and you must react before 20:15. Did you choose a town of Woonnet
+Rijnmond? Then the bot sends a reminder at 19:55 each day. You can turn it off in `/settings`.

@@ -14,7 +14,8 @@ For each person:
 - the settings: towns, highest rent, bedrooms, household, children, income and birth year
 - the homes that were compared with these settings, and the answers "I applied" and "Not for me"
 
-For each admin: the e-mail address and name from the login server.
+For each admin: the details that the login server sends, such as the e-mail address, name, user name, picture address and
+groups.
 
 For each home: what the housing site shows in public.
 
@@ -27,6 +28,7 @@ safe.
   the setup.
 - **Telegram** carries the messages. Chats with bots have no end-to-end encryption, so Telegram can read them.
 - **The housing sites** see that your computer asks for the list of homes. They do not see for whom.
+  The panel loads the pictures of homes from them, so they also see the IP address of an admin who opens the panel.
 
 The pictures in the messages come from the housing sites, through Telegram.
 

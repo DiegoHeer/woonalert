@@ -21,8 +21,12 @@ Woonalert is `healthy` when both the panel and the bot work. The address `/healt
 docker compose exec woonalert python -c "import httpx; print(httpx.get('http://localhost:8000/healthz').text)"
 ```
 
-`"bot": false` means that the bot did not show a sign of life for five minutes. The usual cause is a wrong
-`TELEGRAM_BOT_TOKEN`, or no internet.
+`"bot": false` means that the bot did not show a sign of life for five minutes. The usual cause is no internet.
+
+## The container keeps restarting
+
+Read the logs. `Telegram refused TELEGRAM_BOT_TOKEN` means that the token in `.env` is wrong. Correct it and run
+`docker compose up -d`.
 
 ## The panel shows "Bad Request (400)"
 

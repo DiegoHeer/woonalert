@@ -31,7 +31,7 @@ This replaces everything in the volume. Change the date in the command to that o
 docker compose stop woonalert
 docker run --rm -v woonalert-data:/data -v "$PWD":/backup:ro,z alpine:3.22 sh -c \
   'tar -tzf /backup/woonalert-2026-12-31.tar.gz >/dev/null && rm -rf /data/* && tar -xzf /backup/woonalert-2026-12-31.tar.gz -C /data'
-docker compose start woonalert
+docker compose up -d
 ```
 
 ## Upgrade
@@ -47,11 +47,20 @@ docker compose start woonalert
 
 4. After about half a minute, `docker compose ps` must show `healthy`.
 
-Woonalert changes its database to the new version by itself. An older version may not understand the changed database, so
-to go back, use the older image **and** the backup from before the upgrade.
-
 `latest` in `compose.yml` always gets the newest version. To choose the moment yourself, use a version number from the
-release notes instead.
+release notes instead, without the `v`:
+
+```yaml
+image: ghcr.io/diegoheer/woonalert:0.2.0
+```
+
+## Go back to an older version
+
+Woonalert changes its database to the new version by itself. An older version may not understand the changed database, so
+you need the backup from before the upgrade.
+
+1. Put the older version number in the `image` line of `compose.yml`.
+2. Follow [Restore](#restore) with that backup.
 
 ## An older install with a `data` folder
 

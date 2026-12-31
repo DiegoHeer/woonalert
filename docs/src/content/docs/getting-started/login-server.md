@@ -47,5 +47,6 @@ admins change addresses there, or let the login server check a new address first
 
 ## Remove an admin
 
-Take the address out of `ADMIN_EMAILS` and run `docker compose up -d`. A person who is logged in at that moment keeps
-access until their login ends, at most 12 hours later.
+1. Take the address out of `ADMIN_EMAILS`.
+2. Put a new `DJANGO_SECRET_KEY` in `.env`. This logs everyone out. Without it, a person who is logged in can keep access.
+3. Run `docker compose up -d`.

@@ -12,7 +12,10 @@ This guide follows the documentation of Authelia. Nobody has tested it by hand w
 Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose).
 :::
 
-1. Make a client secret and its digest (a scrambled copy). Authelia keeps only the digest:
+1. Is OpenID Connect not on in Authelia yet? Set it up first. It needs at least an `hmac_secret` and a key in `jwks`. See
+   [the Authelia documentation](https://www.authelia.com/configuration/identity-providers/openid-connect/provider/).
+
+2. Make a client secret and its digest (a scrambled copy). Authelia keeps only the digest:
 
    ```bash
    docker run --rm authelia/authelia:latest authelia crypto hash generate pbkdf2 \
@@ -21,7 +24,7 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
 
    The random password is for woonalert. The digest is for Authelia.
 
-2. Add a client to the Authelia configuration, under `identity_providers.oidc.clients`:
+3. Add a client to the Authelia configuration, under `identity_providers.oidc.clients`:
 
    ```yaml
    - client_id: 'woonalert'
@@ -42,8 +45,8 @@ Please [open an issue](https://github.com/DiegoHeer/woonalert/issues/new/choose)
 
    Keep `client_secret_post`. Woonalert sends the secret that way.
 
-3. Restart Authelia.
-4. In `compose.yml`:
+4. Restart Authelia.
+5. In `compose.yml`:
 
    ```yaml
    OIDC_SERVER_URL: https://auth.example.com

@@ -32,8 +32,12 @@ Use `deploy/basic/compose.yml`, and send the requests to port `8000`. The proxy 
 - pass on the `Host` header. The panel only answers to the name in `APP_URL`.
 - set the `X-Forwarded-Proto` header to `https`. Else the login fails.
 
-The file lets only the same computer reach port `8000`. Is your proxy on another computer? Remove `127.0.0.1:` from the
-`ports` line, and close the port for the rest of the world in your firewall.
+The file lets only the same computer reach port `8000`. Is your proxy on another computer? Put the private
+address of the woonalert computer in the `ports` line, such as `"192.168.1.10:8000:8000"`.
+
+:::caution
+Do not leave the address out. Docker then opens the port to everyone, and a firewall such as ufw does not stop that.
+:::
 
 ### Caddy
 
