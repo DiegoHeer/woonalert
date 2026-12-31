@@ -61,10 +61,14 @@ def test_people_list_shows_who_gets_no_homes(panel, changes, status):
 
 
 def test_the_person_hears_about_the_change_before_new_homes_can_arrive(telegram, save, monkeypatch):
-    sent_before_homes = []
-    monkeypatch.setattr("people.admin.rejudge", lambda person: sent_before_homes.extend(telegram.sent()))
+    seen = []
+
+    def look(person: Person, **values) -> None:
+        seen.append((len(telegram.sent()), Person.objects.get().max_rent, values))
+
+    monkeypatch.setattr("people.admin.save_and_judge", look, raising=False)
     save(add_person(max_rent=1200), max_rent="900")
-    assert len(sent_before_homes) == 1
+    assert seen == [(1, 1200, {"max_rent": 900})]
 
 
 def test_saving_preferences_rejudges_and_tells_the_person_what_changed(telegram, save, add_home):

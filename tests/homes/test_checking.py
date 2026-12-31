@@ -288,3 +288,12 @@ def test_a_change_is_not_saved_when_its_homes_cannot_be_judged(person, monkeypat
     with pytest.raises(RuntimeError):
         save_and_judge(person, max_rent=500)
     assert Person.objects.get().max_rent != 500
+
+
+def test_save_and_judge_uses_what_the_person_changed_elsewhere_meanwhile(add_home):
+    person = Person.objects.create(name="Test", chat_id=1, setup_done=True, municipalities=["Rotterdam"], people=1)
+    match = Match.objects.create(person=person, home=add_home(rent=1000), fits=True)
+    Person.objects.update(max_rent=900)
+    save_and_judge(person, min_bedrooms=0)
+    match.refresh_from_db()
+    assert not match.fits

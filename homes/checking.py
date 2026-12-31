@@ -66,6 +66,7 @@ def save_and_judge(person: Person, **values: object) -> None:
         setattr(person, name, value)
     with transaction.atomic():
         person.save(update_fields=list(values))
+        person.refresh_from_db()
         rejudge(person)
 
 
