@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.1](https://github.com/DiegoHeer/woonalert/compare/v0.6.0...v0.6.1) (2026-12-31)
+
+
+### Documentation
+
+* address PR review comments ([5cbe824](https://github.com/DiegoHeer/woonalert/commit/5cbe824078ffe69d23a03d0243ce1876882a0651))
+* start with one command ([b69de07](https://github.com/DiegoHeer/woonalert/commit/b69de075897830fc66907c625d7f0d66f96dd443))
+
 ## [0.6.0](https://github.com/DiegoHeer/woonalert/compare/v0.5.0...v0.6.0) (2026-12-31)
 
 
