@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/DiegoHeer/woonalert/compare/v0.6.1...v0.6.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* always check both sites again at 20:03 and 20:06 ([ff82528](https://github.com/DiegoHeer/woonalert/commit/ff8252813b464d9ece88b56676c66bfd244141be))
+
 ## [0.6.1](https://github.com/DiegoHeer/woonalert/compare/v0.6.0...v0.6.1) (2026-12-31)
 
 
