@@ -4,7 +4,6 @@ import sys
 import traceback
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
-from zoneinfo import ZoneInfo
 
 import pytest
 from asgiref.sync import async_to_sync
@@ -23,7 +22,6 @@ from tests.bot.conftest import CHAT, add_person
 pytestmark = pytest.mark.django_db
 
 ADMIN = 9000
-AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 
 
 def run_job(job) -> None:
@@ -65,22 +63,13 @@ def test_check_times(telegram):
         if job.name == "check_sites"
         for field in [job.job.trigger.fields]
     }
-    assert times == {(str(hour), "0") for hour in (8, 10, 12, 14, 16, 18)} | {("19", "50"), ("20", "1")}
+    assert times == {(str(hour), "0") for hour in (8, 10, 12, 14, 16, 18)} | {
+        ("19", "50"),
+        ("20", "1"),
+        ("20", "3"),
+        ("20", "6"),
+    }
     assert all(str(job.job.trigger.timezone) == "Europe/Amsterdam" for job in app.job_queue.jobs("check_sites"))
-
-
-@pytest.mark.parametrize(
-    ("published", "ok", "repeated"), [("20:00", True, False), ("20:00", False, True), ("14:00", True, True)]
-)
-def test_evening_check_repeats_only_when_needed(telegram, checks, add_home, monkeypatch, published, ok, repeated):
-    now = datetime(2027, 1, 5, 20, 3, tzinfo=AMSTERDAM)
-    monkeypatch.setattr(jobs.timezone, "localtime", lambda: now)
-    hour, minute = map(int, published.split(":"))
-    for site in checks:
-        add_home(site=site, published_at=now.replace(hour=hour, minute=minute))
-        SiteCheck.objects.create(site=site, ok=ok, finished_at=now)
-    run_job(jobs.repeat_evening_check)
-    assert (SiteCheck.objects.count() == 4) is repeated
 
 
 def test_admin_hears_after_two_failures_once_and_on_recovery(telegram, checks):
@@ -189,8 +178,7 @@ def test_admin_hears_later_when_telegram_was_down(telegram, checks):
     assert [text["text"] for text in telegram.sent(ADMIN)[1:]] == ["✅ Woonnet Rijnmond works again."]
 
 
-@pytest.mark.parametrize("job", [jobs.check_sites, jobs.repeat_evening_check])
-def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch, job):
+def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch):
     good_check = jobs.run_check
 
     def check(code: str) -> SiteCheck:
@@ -199,5 +187,5 @@ def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch
         return good_check(code)
 
     monkeypatch.setattr(jobs, "run_check", check)
-    run_job(job)
+    run_job(jobs.check_sites)
     assert SiteCheck.objects.get().site == "haaglanden"

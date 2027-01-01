@@ -7,8 +7,8 @@ sidebar:
 ## When the bot looks
 
 The bot checks both sites eight times a day: at 8:00, 10:00, 12:00, 14:00, 16:00, 18:00, 19:50 and 20:01. The last one is
-just after the moment that new DirectKans homes appear. If a site does not show its new homes yet, the bot looks again
-at 20:03 and 20:06.
+just after the moment that new DirectKans homes appear. Some homes can come a few minutes late, so the bot looks again at
+20:03 and 20:06.
 
 All times are Dutch time.
 

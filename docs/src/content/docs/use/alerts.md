@@ -7,8 +7,8 @@ sidebar:
 ## Wanneer de bot kijkt
 
 De bot kijkt acht keer per dag op beide sites: om 8:00, 10:00, 12:00, 14:00, 16:00, 18:00, 19:50 en 20:01. De laatste keer is
-net na het moment waarop de nieuwe DirectKans-woningen komen. Toont een site zijn nieuwe woningen dan nog niet? Dan kijkt de
-bot nog een keer om 20:03 en 20:06.
+net na het moment waarop de nieuwe DirectKans-woningen komen. Sommige woningen kunnen een paar minuten later komen. Daarom
+kijkt de bot nog een keer om 20:03 en 20:06.
 
 Alle tijden zijn Nederlandse tijd.
 
