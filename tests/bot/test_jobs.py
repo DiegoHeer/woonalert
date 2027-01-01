@@ -2,9 +2,8 @@ import os
 import subprocess
 import sys
 import traceback
-from datetime import UTC, datetime, time, timedelta
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
-from zoneinfo import ZoneInfo
 
 import pytest
 from asgiref.sync import async_to_sync
@@ -16,14 +15,13 @@ from bot import jobs
 from bot.app import build_app
 from config.env import env
 from config.health import bot_alive
-from homes.models import Home, SiteCheck
+from homes.models import SiteCheck
 from sites.base import Allocation
 from tests.bot.conftest import CHAT, add_person
 
 pytestmark = pytest.mark.django_db
 
 ADMIN = 9000
-AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 
 
 def run_job(job) -> None:
@@ -65,33 +63,13 @@ def test_check_times(telegram):
         if job.name == "check_sites"
         for field in [job.job.trigger.fields]
     }
-    assert times == {(str(hour), "0") for hour in (8, 10, 12, 14, 16, 18)} | {("19", "50"), ("20", "1")}
+    assert times == {(str(hour), "0") for hour in (8, 10, 12, 14, 16, 18)} | {
+        ("19", "50"),
+        ("20", "1"),
+        ("20", "3"),
+        ("20", "6"),
+    }
     assert all(str(job.job.trigger.timezone) == "Europe/Amsterdam" for job in app.job_queue.jobs("check_sites"))
-
-
-@pytest.mark.parametrize(
-    ("first_seen", "published", "ok", "repeated"),
-    [
-        ("20:01", "20:00", True, False),
-        ("20:01", "20:00", False, True),
-        ("20:01", "14:00", True, True),
-        ("18:00", "20:00", True, True),  # Rijnmond shows some homes of 20:00 hours before
-    ],
-)
-def test_evening_check_repeats_only_when_needed(
-    telegram, checks, add_home, monkeypatch, first_seen, published, ok, repeated
-):
-    now = datetime(2027, 1, 5, 20, 3, tzinfo=AMSTERDAM)
-    monkeypatch.setattr(jobs.timezone, "localtime", lambda: now)
-    seen_at, published_at = (
-        datetime.combine(now, time.fromisoformat(text), AMSTERDAM) for text in (first_seen, published)
-    )
-    for site in checks:
-        home = add_home(site=site, published_at=published_at)
-        Home.objects.filter(pk=home.pk).update(first_seen=seen_at)
-        SiteCheck.objects.create(site=site, ok=ok, finished_at=now)
-    run_job(jobs.repeat_evening_check)
-    assert (SiteCheck.objects.count() == 4) is repeated
 
 
 def test_admin_hears_after_two_failures_once_and_on_recovery(telegram, checks):
@@ -200,8 +178,7 @@ def test_admin_hears_later_when_telegram_was_down(telegram, checks):
     assert [text["text"] for text in telegram.sent(ADMIN)[1:]] == ["✅ Woonnet Rijnmond works again."]
 
 
-@pytest.mark.parametrize("job", [jobs.check_sites, jobs.repeat_evening_check])
-def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch, job):
+def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch):
     good_check = jobs.run_check
 
     def check(code: str) -> SiteCheck:
@@ -210,5 +187,5 @@ def test_crash_at_one_site_does_not_skip_the_other(telegram, checks, monkeypatch
         return good_check(code)
 
     monkeypatch.setattr(jobs, "run_check", check)
-    run_job(job)
+    run_job(jobs.check_sites)
     assert SiteCheck.objects.get().site == "haaglanden"

@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from datetime import datetime, time
+from datetime import time
 from typing import Any
 
 from asgiref.sync import sync_to_async
@@ -16,12 +16,12 @@ from bot.notify import try_to_send
 from config.env import env
 from config.health import beat
 from homes.checking import CHECK_TIMES, delete_old_homes, failures_in_a_row, run_check
-from homes.models import Home, SiteCheck
+from homes.models import SiteCheck
 from people.models import Person
 from sites.registry import READERS
 
+# New homes of 20:00 can come a few minutes late.
 REPEAT_TIMES = [time(20, 3), time(20, 6)]
-NEW_HOMES_AT = time(20)
 FAILURES_TO_REPORT = 2
 NEW_TOKEN = "new token"
 ON_TIME = {"misfire_grace_time": 120}
@@ -36,8 +36,7 @@ def schedule(app: Application) -> None:
     app.job_queue.run_repeating(heartbeat, 60, first=1, job_kwargs=ON_TIME)
     app.job_queue.run_repeating(restart_on_new_token, 5, first=5, job_kwargs=ON_TIME)
     app.job_queue.run_repeating(deliver_homes, env.delivery_seconds, first=1, job_kwargs=ON_TIME)
-    daily(check_sites, *CHECK_TIMES)
-    daily(repeat_evening_check, *REPEAT_TIMES)
+    daily(check_sites, *CHECK_TIMES, *REPEAT_TIMES)
     daily(remind_directkans, time(19, 55))
     daily(delete_unseen_homes, time(3))
 
@@ -61,12 +60,6 @@ async def deliver_homes(context: ContextTypes.DEFAULT_TYPE) -> None:
 async def check_sites(context: ContextTypes.DEFAULT_TYPE) -> None:
     for code in READERS:
         await _check(context.bot, code)
-
-
-async def repeat_evening_check(context: ContextTypes.DEFAULT_TYPE) -> None:
-    for code in READERS:
-        if not await sync_to_async(_has_homes_of_tonight)(code):
-            await _check(context.bot, code)
 
 
 async def remind_directkans(context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -110,13 +103,6 @@ def _admin_text(check: SiteCheck) -> str | None:
     if known_as_broken or failures < FAILURES_TO_REPORT:
         return None
     return f"⚠️ {name} failed {failures} times in a row: {check.error[:500]}"
-
-
-def _has_homes_of_tonight(code: str) -> bool:
-    tonight = datetime.combine(timezone.localtime().date(), NEW_HOMES_AT, timezone.get_default_timezone())
-    # Rijnmond shows some homes of 20:00 hours before: these say nothing about the others.
-    new = Home.objects.filter(site=code, online=True, published_at__gte=tonight, first_seen__gte=tonight)
-    return new.exists() and failures_in_a_row(code) == 0
 
 
 def _reminders() -> list[tuple[int, str]]:
